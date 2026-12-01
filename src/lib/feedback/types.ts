@@ -15,7 +15,9 @@ export const FEEDBACK_SCHEMA = 1;
 export type FeedbackSurface =
   | "target_pair_rationale"
   | "doc_pair_synthesis"
-  | "corpus_storyline";
+  | "corpus_storyline"
+  /** A policy intervention option the reader selected or set aside (experimental). */
+  | "intervention_option";
 
 /**
  * "retracted" undoes this browser's previous vote on the same anchor; the
@@ -40,6 +42,12 @@ export interface FeedbackContext {
   synthesisConfidence?: string;
   /** "reinforcement" | "friction" (corpus-storyline surface). */
   storylineType?: string;
+  /** The option's kind, e.g. "funding_pathway" (intervention-option surface). */
+  kind?: string;
+  /** A selected option's place in the reader's order, from 1 (intervention-option surface). */
+  rank?: number;
+  /** How many options the reader had selected at that moment. */
+  listSize?: number;
 }
 
 /** One ledger row. The server stamps `schema` and `ts` and derives `anchorKey`. */

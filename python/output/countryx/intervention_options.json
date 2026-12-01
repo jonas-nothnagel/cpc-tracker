@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "promptVersion": 5,
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "servedBy": [
+    "claude-opus-5-5"
+  ],
+  "builtAt": "2026-12-01T12:37:39Z",
+  "country": "countryx",
+  "countryName": "Country X",
+  "evidenceHash": "79cb4d8bdb46c0d8",
+  "scope": {
+    "docs": [
+      "NDC",
+      "NAP",
+      "CCS",
+      "NBSAP",
+      "LDN",
+      "FSP"
+    ],
+    "docLabels": [
+      "NDC",
+      "NAP",
+      "CCS",
+      "NBSAP",
+      "LDN",
+      "FSP"
+    ],
+    "docNames": [
+      "Nationally Determined Contribution",
+      "National Adaptation Plan",
+      "Climate Change Strategy",
+      "National Biodiversity Strategy and Action Plan",
+      "Land Degradation Neutrality National Strategy",
+      "Food Security Programme"
+    ],
+    "focus": null,
+    "lens": "globe"
+  },
+  "totals": {
+    "targets": 250,
+    "scored": 23353,
+    "flagged": 273,
+    "share": 0.011690146876204342
+  },
+  "asked": {
+    "min": 5,
+    "max": 10
+  },
+  "status": "ok",
+  "options": [
+    {
+      "id": "11cdccdaa1ad",
+      "contentHash": "bb6b73a8e557",
+      "kind": "implementation_pathway",
+      "area": "implementation",
+      "horizon": "now",
+      "title": "Check reclaimed land sites against nature and forest areas",
+      "intervention": "Map the land planned for conversion to farming against high-biodiversity areas, conservation areas and forest restoration sites before conversion starts. This could run through the national land-use planning scheme that the Food Security Programme already names.",
+      "reasoning": "The Food Security Programme aims to turn up to 200,000 hectares of newly reclaimed land into farmland and expand irrigated cropland. The biodiversity plan aims for near-zero habitat loss and at least 30 percent of land conserved. Climate plans aim to restore and expand forests, so if the same land is involved, these aims may pull apart.",
+      "checkFirst": "Whether the reclaimed land actually overlaps biodiversity, conservation or forest restoration areas, since the documents name no shared locations.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "CCS_8__FSP_15",
+            "FSP_15__NBSAP_1",
+            "FSP_15__NBSAP_3",
+            "FSP_15__NDC_28"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "ecc8d6ee6a20",
+      "contentHash": "8ca0f672eb90",
+      "kind": "coordination",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Align planned livestock growth with the reported herd reduction action",
+      "intervention": "Agree a shared estimate of national livestock numbers between the food programme's livestock targets and the reported action to regulate and reduce livestock numbers. Both sides could then track progress against the same herd figures.",
+      "reasoning": "The Food Security Programme supports new livestock farms, intensive herds of 50.0 thousand head each of beef and dairy breeds, and more feed. A reported climate action aims to regulate and reduce livestock numbers to cut methane, overgrazing and land degradation. Without a shared figure, the two may pull apart on national herd size.",
+      "checkFirst": "Whether the herd reduction action applies nationwide or to specific regions and herd types, which would change how far the two overlap.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "BTR_9__FSP_13",
+            "BTR_9__FSP_18",
+            "BTR_9__FSP_28",
+            "BTR_9__FSP_29"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "3cde965e033f",
+      "contentHash": "55342fff3c9d",
+      "kind": "funding_pathway",
+      "area": "finance",
+      "horizon": "now",
+      "title": "Review land degradation budget lines alongside farm expansion support",
+      "intervention": "Read the budget programme to reduce land degradation and prevent desertification side by side with support for new cropland, cash crops and livestock. This could show whether sites restored under that programme are later targeted for farm expansion.",
+      "reasoning": "The budget programme pays for work to reduce land degradation and prevent desertification. The food programme supports reclaiming land for farming, more cash crops and more intensive livestock, which can add pressure on fragile dry land. Both may act on the same land without a shared view of sites.",
+      "checkFirst": "Where the land degradation programme spends its funds, and whether those places match areas planned for new cropland or livestock.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "BER_P08__FSP_15",
+            "BER_P08__FSP_21",
+            "BER_P08__FSP_28",
+            "BER_P08__FSP_29",
+            "FSP_15__LDN_3"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "partly",
+        "unsupportedClaims": [
+          "Both may act on the same land without a shared view of sites",
+          "sites restored under that programme are later targeted for farm expansion"
+        ]
+      }
+    },
+    {
+      "id": "6a96eca136e3",
+      "contentHash": "f6070d912b1f",
+      "kind": "coordination",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Plan farm water demand and basin water protection together",
+      "intervention": "Build a shared estimate, by river basin, of water needed for new irrigated cropland, fodder and livestock, and of water set aside for protection and drought. The work under the budget programme for water resource, lake and river management could draw on it.",
+      "reasoning": "The food programme expands irrigated cropland, fodder and livestock farms, which all raise demand for water. Climate and adaptation plans aim to regulate water abstraction, protect major water sources, raise water security and prepare drought plans for all river basins. Both draw on the same limited water.",
+      "checkFirst": "Which basins the new irrigation and livestock farms would draw from, and whether water there is already under pressure.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "BER_P03__FSP_15",
+            "CCS_6__FSP_18",
+            "CCS_7__FSP_15",
+            "FSP_13__NAP_35",
+            "FSP_15__NAP_22",
+            "FSP_21__NAP_22"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "c98706d30548",
+      "contentHash": "74175d732a2e",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Add water-for-nature checks to new dam and reservoir designs",
+      "intervention": "Include checks on environmental flows, meaning water left in rivers for nature, in the siting and design of new irrigation systems, reservoirs, ponds and dams. This could sit within the support rules the food programme sets for building them.",
+      "reasoning": "The food programme funds new irrigation systems, reservoirs, ponds and dams. Adaptation, climate and biodiversity plans aim to restore fishery resources, aquatic habitats, mangroves, flooded forests and degraded inland waters. New water works can change the river flows that these habitats depend on.",
+      "checkFirst": "Whether planned water works sit in the same basins as the habitats under restoration, since no shared location is named.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "CCS_1__FSP_23",
+            "FSP_23__NAP_1",
+            "FSP_23__NBSAP_2",
+            "FSP_23__NDC_1"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "6b6a543ae1fd",
+      "contentHash": "72635ba56dcb",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Attach input-use conditions to cash crop finance and lending",
+      "intervention": "Consider conditions on fertiliser, pesticide and plastic mulch use within the finance and lending system for rice, sugar beet and other cash crops. Similar standards could guide the precision farming support in the National Adaptation Plan.",
+      "reasoning": "The food programme supports more cultivation of rice, sugar beet and other cash crops through finance and lending. The biodiversity plan aims to cut harm from excess nutrients, pesticides, hazardous chemicals and plastic in land and water. A reported irrigation action also promotes plastic film mulching on cropland.",
+      "checkFirst": "Whether the cash crop finance system already sets rules on fertiliser, pesticide or plastic use that would cover these risks.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "ADP_3_2_1__NBSAP_14",
+            "FSP_21__NBSAP_14",
+            "NAP_10__NBSAP_14"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "d657e8117647",
+      "contentHash": "56f92e1cf249",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Screen long-term livestock finance against biodiversity incentive reform",
+      "intervention": "Review the long-term investment and financial support for new livestock farms against the biodiversity plan's aim to reform harmful incentives. Eligibility rules could favour farms sited away from high-biodiversity areas.",
+      "reasoning": "The food programme offers long-term investment and financial support to expand pig, poultry, lamb and cattle farms. The biodiversity plan aims to remove or reform subsidies that harm biodiversity by 2030, and to bring habitat loss close to zero. Support that drives land conversion could fall into the kind of incentive the plan seeks to reform.",
+      "checkFirst": "Whether the livestock support has caused or could cause habitat loss, which would decide if it counts as a harmful incentive.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "FSP_29__NBSAP_1",
+            "FSP_29__NBSAP_18"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "356ad15459e9",
+      "contentHash": "2cbb8aaf8e6d",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "next_revision",
+      "title": "Review livestock expansion against emissions and diet goals at revision",
+      "intervention": "The next revision of the Food Security Programme could take up how livestock and feed expansion relates to national emissions and sustainable diet goals. Matters could include low-emission practices and conditions on long-term livestock finance.",
+      "reasoning": "The food programme supports more pig, poultry, sheep and cattle farms and more feed for intensive livestock. The Climate Change Strategy aims to cut economy-wide emissions by 30-35% below business as usual by 2030. The Nationally Determined Contribution aims to shift diets towards healthier, more sustainable food, so these directions may pull apart.",
+      "checkFirst": "How much livestock and feed growth would add to national emissions, which the documents themselves do not estimate.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "CCS_24__FSP_28",
+            "CCS_24__FSP_29",
+            "FSP_18__NDC_105",
+            "FSP_29__NDC_105"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "577ff5186bb1",
+      "contentHash": "21310848c2bc",
+      "kind": "implementation_pathway",
+      "area": "implementation",
+      "horizon": "now",
+      "title": "Site new boreholes and pasture expansion outside priority nature areas",
+      "intervention": "Plan where reported adaptation actions build boreholes, expand irrigation and increase pastureland, using biodiversity screening and water source protection zones. This could be part of the delivery plans for those actions.",
+      "reasoning": "Reported adaptation actions expand irrigation and boreholes and assess water to increase pastureland. The biodiversity plan aims to protect high-biodiversity areas and conserve land and inland waters, and the climate strategy aims to protect major water sources. Without siting rules, the actions may add pressure on these same places.",
+      "checkFirst": "Where the boreholes and new pastureland are located, and whether any fall in or near protected areas or major water sources.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "ADP_3_1_1__CCS_7",
+            "ADP_3_1_1__NBSAP_1",
+            "ADP_3_1_2__NBSAP_3"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    }
+  ],
+  "rejected": [],
+  "corrections": [
+    "option 1 \"Check reclaimed land sites against nature and forest areas before conversion\": intervention: has a sentence of 32 words, at most 30",
+    "option 1 \"Check reclaimed land sites against nature and forest areas before conversion\": reasoning: has a sentence of 41 words, at most 30"
+  ],
+  "calls": {
+    "draft": 1,
+    "retry": 1,
+    "check": 9,
+    "topUp": 0
+  }
+}

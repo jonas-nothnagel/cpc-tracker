@@ -1,0 +1,397 @@
+{
+  "schema": 1,
+  "promptVersion": 5,
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "servedBy": [
+    "claude-opus-5-5"
+  ],
+  "builtAt": "2026-12-01T12:29:59Z",
+  "country": "panama",
+  "countryName": "Panama",
+  "evidenceHash": "cca8ff92cb298c75",
+  "scope": {
+    "docs": [
+      "NP",
+      "PEG",
+      "PENCYT",
+      "PNSH"
+    ],
+    "docLabels": [
+      "NP",
+      "PEG",
+      "PENCYT",
+      "PNSH"
+    ],
+    "docNames": [
+      "Pacto de Panamá con la Naturaleza",
+      "Plan Estratégico de Gobierno 2025-2029",
+      "PENCYT (Science & Innovation Plan)",
+      "Plan Nacional de Seguridad Hídrica"
+    ],
+    "focus": null,
+    "lens": "globe"
+  },
+  "totals": {
+    "targets": 100,
+    "scored": 3613,
+    "flagged": 122,
+    "share": 0.0337669526709106
+  },
+  "asked": {
+    "min": 5,
+    "max": 10
+  },
+  "status": "ok",
+  "options": [
+    {
+      "id": "cb4ec9dcc1fb",
+      "contentHash": "55fbdc024225",
+      "kind": "coordination",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Plan logistics corridor routes jointly with protected-area planning",
+      "intervention": "Environmental and logistics planners could jointly screen proposed road, port and corridor routes against current and planned protected areas and critical species areas. The logistics master plan named in the government plan could be one place to do this.",
+      "reasoning": "The government plan aims to build logistics corridors, roads, ports and crude-oil storage. The nature pact aims to expand protected areas to 40% of land and to protect priority native species. New routes may cross the same landscapes, and a reported Canal watershed land-use plan already guides protection in one shared area.",
+      "checkFirst": "Whether any planned corridor, port or road works fall within or next to existing or proposed protected areas or critical species areas.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_10",
+            "panama_NP_9",
+            "panama_PEG_1",
+            "panama_PEG_2"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "BTR_5__panama_PEG_1",
+            "panama_NP_10__panama_PEG_1",
+            "panama_NP_9__panama_PEG_1"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "f8e72910f4f1",
+      "contentHash": "0c0027a46a7f",
+      "kind": "coordination",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Build one shared water estimate for Canal, households and farming",
+      "intervention": "The Canal investment programme and the water security plan could use one shared estimate of water available in the affected basins. It could cover Canal operations, household supply, agriculture and fish farming, and the probable Río Indio reservoir.",
+      "reasoning": "The government plan aims to secure Canal water supply, including the probable Río Indio reservoir. The water security plan aims at universal access to quality water and sanitation, and the science and innovation plan aims to raise farm and fish-farming productivity. All draw on the same finite water, and the nature pact also seeks watershed plans with strict protection of high-value areas.",
+      "checkFirst": "Which basins the Río Indio reservoir and related works would draw on, and what allocation rules already apply between Canal and other water uses.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_9",
+            "panama_PEG_2",
+            "panama_PENCYT_13",
+            "panama_PNSH_1"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "panama_NP_9__panama_PEG_2",
+            "panama_PEG_2__panama_PENCYT_13",
+            "panama_PEG_2__panama_PNSH_1"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "7daca845f845",
+      "contentHash": "13dfbe65ac15",
+      "kind": "implementation_pathway",
+      "area": "implementation",
+      "horizon": "now",
+      "title": "Use reservoir feasibility studies to check overlap with biological corridors",
+      "intervention": "The short-term studies for new multipurpose reservoirs could map overlap with biological corridors, restoration areas and critical species areas before designs are fixed. This fits the study phase the water security plan already sets out.",
+      "reasoning": "The water security plan foresees multipurpose reservoirs on seven named rivers, first through studies and later through construction. The nature pact aims to restore 100,000 ha, run three biological corridors and protect priority native species. Reservoirs may flood or change land and water in the same basins.",
+      "checkFirst": "Whether the rivers named for reservoirs cross the three named biological corridors, restoration sites or critical species areas.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_10",
+            "panama_NP_8",
+            "panama_PNSH_9"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "panama_NP_10__panama_PNSH_9",
+            "panama_NP_8__panama_PNSH_9"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "021d10c58043",
+      "contentHash": "2f3498996a4e",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Add invasive species checks to customs and port modernisation",
+      "intervention": "Invasive species checks could be built into the customs digitisation work, including Paperless Customs and the Customs Logistics Integration Program. Port and border modernisation could include inspection points for cargo that may carry non-native species.",
+      "reasoning": "The government plan aims to expand ports, airports, border crossings and trade flows. The nature pact aims to cut the rate at which new invasive species arrive and settle by 10%. More cargo and transport links may open more routes for non-native species.",
+      "checkFirst": "Which bodies now carry out biosecurity checks at ports, airports and border crossings, and whether the planned customs systems can hold that information.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_12",
+            "panama_PEG_1",
+            "panama_PEG_2"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "panama_NP_12__panama_PEG_1",
+            "panama_NP_12__panama_PEG_2"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "d2ecc197d458",
+      "contentHash": "bc6bb3e6b38e",
+      "kind": "funding_pathway",
+      "area": "finance",
+      "horizon": "now",
+      "title": "Review aquaculture and mariculture budget lines against species and siting rules",
+      "intervention": "The budget lines for rural aquaculture, mariculture and fish-farming infrastructure could be read against the invasive species, protected-area and coastal restoration aims. Spending conditions could include species screening and siting away from strictly protected or restoration zones.",
+      "reasoning": "These budget lines pay for equipment, supplies and infrastructure to expand aquaculture and mariculture. The nature pact aims to reduce new invasive species, strictly protect marine and inland waters, and restore mangroves in vulnerable coastal zones. Farmed non-native species or new farm sites may work against these aims.",
+      "checkFirst": "Which species these programmes farm, and where the funded farms sit relative to protected areas and coastal restoration zones.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_12",
+            "panama_NP_29",
+            "panama_NP_9"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "BER_1-26-1-1-1-34__panama_NP_12",
+            "BER_1-26-1-1-1-34__panama_NP_9",
+            "BER_1-26-1-1-1-35__panama_NP_12",
+            "BER_1-26-1-1-1-3__panama_NP_12",
+            "BER_1-26-1-1-1-3__panama_NP_29"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "6fa367d286e9",
+      "contentHash": "9abb268659d7",
+      "kind": "funding_pathway",
+      "area": "finance",
+      "horizon": "now",
+      "title": "Include livestock support lines in the review of incentives",
+      "intervention": "The inventory of incentives under the nature pact could include livestock support lines, such as cattle and goat improvement and animal health services. Each line could be read for its effect on forest conversion inside biological corridors.",
+      "reasoning": "The nature pact aims to identify all incentives harmful to biodiversity and to end unplanned farm expansion into forests in biological corridors. Several livestock support lines may encourage herd growth into those landscapes. The national report says such an inventory needs budget tracing and a check of direct and indirect effects.",
+      "checkFirst": "Whether the livestock programmes paid for by these lines operate in or near the biological corridors or identified organic soils.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_20",
+            "panama_NP_22",
+            "panama_NP_8"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "BER_0-10-0-3-3-1__panama_NP_8",
+            "BER_0-10-1-2-2-12__panama_NP_8",
+            "BER_0-10-1-2-2-4__panama_NP_22",
+            "BER_0-10-1-2-2-4__panama_NP_8"
+          ]
+        },
+        {
+          "type": "nationalTarget",
+          "ids": [
+            "NT14"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "quote": {
+        "row": "NT14",
+        "text": "Esto suele requerir trazabilidad presupuestaria, revisión de normas, y evaluación de efectos directos e indirectos sobre biodiversidad (Secretaría del CDB, s. f.).",
+        "textEn": "This usually requires budget traceability, review of regulations, and assessment of direct and indirect effects on biodiversity (CBD Secretariat, n.d.)."
+      }
+    },
+    {
+      "id": "fcd77030904e",
+      "contentHash": "bd2aa4fc9470",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Use peatland and wetland maps to screen housing and land subdivision",
+      "intervention": "Wetland and peatland maps could be used to screen housing projects, land subdivision and farm segregation requests. The new land-use legal framework in the government plan could carry this screening.",
+      "reasoning": "The government plan aims to expand housing, land subdivision and land services in all provinces. The nature pact aims to protect 70% of identified peatlands and wetlands. The national report names up-to-date maps of these soils as a main challenge.",
+      "checkFirst": "How far current peatland and wetland maps cover the areas where housing or land subdivision is planned.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_22",
+            "panama_PEG_14"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "panama_NP_22__panama_PEG_14"
+          ]
+        },
+        {
+          "type": "nationalTarget",
+          "ids": [
+            "NT16"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "partly",
+        "unsupportedClaims": [
+          "The government plan aims to expand ... land subdivision ... in all provinces (the plan only digitizes land subdivision services; 'all provinces' refers to housing solutions)"
+        ]
+      },
+      "quote": {
+        "row": "NT16",
+        "text": "Sin delimitación técnica clara, medir el “70% protegido” resulta complejo.",
+        "textEn": "Without clear technical delimitation, measuring the “70% protected” is complex."
+      }
+    },
+    {
+      "id": "b7e7eb59f3de",
+      "contentHash": "26dea49b2bfa",
+      "kind": "implementation_pathway",
+      "area": "implementation",
+      "horizon": "now",
+      "title": "Draw on the wetlands inventory when planning port and coastal works",
+      "intervention": "Port modernisation and coastal road works could be planned using the national wetlands inventory and the priority zones of the coastal adaptation plan. Works in those zones could be sited and timed to avoid mangrove and wetland restoration sites.",
+      "reasoning": "The government plan aims to modernise ports, including smaller provincial ports, and to build roads and oil storage. The nature pact aims to restore mangroves, dunes and coastal wetlands in priority coastal zones. The national report names coastal infrastructure among the pressures on wetlands and mangroves.",
+      "checkFirst": "Whether the national wetlands inventory is far enough along to guide port siting, and which planned port works fall in priority coastal zones.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_29",
+            "panama_NP_32",
+            "panama_PEG_1"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "panama_NP_29__panama_PEG_1"
+          ]
+        },
+        {
+          "type": "nationalTarget",
+          "ids": [
+            "NT26"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "quote": {
+        "row": "NT26",
+        "text": "La expansión urbana, infraestructura costera y actividades agropecuarias afectan humedales y manglares.",
+        "textEn": "Urban expansion, coastal infrastructure, and agricultural and livestock activities affect wetlands and mangroves."
+      }
+    },
+    {
+      "id": "c57bbce8000b",
+      "contentHash": "636131448d8f",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "next_revision",
+      "title": "Consider siting criteria for river works in the next water plan",
+      "intervention": "The next revision of the water security plan could take up how dredging, river channeling and drainage works are sited in protected or high-value watersheds. It could also consider how such works relate to new transport corridors.",
+      "reasoning": "The water security plan includes dredging, river channeling and urban drainage to reduce flood risk. The nature pact aims at strict protection and ecological connectivity in priority watersheds, while the government plan builds roads and ports that may share flood-prone areas. Without shared siting rules, river works and corridors may pull apart from watershed protection.",
+      "checkFirst": "Whether current environmental permits already set siting rules for river works inside protected areas and priority watersheds.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_9",
+            "panama_PEG_1",
+            "panama_PNSH_11"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "panama_NP_9__panama_PNSH_11",
+            "panama_PEG_1__panama_PNSH_11"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    }
+  ],
+  "rejected": [],
+  "corrections": [
+    "option 7 \"Use peatland and wetland maps to screen housing and land subdivision\": intervention: has a sentence of 31 words, at most 30"
+  ],
+  "calls": {
+    "draft": 1,
+    "retry": 1,
+    "check": 9,
+    "topUp": 0
+  }
+}

@@ -151,6 +151,29 @@ describe("parseFeedbackBody", () => {
     });
   }
 
+  it("accepts a decision on an intervention option, with its rank among the selected", () => {
+    const res = parseFeedbackBody(
+      validBody({
+        surface: "intervention_option",
+        anchorIds: ["0a1b2c3d4e5f"],
+        context: { kind: "funding_pathway", rank: 2, listSize: 3 },
+      }),
+    );
+    expect(res.ok).toBe(true);
+    if (!res.ok) return;
+    expect(res.event.anchorKey).toBe("0a1b2c3d4e5f");
+    expect(res.event.context).toEqual({ kind: "funding_pathway", rank: 2, listSize: 3 });
+  });
+
+  it("drops a rank or list size that is not a small whole number", () => {
+    for (const bad of [0, 1.5, 51, "2", -1, null]) {
+      const res = parseFeedbackBody(validBody({ context: { rank: bad, listSize: bad } }));
+      expect(res.ok).toBe(true);
+      if (!res.ok) return;
+      expect(res.event.context).toEqual({});
+    }
+  });
+
   it("rejects non-object bodies", () => {
     for (const raw of [null, "x", 7, [1]]) {
       expect(parseFeedbackBody(raw).ok).toBe(false);

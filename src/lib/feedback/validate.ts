@@ -21,6 +21,7 @@ const SURFACES: ReadonlySet<FeedbackSurface> = new Set([
   "target_pair_rationale",
   "doc_pair_synthesis",
   "corpus_storyline",
+  "intervention_option",
 ]);
 const VOTES: ReadonlySet<FeedbackVote> = new Set(["up", "down", "retracted"]);
 const LOCALES = new Set(["en", "es", "mn", "fr"]);
@@ -44,7 +45,11 @@ const CONTEXT_KEYS = [
   "manageability",
   "synthesisConfidence",
   "storylineType",
+  "kind",
 ] as const;
+/** Counts in the context: a selected option's rank and the selection's size. */
+const CONTEXT_COUNTS = ["rank", "listSize"] as const;
+const COUNT_MAX = 50;
 
 export type ParsedFeedback =
   | { ok: true; event: Omit<FeedbackEvent, "schema" | "ts"> }
@@ -130,6 +135,12 @@ export function parseFeedbackBody(raw: unknown): ParsedFeedback {
     for (const key of CONTEXT_KEYS) {
       const value = rawContext[key];
       if (typeof value === "string" && CONTEXT_VALUE.test(value)) {
+        context[key] = value;
+      }
+    }
+    for (const key of CONTEXT_COUNTS) {
+      const value = rawContext[key];
+      if (typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= COUNT_MAX) {
         context[key] = value;
       }
     }
