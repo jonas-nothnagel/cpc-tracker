@@ -117,6 +117,10 @@ export interface BriefSource {
   /** Set where the country has published its 7th National Report: the brief
    *  then offers its national biodiversity targets (on screen only). */
   nr7?: boolean;
+  /** Set where the country has a list of policy intervention options in the
+   *  page's language: the brief then offers them as a step of its overview
+   *  (on screen only; experimental). */
+  options?: boolean;
 }
 
 /** A document's name for running text: its full name without a trailing

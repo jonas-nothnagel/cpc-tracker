@@ -715,6 +715,7 @@ export function BriefPanels({
   onPush,
   onBack,
   onClose,
+  depth,
 }: {
   stack: PanelState[];
   source: BriefSource;
@@ -722,6 +723,9 @@ export function BriefPanels({
   onPush: (next: PanelState) => void;
   onBack: () => void;
   onClose: () => void;
+  /** How deep the reader's trail is, where it holds panels of the page's own
+   *  (a policy option) before these: Back steps out to them. */
+  depth?: number;
 }) {
   const t = useTranslations("brief.panel");
   const ta = useTranslations("brief.areaView");
@@ -747,7 +751,7 @@ export function BriefPanels({
     <DrawerShell
       open
       onClose={onClose}
-      onBack={stack.length > 1 ? onBack : undefined}
+      onBack={(depth ?? stack.length) > 1 ? onBack : undefined}
       backLabel={t("back")}
       dialogLabel={dialogLabel}
       panelKey={keyOf(top)}

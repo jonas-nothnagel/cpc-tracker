@@ -4,12 +4,15 @@ import { DEFAULT_SECTIONS, SECTION_IDS } from "./selection";
 
 describe("paginate", () => {
   it("lays the standard brief out on three pages, the policy areas last", () => {
+    // The policy options (a step of the overview) are on screen only, like
+    // the spending, the contracts and the national report.
     expect(DEFAULT_SECTIONS).toEqual([
       "overall",
       "together",
       "aligned",
       "apart",
       "commitments",
+      "options",
       "areas",
       "spending",
       "contracts",

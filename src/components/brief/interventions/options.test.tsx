@@ -1,0 +1,355 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { NextIntlClientProvider } from "next-intl";
+import en from "../../../../messages/en.json";
+import type { EvidenceNames } from "@/lib/brief/interventions/evidence";
+import { storageKey } from "@/lib/brief/interventions/state";
+import { optionFixture } from "@/lib/brief/interventions/test-fixture";
+import { parseInterventionsFile } from "@/lib/brief/interventions/types";
+import { defaultSelection } from "@/lib/brief/selection";
+import type { BriefSource } from "@/lib/brief/source";
+import { BriefApp } from "../brief-app";
+import { sendDecision } from "./send-decision";
+
+vi.mock("@/lib/analytics/client", () => ({ track: vi.fn() }));
+// What reaches the feedback ledger is built and checked in
+// lib/brief/interventions/feedback.test.ts; here, what the brief asks to send.
+vi.mock("./send-decision", () => ({ sendDecision: vi.fn(async () => undefined) }));
+HTMLCanvasElement.prototype.getContext = vi.fn(() => null) as never;
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+} as never;
+
+// Three documents; potential misalignments (level 4): A2~B2, A3~C1, A3~C2, C2~B2.
+const IDS = ["A1", "A2", "A3", "B1", "B2", "C1", "C2"];
+const I = Object.fromEntries(IDS.map((id, i) => [id, i]));
+const ROWS: [string, string, number][] = [
+  ["A1", "B1", 0],
+  ["A2", "B2", 4],
+  ["A3", "B1", 3],
+  ["A1", "C1", 0],
+  ["A3", "C1", 4],
+  ["A3", "C2", 4],
+  ["B1", "C1", 2],
+  ["C2", "B2", 4],
+];
+const SOURCE: BriefSource = {
+  countryId: "testland",
+  countryName: "Testland",
+  commitments: IDS.map((id) => ({ id, doc: id[0], label: `Label ${id}`, text: `Text of ${id}` })),
+  documents: ["A", "B", "C"].map((id) => ({
+    id,
+    code: id,
+    name: `Document ${id}`,
+    full: `Document ${id} (full name)`,
+    color: "#0468b1",
+    count: IDS.filter((c) => c[0] === id).length,
+    defaultOn: true,
+  })),
+  comparisons: ROWS.flatMap(([a, b, level]) => [I[a], I[b], level, level === 4 ? 1 : 0]),
+  lenses: [],
+  themes: null,
+  model: null,
+  options: true,
+};
+
+const FILE = parseInterventionsFile({
+  schema: 1,
+  status: "ok",
+  builtAt: "2026-11-20T12:00:00Z",
+  options: [
+    optionFixture({
+      id: "opt000000001",
+      kind: "coordination",
+      title: "Explore joint siting criteria for A3 and C1",
+      intervention: "Consider a joint siting review between A3 and C1 before works are sited.",
+      reasoning: "A3__C1 is read as a potential misalignment over land. NT01 states that planning is fragmented.",
+      checkFirst: "Whether the land under A3 overlaps areas under C1.",
+      evidence: [{ type: "pair", ids: ["A3__C1"] }, { type: "nationalTarget", ids: ["NT01"] }],
+      quote: { row: "NT01", text: "La planificación está fragmentada.", textEn: "Planning is fragmented." },
+    }),
+    optionFixture({
+      id: "opt000000002",
+      contentHash: "c0ffee000002",
+      kind: "funding_pathway",
+      area: "finance",
+      title: "Review the forest line against B2",
+      intervention: "Consider reviewing BER_1 against B2.",
+      evidence: [{ type: "pair", ids: ["BER_1__B2"] }],
+    }),
+    optionFixture({
+      id: "opt000000003",
+      contentHash: "c0ffee000003",
+      kind: "policy_adjustment",
+      horizon: "next_revision",
+      title: "Explore how A2 and B2 meet at the next revision",
+      evidence: [{ type: "pair", ids: ["A2__B2"] }],
+      quote: { row: "NT01", text: "Capacity is thin." },
+    }),
+  ],
+})!;
+const NAMES: EvidenceNames = {
+  pairs: {
+    A3__C1: { a: "A3", b: "C1", level: "flagged" },
+    A2__B2: { a: "A2", b: "B2", level: "flagged" },
+    BER_1__B2: { a: "B2", b: "BER_1", level: "high" },
+  },
+  items: { BER_1: { label: "101 Forests", kind: "budget" } },
+  rows: { NT01: { number: "1", target: "A1", text: "National target one." } },
+  docPairs: {},
+  areas: {},
+  contracts: { A3__C1: ["k1", "k2", "k3"] },
+};
+const KEY = storageKey("testland", "default");
+const saved = { fetch: globalThis.fetch, print: window.print };
+
+beforeEach(() => {
+  vi.mocked(sendDecision).mockClear();
+  localStorage.clear();
+  Element.prototype.scrollIntoView = vi.fn();
+  window.print = vi.fn();
+  globalThis.fetch = vi.fn(async () => ({ ok: false, json: async () => ({}) })) as never;
+});
+
+afterEach(() => {
+  cleanup();
+  globalThis.fetch = saved.fetch;
+  window.print = saved.print;
+  delete document.documentElement.dataset.printOptions;
+});
+
+function renderBrief() {
+  return render(
+    <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
+      <BriefApp
+        source={SOURCE}
+        initialSelection={defaultSelection(SOURCE)}
+        preparedOn="2026-11-20T10:00:00.000Z"
+        interventions={{ file: FILE, names: NAMES }}
+      />
+    </NextIntlClientProvider>,
+  );
+}
+
+const optionsStep = () => document.querySelector('[data-step="options"]') as HTMLElement;
+const row = (title: RegExp) =>
+  within(optionsStep())
+    .getAllByTestId("hub-option-row")
+    .find((li) => title.test(li.textContent ?? ""))!;
+const openOption = (title: RegExp) => fireEvent.click(within(row(title)).getByRole("button"));
+const dialog = () => screen.getByRole("dialog");
+
+describe("policy intervention options in the brief", () => {
+  it("closes the overview at full width, after the dot field and its steps", () => {
+    renderBrief();
+    const hub = screen.getByTestId("brief-hub");
+    expect(hub.contains(optionsStep())).toBe(false);
+    expect(hub.compareDocumentPosition(optionsStep()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(optionsStep()).getByRole("heading", { level: 2, name: "Recommendations" })).toBeInTheDocument();
+  });
+
+  it("opens on how much of the brief's potential misalignment the options' targets carry", () => {
+    renderBrief();
+    // Targets acted on: A3, C1, A1 (its report row), B2, A2. They take part in all four.
+    expect(within(optionsStep()).getByTestId("hub-options-headline")).toHaveTextContent(
+      "3 recommendations for the 5 targets that take part in 100% of the 4 potential misalignments.",
+    );
+    expect(within(optionsStep()).getByText("Recommendations drafted by AI for expert review, 20 November 2026")).toBeInTheDocument();
+  });
+
+  it("tables the options by kind, a column per document they rest on, a dot where each rests", () => {
+    renderBrief();
+    const step = optionsStep();
+    expect([...step.querySelectorAll("thead .iv-col")].map((th) => th.textContent)).toEqual(["A", "B", "C", "Budget lines"]);
+    // Full names on hover: the columns carry codes.
+    expect(step.querySelector("thead .iv-col")).toHaveAttribute("title", "Document A");
+    const groups = [...step.querySelectorAll("tbody")].map((g) => ({
+      title: g.querySelector(".iv-group")?.textContent,
+      rows: g.querySelectorAll('[data-testid="hub-option-row"]').length,
+    }));
+    expect(groups).toEqual([
+      { title: "Rules and criteria", rows: 1 },
+      { title: "Joint planning", rows: 1 },
+      { title: "Funding", rows: 1 },
+    ]);
+    const dots = (title: RegExp) => [...row(title).querySelectorAll(".iv-dot")].map((d) => d.textContent);
+    expect(dots(/joint siting/)).toEqual(["Document A", "Document C"]);
+    expect(dots(/forest line/)).toEqual(["Document B", "Budget lines"]);
+    expect(row(/joint siting/).querySelector(".iv-count")).toHaveTextContent(/^2$/);
+    // The documents in words, for screens too narrow for the columns.
+    expect(row(/joint siting/).querySelector(".iv-docline")).toHaveTextContent("A ↔ C");
+    // No meaning lines, no tags on the rows.
+    expect(step).not.toHaveTextContent(/Changes to the rules|Can start now|At a document's next revision/);
+  });
+
+  it("fades the options that do not rest on the document pointed at", () => {
+    renderBrief();
+    fireEvent.pointerEnter(optionsStep().querySelector("thead .iv-col")!);
+    expect(row(/joint siting/)).not.toHaveAttribute("data-faded");
+    expect(row(/forest line/)).toHaveAttribute("data-faded", "true");
+    fireEvent.pointerLeave(optionsStep().querySelector("thead .iv-col")!);
+    expect(row(/forest line/)).not.toHaveAttribute("data-faded");
+  });
+
+  it("lists an option while every document it rests on is shown, the headline with it", () => {
+    render(
+      <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
+        <BriefApp
+          source={SOURCE}
+          initialSelection={{ ...defaultSelection(SOURCE), docs: ["A", "B"] }}
+          preparedOn="2026-11-20T10:00:00.000Z"
+          interventions={{ file: FILE, names: NAMES }}
+        />
+      </NextIntlClientProvider>,
+    );
+    expect(within(optionsStep()).queryAllByTestId("hub-option-row")).toHaveLength(2);
+    expect(within(optionsStep()).queryByText(/joint siting/)).toBeNull();
+    expect([...optionsStep().querySelectorAll("thead .iv-col")].map((th) => th.textContent)).toEqual(["A", "B", "Budget lines"]);
+    expect(within(optionsStep()).getByTestId("hub-options-headline")).toHaveTextContent(
+      "2 recommendations for the 2 targets that take part in 100% of the 1 potential misalignment.",
+    );
+  });
+
+  it("opens an option in the brief's panel: where it acts, the AI's text, the evidence by name", () => {
+    renderBrief();
+    openOption(/joint siting/);
+    const panel = dialog();
+    expect(panel).toHaveAccessibleName("Recommendation: Explore joint siting criteria for A3 and C1");
+    // The kind alone; the horizon only where the option waits for a revision.
+    expect(panel.querySelector(".brief-panel-context")).toHaveTextContent(/^Joint planning$/);
+    for (const label of ["What to do", "Why", "Check first"]) {
+      expect(within(panel).getByRole("heading", { level: 3, name: label })).toBeInTheDocument();
+    }
+    expect(within(panel).getByText("2 potential misalignments · 3 public contracts · national target 1")).toBeInTheDocument();
+    expect(within(panel).getByRole("button", { name: "A3 and C1" })).toBeInTheDocument();
+    // No AI label leads the text; one note closes it.
+    expect(within(panel).queryByText(/AI-drafted option/)).toBeNull();
+    expect(
+      within(panel).getByText(
+        "Suggested by AI, with medium confidence, from the evidence above. A second AI reading found it supported by that evidence. For expert review.",
+      ),
+    ).toBeInTheDocument();
+    // The reader decides after reading: the shortlist comes last.
+    const decide = panel.querySelector(".iv-decide")!;
+    const sources = panel.querySelector(".iv-evidence")!;
+    expect(sources.compareDocumentPosition(decide) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("opens with the targets the option sets apart, the contracts behind both and the report's own words", () => {
+    renderBrief();
+    openOption(/joint siting/);
+    const clash = within(dialog()).getByTestId("option-clash");
+    const sides = [...clash.querySelectorAll(".iv-clash-side")].map((side) =>
+      [...side.querySelectorAll(".iv-clash-doc")].map((doc) => [
+        doc.querySelector(".iv-clash-doc-name")?.textContent,
+        [...doc.querySelectorAll(".iv-clash-text")].map((t) => t.textContent),
+      ]),
+    );
+    expect(sides).toEqual([[["Document A", ["Text of A3"]]], [["Document C", ["Text of C1"]]]]);
+    expect(within(clash).getByText("1 potential misalignment between them")).toBeInTheDocument();
+    expect(within(clash).getByText("3 public contracts support targets on both sides")).toBeInTheDocument();
+    const quote = clash.querySelector("figure") as HTMLElement;
+    // A report written in another language: its English translation leads,
+    // the report's own words follow.
+    expect(quote.querySelector("blockquote")).toHaveTextContent("Planning is fragmented.");
+    expect(quote.querySelector(".iv-quote-original")).toHaveTextContent(
+      "The report's own wording: La planificación está fragmentada.",
+    );
+    expect(within(quote).getByRole("button", { name: "7th National Report, national target 1" })).toBeInTheDocument();
+    // Each target opens in full.
+    fireEvent.click(within(clash).getByRole("button", { name: /Text of A3/ }));
+    expect(dialog()).not.toHaveAccessibleName(/Recommendation:/);
+  });
+
+  it("quotes a report written in English as it stands, with nothing beneath", () => {
+    renderBrief();
+    openOption(/next revision/);
+    const quote = within(dialog()).getByTestId("option-clash").querySelector("figure") as HTMLElement;
+    expect(quote.querySelector("blockquote")).toHaveTextContent("Capacity is thin.");
+    expect(quote.querySelector(".iv-quote-original")).toBeNull();
+  });
+
+  it("selects and ranks options from their panels, and marks their priority in the step", () => {
+    renderBrief();
+    openOption(/forest line/);
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Add to shortlist" }));
+    expect(within(dialog()).getByText("On your shortlist, priority 1 of 1")).toBeInTheDocument();
+    openOption(/joint siting/);
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Add to shortlist" }));
+    expect(within(dialog()).getByText("On your shortlist, priority 2 of 2")).toBeInTheDocument();
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Move up" }));
+    expect(within(dialog()).getByText("On your shortlist, priority 1 of 2")).toBeInTheDocument();
+    expect(row(/joint siting/).querySelector(".iv-priority")).toHaveTextContent("Priority 1");
+    expect(row(/forest line/).querySelector(".iv-priority")).toHaveTextContent("Priority 2");
+    expect(within(optionsStep()).getByText("Your shortlist: 2 recommendations")).toBeInTheDocument();
+    expect(vi.mocked(sendDecision).mock.calls.map(([a]) => [a.option.id, a.decision, a.rank])).toEqual([
+      ["opt000000002", "selected", 1],
+      ["opt000000001", "selected", 2],
+      ["opt000000001", "selected", 1],
+    ]);
+  });
+
+  it("keeps the reader's analysis in this browser, never in what it sends", () => {
+    const first = renderBrief();
+    openOption(/joint siting/);
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Add to shortlist" }));
+    fireEvent.change(within(dialog()).getByRole("textbox", { name: "Your analysis" }), {
+      target: { value: "Needs the land agency's view." },
+    });
+    expect(JSON.parse(localStorage.getItem(KEY)!).notes).toEqual({ opt000000001: "Needs the land agency's view." });
+    expect(JSON.stringify(vi.mocked(sendDecision).mock.calls)).not.toContain("land agency");
+    first.unmount();
+    renderBrief();
+    expect(row(/joint siting/).querySelector(".iv-priority")).toHaveTextContent("Priority 1");
+  });
+
+  it("marks an option as not a priority and brings it back", () => {
+    renderBrief();
+    openOption(/next revision/);
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Not a priority" }));
+    expect(row(/next revision/).querySelector(".iv-row-state")).toHaveTextContent(/^Not a priority$/);
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Bring back" }));
+    expect(within(dialog()).getByRole("button", { name: "Add to shortlist" })).toBeInTheDocument();
+  });
+
+  it("steps from an option into its evidence and back", () => {
+    renderBrief();
+    openOption(/joint siting/);
+    fireEvent.click(within(dialog()).getByRole("button", { name: "A3 and C1" }));
+    expect(dialog()).not.toHaveAccessibleName(/Recommendation:/);
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Go back" }));
+    expect(dialog()).toHaveAccessibleName("Recommendation: Explore joint siting criteria for A3 and C1");
+  });
+
+  it("prints the shortlist on its own, in its order, with the analysis", () => {
+    renderBrief();
+    openOption(/joint siting/);
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Add to shortlist" }));
+    fireEvent.change(within(dialog()).getByRole("textbox", { name: "Your analysis" }), { target: { value: "Raise in March." } });
+    const sheet = document.querySelector(".iv-sheet") as HTMLElement;
+    expect(within(sheet).getByText("Shortlisted recommendations")).toBeInTheDocument();
+    expect(within(sheet).getByText("Priority 1 · Joint planning")).toBeInTheDocument();
+    expect(within(sheet).getByText("Raise in March.")).toBeInTheDocument();
+    fireEvent.click(within(optionsStep()).getByRole("button", { name: "Print the shortlist" }));
+    expect(window.print).toHaveBeenCalled();
+    expect(document.documentElement.dataset.printOptions).toBe("true");
+    window.dispatchEvent(new Event("afterprint"));
+    expect(document.documentElement.dataset.printOptions).toBeUndefined();
+  });
+
+  it("shows no options where the country has none", () => {
+    render(
+      <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
+        <BriefApp
+          source={{ ...SOURCE, options: false }}
+          initialSelection={defaultSelection({ ...SOURCE, options: false })}
+          preparedOn="2026-11-20T10:00:00.000Z"
+        />
+      </NextIntlClientProvider>,
+    );
+    expect(optionsStep()).toBeNull();
+    expect(document.querySelector(".iv-sheet")).toBeNull();
+  });
+});

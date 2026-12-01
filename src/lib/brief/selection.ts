@@ -9,6 +9,8 @@ export type SectionId =
   | "commitments"
   | "documents"
   | "areas"
+  /** Policy intervention options (experimental), a step of the overview. */
+  | "options"
   | "spending"
   | "contracts"
   | "nr7";
@@ -20,6 +22,7 @@ export const SECTION_IDS: SectionId[] = [
   "apart",
   "commitments",
   "documents",
+  "options",
   "areas",
   "spending",
   "contracts",
@@ -36,6 +39,7 @@ export const DEFAULT_SECTIONS: SectionId[] = [
   "aligned",
   "apart",
   "commitments",
+  "options",
   "areas",
   "spending",
   "contracts",
@@ -73,7 +77,8 @@ export function allowedSections(source: BriefSource): Set<SectionId> {
         (id !== "areas" || source.lenses.length > 0) &&
         (id !== "spending" || source.spending === true) &&
         (id !== "contracts" || source.contracts === true) &&
-        (id !== "nr7" || source.nr7 === true),
+        (id !== "nr7" || source.nr7 === true) &&
+        (id !== "options" || source.options === true),
     ),
   );
 }

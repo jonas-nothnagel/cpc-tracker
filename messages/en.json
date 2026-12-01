@@ -2865,7 +2865,8 @@
       "aligned": "Strongest alignments",
       "spending": "Reviewed spending",
       "contracts": "Public contracts",
-      "nr7": "National biodiversity targets"
+      "nr7": "National biodiversity targets",
+      "options": "Recommendations"
     },
     "tone": {
       "reinforce": "aligned",
@@ -3185,6 +3186,106 @@
       "lensHeadlineSpread": "Potential misalignment between the targets in {areas, plural, one {this area} other {these areas}} is spread across {contested, plural, one {# target} other {# targets}}.",
       "lensHeadlineEmpty": "No potential misalignment between the targets in {areas, plural, one {this area} other {these areas}}.",
       "targetFigures": "{pairs, plural, one {# target pair} other {# target pairs}} with the other documents"
+    },
+    "interventions": {
+      "tag": "AI-generated, for expert review",
+      "step": {
+        "headline": "{options, plural, one {# recommendation} other {# recommendations}} for the {targets, plural, one {target that takes} other {# targets that take}} part in {pct} of {total, plural, one {the # potential misalignment} other {the # potential misalignments}}.",
+        "listTitle": "Recommendations drafted by AI for expert review, {date}",
+        "none": "No recommendation rests only on the documents shown.",
+        "number": "Number",
+        "option": "Recommendation",
+        "column": "Potential misalignments",
+        "selected": "Priority {rank}",
+        "setAside": "Not a priority",
+        "selection": "{count, plural, one {Your shortlist: # recommendation} other {Your shortlist: # recommendations}}",
+        "print": "Print the shortlist"
+      },
+      "horizons": {
+        "next_revision": "At a document's next revision"
+      },
+      "figures": {
+        "budgetLines": "{count, plural, one {# budget line} other {# budget lines}}",
+        "contracts": "{count, plural, one {# public contract} other {# public contracts}}",
+        "rows": "{count, plural, one {national target {list}} other {national targets {list}}}"
+      },
+      "panel": {
+        "dialog": "Recommendation: {title}",
+        "select": "Add to shortlist",
+        "setAside": "Not a priority",
+        "restore": "Bring back",
+        "asideState": "Marked as not a priority",
+        "priority": "On your shortlist, priority {rank} of {count}",
+        "moveUp": "Move up",
+        "moveDown": "Move down",
+        "remove": "Remove from shortlist",
+        "note": "Your analysis",
+        "stored": "Stays in this browser and prints with your shortlist."
+      },
+      "sheet": {
+        "title": "Shortlisted recommendations",
+        "meta": "Recommendations drafted by AI for expert review, {date} · shortlisted in PACE, {today}",
+        "priority": "Priority {rank}",
+        "analysis": "Your analysis"
+      },
+      "kinds": {
+        "policy_adjustment": "Rules and criteria",
+        "coordination": "Joint planning",
+        "implementation_pathway": "Delivery",
+        "funding_pathway": "Funding"
+      },
+      "status": {
+        "selected": "Added to your shortlist as priority {rank}: {title}",
+        "setAside": "Marked as not a priority: {title}",
+        "restored": "Back among the recommendations: {title}",
+        "moved": "Now priority {rank} on your shortlist: {title}"
+      },
+      "option": {
+        "more": "Reasoning and evidence",
+        "less": "Hide reasoning and evidence",
+        "reasoning": "Why",
+        "checkFirst": "Check first",
+        "evidence": "Sources",
+        "synthesised": "{count, plural, one {The text of {targets} is an AI summary of its document, not the document's own wording.} other {The texts of {targets} are AI summaries of their documents, not the documents' own wording.}}",
+        "action": "What to do",
+        "aiSupported": "Suggested by AI, with {confidence, select, low {low} medium {medium} other {high}} confidence, from the evidence above. A second AI reading found it supported by that evidence. For expert review.",
+        "aiPartly": "Suggested by AI, with {confidence, select, low {low} medium {medium} other {high}} confidence, from the evidence above. For expert review. A second AI reading did not find these points in that evidence:"
+      },
+      "evidence": {
+        "pair": "{a} and {b}",
+        "pairInline": "{a} with {b}",
+        "flagged": "Potential misalignment",
+        "high": "Strong match",
+        "budget": "budget line {label}",
+        "action": "reported action {label}",
+        "area": "Thematic area: {name}",
+        "row": "7th National Report, national target {number}",
+        "rowInline": "national target {number}",
+        "rowInlineStart": "National target {number}"
+      },
+      "orphans": {
+        "title": "Analysis of recommendations no longer in the list",
+        "discard": "Discard",
+        "untitled": "An earlier recommendation"
+      },
+      "row": {
+        "context": "7th National Report to the Convention on Biological Diversity",
+        "title": "National target {number}",
+        "dialog": "National target {number} in the 7th National Report",
+        "rating": "Progress as the report rates it",
+        "challenges": "Key challenges as the report states them",
+        "original": "The report's own wording",
+        "loading": "Loading the report's entry",
+        "failed": "The report's entry could not be loaded."
+      },
+      "clash": {
+        "title": "The targets involved",
+        "link": "{count, plural, one {# potential misalignment between them} other {# potential misalignments between them}}",
+        "contracts": "{count, plural, one {# public contract supports targets on both sides} other {# public contracts support targets on both sides}}",
+        "budget": "Budget lines",
+        "action": "Reported actions",
+        "between": "{a} ↔ {b}"
+      }
     },
     "contracts": {
       "metaTitle": "Public contracts: {country}",

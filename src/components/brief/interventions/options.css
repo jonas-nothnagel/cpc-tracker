@@ -1,0 +1,621 @@
+/* Policy intervention options inside the brief (experimental): the overview's
+   step, the option's panel and the printed selection. Scoped to [data-brief]
+   like the brief; the step's rows are the brief's theme rows, the panel the
+   brief's panel, so little here is new. */
+
+/* ── The step: the overview's close, at full width ─────────────────── */
+
+[data-brief] .iv-step {
+  container: iv-step / inline-size;
+  padding: 3rem 0 3.5rem;
+  border-bottom: 1px solid var(--brief-hairline);
+  scroll-margin-top: 1.25rem;
+}
+
+/* The finding the options answer, a size above the overview's step headlines. */
+[data-brief] .iv-step-headline {
+  max-width: 36em;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.22;
+  text-wrap: pretty;
+}
+
+[data-brief] .iv-step-title {
+  margin-top: 0.4rem;
+}
+
+/* Options as rows, the documents they rest on as columns: a dot where an
+   option rests on a document, its dots joined by a line. */
+[data-brief] .iv-table {
+  width: 100%;
+  margin-top: 1.25rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.9375rem;
+}
+
+[data-brief] .iv-table th {
+  font-weight: 400;
+  text-align: left;
+}
+
+[data-brief] .iv-table thead th {
+  padding: 0 0 0.5rem;
+  vertical-align: bottom;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--brief-muted);
+}
+
+[data-brief] .iv-table .iv-n {
+  width: 2rem;
+}
+
+/* The document columns share about two fifths of the width, so a country
+   with many documents keeps room for the titles. */
+[data-brief] .iv-table th.iv-col {
+  width: clamp(3.75rem, calc(40cqw / var(--iv-columns, 6)), 5.25rem);
+  padding: 0 3px 0.5rem;
+  text-align: center;
+  cursor: default;
+}
+
+[data-brief] .iv-col-code {
+  display: block;
+  font-weight: 600;
+}
+
+[data-brief] .iv-col-name {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+}
+
+[data-brief] .iv-table th.iv-col[data-on] {
+  color: var(--brief-ink);
+}
+
+[data-brief] .iv-table th.iv-count {
+  width: 8.5rem;
+  padding-right: 0.25rem;
+  text-align: right;
+}
+
+[data-brief] .iv-group th {
+  padding: 1.5rem 0 0.4rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--brief-ink);
+  border-bottom: 1px solid var(--brief-hairline);
+}
+
+[data-brief] .iv-table tbody:first-of-type .iv-group th {
+  padding-top: 0.75rem;
+}
+
+[data-brief] .iv-row {
+  border-bottom: 1px solid var(--brief-hairline);
+  cursor: pointer;
+  transition: opacity 120ms ease-out;
+}
+
+[data-brief] .iv-row:hover,
+[data-brief] .iv-row:focus-within {
+  background: #f7f7f7;
+}
+
+[data-brief] .iv-row[data-faded] {
+  opacity: 0.22;
+}
+
+[data-brief] .iv-row td {
+  padding: 0.75rem 0;
+  vertical-align: middle;
+}
+
+[data-brief] .iv-row td.iv-n {
+  padding-left: 0.25rem;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--brief-muted);
+}
+
+[data-brief] .iv-row[data-selected] td.iv-n {
+  font-weight: 700;
+  color: var(--brief-ink);
+}
+
+[data-brief] .iv-row td.iv-title {
+  padding-right: 1.5rem;
+}
+
+[data-brief] .iv-title-button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--brief-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+[data-brief] .iv-title-button:focus-visible {
+  outline: 2px solid var(--brief-blue);
+  outline-offset: 2px;
+}
+
+[data-brief] .iv-row-state {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--brief-muted);
+}
+
+/* The documents in words, where the columns do not fit. */
+[data-brief] .iv-docline {
+  display: none;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--brief-muted);
+}
+
+[data-brief] .iv-cell {
+  position: relative;
+}
+
+[data-brief] .iv-cell[data-left]::before,
+[data-brief] .iv-cell[data-right]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: var(--brief-hairline-strong);
+}
+
+[data-brief] .iv-cell[data-left]::before {
+  left: 0;
+  right: 50%;
+}
+
+[data-brief] .iv-cell[data-right]::after {
+  left: 50%;
+  right: 0;
+}
+
+[data-brief] .iv-dot {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+}
+
+[data-brief] .iv-row td.iv-count {
+  padding: 0 0.25rem 0 0.75rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Too narrow for a column per document: the documents go under the title. */
+@container iv-step (max-width: 56rem) {
+  /* The hidden columns would keep their share of a fixed layout. */
+  [data-brief] .iv-table {
+    table-layout: auto;
+  }
+
+  [data-brief] .iv-table .iv-col,
+  [data-brief] .iv-table .iv-cell {
+    display: none;
+  }
+
+  [data-brief] .iv-docline {
+    display: block;
+  }
+
+  [data-brief] .iv-table th.iv-count {
+    width: 6.5rem;
+  }
+}
+
+/* A selected option's place in the reader's order: the selection's blue. */
+[data-brief] .iv-priority {
+  font-weight: 600;
+  color: var(--brief-blue);
+}
+
+[data-brief] .iv-selection-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+[data-brief] .iv-selection-bar p {
+  margin: 0;
+  font-weight: 600;
+}
+
+[data-brief] .iv-orphans {
+  margin-top: 1.75rem;
+}
+
+[data-brief] .iv-orphans ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[data-brief] .iv-orphans li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--brief-hairline);
+  font-size: 0.9375rem;
+}
+
+[data-brief] .iv-orphan-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+[data-brief] .iv-orphan-note {
+  margin: 0.2rem 0 0.3rem;
+  white-space: pre-wrap;
+}
+
+/* ── The option's panel ───────────────────────────────────────────── */
+
+[data-brief] .iv-decide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+[data-brief] .iv-decide-state {
+  margin: 0;
+  font-weight: 600;
+  color: var(--brief-blue);
+}
+
+[data-brief] .iv-decide .brief-button-quiet:disabled {
+  opacity: 0.45;
+  text-decoration: none;
+  cursor: default;
+}
+
+/* The targets an option sets against each other: each side's documents with
+   their colour square as on the map, the targets' own words under them, and
+   between the sides the dashed red line the brief draws for potential
+   misalignment. */
+[data-brief] .iv-clash-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+[data-brief] .iv-clash-doc-name {
+  position: relative;
+  margin: 0 0 0.2rem;
+  padding-left: 1.45rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--brief-muted);
+}
+
+[data-brief] .iv-clash-mark {
+  position: absolute;
+  top: 0.15rem;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+[data-brief] .iv-clash-doc ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0 0 0 1.45rem;
+  list-style: none;
+}
+
+[data-brief] .iv-clash-target {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brief-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+[data-brief] .iv-clash-n {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-brief] .iv-clash-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+[data-brief] .iv-clash-target:hover .iv-clash-text {
+  text-decoration: underline;
+  text-decoration-color: rgba(35, 46, 61, 0.4);
+  text-underline-offset: 3px;
+}
+
+[data-brief] .iv-clash-link {
+  position: relative;
+  margin: 0.25rem 0;
+  padding: 0.55rem 0 0.55rem 1.45rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--brief-ink);
+}
+
+[data-brief] .iv-clash-link::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4px;
+  border-left: 2px dashed var(--brief-red);
+}
+
+[data-brief] .iv-clash-fact {
+  margin: 1rem 0 0;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--brief-hairline);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* The national report's own words. */
+[data-brief] .iv-quote {
+  margin: 1rem 0 0;
+  padding: 0.1rem 0 0.1rem 1rem;
+  border-left: 2px solid var(--brief-hairline-strong);
+}
+
+[data-brief] .iv-quote blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+[data-brief] .iv-quote blockquote::before {
+  content: "\201C";
+}
+
+[data-brief] .iv-quote blockquote::after {
+  content: "\201D";
+}
+
+/* The report's own words, under the English of a report written in another
+   language. */
+[data-brief] .iv-quote-original {
+  margin: 0.4rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--brief-muted);
+}
+
+[data-brief] .iv-quote figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--brief-muted);
+}
+
+/* A target, a pair or a report row named in the AI's text: a link in the
+   text's own ink, opening its evidence. */
+[data-brief] .iv-ref {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: rgba(35, 46, 61, 0.4);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+[data-brief] .iv-ref:hover {
+  color: var(--brief-blue);
+  text-decoration-color: currentColor;
+}
+
+[data-brief] .brief-hub abbr[title],
+[data-brief] .brief-panel-body abbr[title],
+[data-brief] .brief-panel-title abbr[title] {
+  text-decoration: underline dotted;
+  text-decoration-color: rgba(35, 46, 61, 0.55);
+  text-underline-offset: 3px;
+  cursor: help;
+}
+
+[data-brief] .iv-check ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+}
+
+[data-brief] .iv-check p {
+  margin: 0;
+}
+
+[data-brief] .iv-evidence {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--brief-hairline);
+}
+
+[data-brief] .iv-evidence li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--brief-hairline);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+[data-brief] .iv-tone {
+  flex: none;
+  font-size: 0.8125rem;
+  color: var(--brief-muted);
+}
+
+[data-brief] .iv-note label {
+  display: block;
+}
+
+[data-brief] .iv-note textarea {
+  display: block;
+  width: 100%;
+  min-height: 6rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--brief-hairline-strong);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--brief-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  resize: vertical;
+  caret-color: var(--brief-blue);
+}
+
+[data-brief] .iv-note textarea:focus-visible {
+  outline: 2px solid var(--brief-blue);
+  outline-offset: 2px;
+}
+
+/* A report's own passage, with its paragraphs as written. */
+[data-brief] .iv-report-words {
+  white-space: pre-line;
+}
+
+[data-brief] .iv-report-original {
+  margin-top: 1rem;
+}
+
+/* ── The printed selection ────────────────────────────────────────── */
+
+[data-brief] .iv-sheet {
+  display: none;
+}
+
+@media print {
+  /* Only while the selection prints (selection-sheet.tsx marks the page):
+     the sheet alone, never the brief around it. */
+  html[data-print-options] [data-brief] > :not(.iv-sheet) {
+    display: none !important;
+  }
+
+  html[data-print-options] [data-brief] .iv-sheet {
+    display: block;
+    color: var(--brief-ink);
+  }
+
+  [data-brief] .iv-sheet-country {
+    margin: 0 0 0.2rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--brief-muted);
+  }
+
+  [data-brief] .iv-sheet-head {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  [data-brief] .iv-sheet-meta {
+    margin: 0.4rem 0 1.25rem;
+    font-size: 0.8125rem;
+    color: var(--brief-muted);
+  }
+
+  [data-brief] .iv-sheet-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-brief] .iv-sheet-option {
+    padding: 0.9rem 0 1rem;
+    border-top: 1px solid var(--brief-hairline-strong);
+    break-inside: avoid;
+  }
+
+  [data-brief] .iv-sheet-kind,
+  [data-brief] .iv-sheet-figures {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--brief-muted);
+  }
+
+  [data-brief] .iv-sheet-title {
+    margin: 0.2rem 0 0.15rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  [data-brief] .iv-sheet-step {
+    margin: 0.5rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  [data-brief] .iv-sheet-parts {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  [data-brief] .iv-sheet-parts dt {
+    margin-top: 0.45rem;
+    font-weight: 600;
+  }
+
+  [data-brief] .iv-sheet-parts dd {
+    margin: 0;
+  }
+
+  [data-brief] .iv-sheet-note {
+    white-space: pre-wrap;
+  }
+
+  [data-brief] .iv-sheet abbr[title] {
+    text-decoration: none;
+  }
+}

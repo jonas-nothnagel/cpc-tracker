@@ -32,8 +32,16 @@ import { Flow } from "./flow";
 import { Hero } from "./hero";
 import { lensNameOf } from "./lens-tooltip";
 import { Hub } from "./hub/hub";
-import { BriefPanels, type PanelState } from "./panels";
+import { BriefPanels } from "./panels";
 import { clip } from "./ink";
+import { optionsReach } from "@/lib/brief/interventions/reach";
+import { OptionPanel } from "./interventions/option-panel";
+import { OptionsProvider, type BriefInterventions } from "./interventions/options-model";
+import { OptionsStep } from "./interventions/options-step";
+import { isBriefPanel, type Opened } from "./interventions/ref-text";
+import { RowPanel } from "./interventions/row-panel";
+import { SelectionSheet } from "./interventions/selection-sheet";
+import "./interventions/options.css";
 import { SectionView, type SectionHandlers } from "./section-view";
 import { Sheets, TitleBlock } from "./sheets";
 import { SpendingSection } from "./spending/spending-section";
@@ -55,7 +63,7 @@ function driftLines(scope: Scope, max = 108): string[] {
 
 /** Sections the coherence overview shows on screen, each while the brief
  *  keeps it; they print as sections. */
-const OVERVIEW_SECTIONS: SectionId[] = ["overall", "together", "aligned", "apart", "commitments", "documents"];
+const OVERVIEW_SECTIONS: SectionId[] = ["overall", "together", "aligned", "apart", "commitments", "options", "documents"];
 
 /**
  * The coherence brief. On screen it is one flowing page; the A4 sheets are
@@ -70,6 +78,7 @@ export function BriefApp({
   contracts,
   spending,
   nr7,
+  interventions,
   localCurrency = false,
 }: {
   source: BriefSource;
@@ -85,6 +94,9 @@ export function BriefApp({
   spending?: SpendingSetup;
   /** The country's national biodiversity targets as its report rates them. */
   nr7?: Nr7Setup;
+  /** The country's policy intervention options, where a list exists in the
+   *  page's language (experimental). */
+  interventions?: BriefInterventions;
   /** The page is in the country's own language, the only page where its own
    *  currency appears (by default, with a switch to US$); elsewhere every
    *  amount is in US$. */
@@ -94,7 +106,9 @@ export function BriefApp({
   const tp = useTranslations("brief.preview");
   const tx = useTranslations("brief.explore");
   const [selection, setSelection] = useState(initialSelection);
-  const [panels, setPanels] = useState<PanelState[]>([]);
+  const [panels, setPanels] = useState<Opened[]>([]);
+  const pushPanel = useCallback((next: Opened) => setPanels((stack) => [...stack, next]), []);
+  const openOption = useCallback((id: string) => setPanels([{ kind: "option", id }]), []);
   const [mode, setMode] = useState<"read" | "preview">("read");
   const [builderOpen, setBuilderOpen] = useState(false);
   const [currency, setCurrency] = useLinkCurrency(localCurrency);
@@ -146,6 +160,11 @@ export function BriefApp({
     [source, scope, selection.lens],
   );
   const lensName = selection.lens ? lensNameOf(source.lenses, selection.lens, tl) : null;
+  // The options' reach follows the documents the brief shows, like every figure in it.
+  const reach = useMemo(
+    () => (interventions ? optionsReach(interventions.file.options, interventions.names, scope) : null),
+    [interventions, scope],
+  );
   // The explorer, and a comparison a shared link opens beside its centre (the
   // ring opens anew with it).
   const {
@@ -209,6 +228,11 @@ export function BriefApp({
     title?.focus({ preventScroll: true });
   };
   const preview = mode === "preview";
+  const hubKept = selection.sections.some((id) => id !== "options" && OVERVIEW_SECTIONS.includes(id));
+  const optionsKept = reach !== null && selection.sections.includes("options");
+  const top = panels[panels.length - 1];
+  const back = panels.length > 1 ? () => setPanels((stack) => stack.slice(0, -1)) : undefined;
+  const close = () => setPanels([]);
 
   const page = (
     <div data-brief className="brief-root">
@@ -249,15 +273,21 @@ export function BriefApp({
           <Flow
             hidden={preview}
             overview={
-              selection.sections.some((id) => OVERVIEW_SECTIONS.includes(id)) ? (
-                <Hub
-                  data={data}
-                  sections={selection.sections}
-                  onOpenTheme={handlers.onOpenTheme}
-                  onOpenCommitment={handlers.onOpenCommitment}
-                  onOpenDocPair={handlers.onOpenDocPair}
-                  onExplore={explore ? exploreTarget : undefined}
-                />
+              hubKept || optionsKept ? (
+                <>
+                  {hubKept && (
+                    <Hub
+                      data={data}
+                      sections={selection.sections}
+                      onOpenTheme={handlers.onOpenTheme}
+                      onOpenCommitment={handlers.onOpenCommitment}
+                      onOpenDocPair={handlers.onOpenDocPair}
+                      onExplore={explore ? exploreTarget : undefined}
+                    />
+                  )}
+                  {/* The options close the overview at full width, after the dot field's steps. */}
+                  {optionsKept && <OptionsStep />}
+                </>
               ) : undefined
             }
             sections={selection.sections.filter(
@@ -356,21 +386,37 @@ export function BriefApp({
         </section>
       )}
       <div data-screen-only>
-        <BriefPanels
-          stack={panels}
-          source={source}
-          data={data}
-          onPush={(next) => setPanels((stack) => [...stack, next])}
-          onBack={() => setPanels((stack) => stack.slice(0, -1))}
-          onClose={() => setPanels([])}
-        />
+        {top?.kind === "option" ? (
+          <OptionPanel key={top.id} id={top.id} onBack={back} onClose={close} />
+        ) : top?.kind === "row" ? (
+          <RowPanel key={top.id} countryId={source.countryId} id={top.id} onBack={back} onClose={close} />
+        ) : (
+          <BriefPanels
+            stack={panels.filter(isBriefPanel)}
+            depth={panels.length}
+            source={source}
+            data={data}
+            onPush={pushPanel}
+            onBack={() => setPanels((stack) => stack.slice(0, -1))}
+            onClose={close}
+          />
+        )}
       </div>
+      {interventions && <SelectionSheet countryName={source.countryName} />}
     </div>
   );
+  const withOptions =
+    interventions && reach ? (
+      <OptionsProvider interventions={interventions} source={source} reach={reach} onOpen={openOption} onPush={pushPanel}>
+        {page}
+      </OptionsProvider>
+    ) : (
+      page
+    );
   // One currency for every amount on the page, the contracts under a comparison too.
   return (
     <CurrencyProvider currency={currency} rate={contracts?.setup.file.source.usdRate ?? 0} local={localCurrency}>
-      {page}
+      {withOptions}
     </CurrencyProvider>
   );
 }

@@ -2865,7 +2865,8 @@
       "aligned": "Alineaciones más fuertes",
       "spending": "Gasto revisado",
       "contracts": "Contratos públicos",
-      "nr7": "Metas nacionales de biodiversidad"
+      "nr7": "Metas nacionales de biodiversidad",
+      "options": "Recomendaciones"
     },
     "tone": {
       "reinforce": "alineados",
@@ -3185,6 +3186,106 @@
       "lensHeadlineSpread": "La posible desalineación entre las metas de {areas, plural, one {esta área} other {estas áreas}} se reparte entre {contested, plural, one {# meta} other {# metas}}.",
       "lensHeadlineEmpty": "Ninguna posible desalineación entre las metas de {areas, plural, one {esta área} other {estas áreas}}.",
       "targetFigures": "{pairs, plural, one {# par de metas} other {# pares de metas}} con los demás documentos"
+    },
+    "interventions": {
+      "tag": "Generado por IA, para revisión experta",
+      "step": {
+        "headline": "{options, plural, one {# recomendación} other {# recomendaciones}} para {targets, plural, one {la meta que participa} other {las # metas que participan}} en el {pct} {total, plural, one {de la # posible desalineación} other {de las # posibles desalineaciones}}.",
+        "listTitle": "Recomendaciones redactadas por IA para revisión experta, {date}",
+        "none": "Ninguna recomendación se basa solo en los documentos mostrados.",
+        "number": "Número",
+        "option": "Recomendación",
+        "column": "Posibles desalineaciones",
+        "selected": "Prioridad {rank}",
+        "setAside": "No es prioritaria",
+        "selection": "{count, plural, one {Su preselección: # recomendación} other {Su preselección: # recomendaciones}}",
+        "print": "Imprimir la preselección"
+      },
+      "horizons": {
+        "next_revision": "En la próxima revisión de un documento"
+      },
+      "figures": {
+        "budgetLines": "{count, plural, one {# línea presupuestaria} other {# líneas presupuestarias}}",
+        "contracts": "{count, plural, one {# contrato público} other {# contratos públicos}}",
+        "rows": "{count, plural, one {meta nacional {list}} other {metas nacionales {list}}}"
+      },
+      "panel": {
+        "dialog": "Recomendación: {title}",
+        "select": "Añadir a la preselección",
+        "setAside": "No es prioritaria",
+        "restore": "Recuperar",
+        "asideState": "Marcada como no prioritaria",
+        "priority": "En su preselección, prioridad {rank} de {count}",
+        "moveUp": "Subir",
+        "moveDown": "Bajar",
+        "remove": "Quitar de la preselección",
+        "note": "Su análisis",
+        "stored": "Se guarda en este navegador y se imprime con su preselección."
+      },
+      "sheet": {
+        "title": "Recomendaciones preseleccionadas",
+        "meta": "Recomendaciones redactadas por IA para revisión experta, {date} · preseleccionadas en PACE, {today}",
+        "priority": "Prioridad {rank}",
+        "analysis": "Su análisis"
+      },
+      "kinds": {
+        "policy_adjustment": "Normas y criterios",
+        "coordination": "Planificación conjunta",
+        "implementation_pathway": "Ejecución",
+        "funding_pathway": "Financiación"
+      },
+      "status": {
+        "selected": "Añadida a su preselección como prioridad {rank}: {title}",
+        "setAside": "Marcada como no prioritaria: {title}",
+        "restored": "De nuevo entre las recomendaciones: {title}",
+        "moved": "Ahora prioridad {rank} en su preselección: {title}"
+      },
+      "option": {
+        "more": "Razonamiento y evidencia",
+        "less": "Ocultar razonamiento y evidencia",
+        "reasoning": "Por qué",
+        "checkFirst": "Comprobar primero",
+        "evidence": "Fuentes",
+        "synthesised": "{count, plural, one {El texto de {targets} es un resumen de la IA de su documento, no la redacción propia del documento.} other {Los textos de {targets} son resúmenes de la IA de sus documentos, no la redacción propia de los documentos.}}",
+        "action": "Qué hacer",
+        "aiSupported": "Sugerida por IA, con confianza {confidence, select, low {baja} medium {media} other {alta}}, a partir de la evidencia anterior. Una segunda lectura de la IA la encontró respaldada por esa evidencia. Para revisión experta.",
+        "aiPartly": "Sugerida por IA, con confianza {confidence, select, low {baja} medium {media} other {alta}}, a partir de la evidencia anterior. Para revisión experta. Una segunda lectura de la IA no encontró estos puntos en esa evidencia:"
+      },
+      "evidence": {
+        "pair": "{a} y {b}",
+        "pairInline": "{a} con {b}",
+        "flagged": "Posible desalineación",
+        "high": "Correspondencia fuerte",
+        "budget": "línea presupuestaria {label}",
+        "action": "acción reportada {label}",
+        "area": "Área temática: {name}",
+        "row": "7.º Informe Nacional, meta nacional {number}",
+        "rowInline": "meta nacional {number}",
+        "rowInlineStart": "Meta nacional {number}"
+      },
+      "orphans": {
+        "title": "Análisis de recomendaciones que ya no están en la lista",
+        "discard": "Descartar",
+        "untitled": "Una recomendación anterior"
+      },
+      "row": {
+        "context": "7.º Informe Nacional al Convenio sobre la Diversidad Biológica",
+        "title": "Meta nacional {number}",
+        "dialog": "Meta nacional {number} en el 7.º Informe Nacional",
+        "rating": "Progreso según lo califica el informe",
+        "challenges": "Principales desafíos según los expone el informe",
+        "original": "La redacción propia del informe",
+        "loading": "Cargando la entrada del informe",
+        "failed": "No se pudo cargar la entrada del informe."
+      },
+      "clash": {
+        "title": "Las metas implicadas",
+        "link": "{count, plural, one {# posible desalineación entre ellas} other {# posibles desalineaciones entre ellas}}",
+        "contracts": "{count, plural, one {# contrato público apoya metas de ambos lados} other {# contratos públicos apoyan metas de ambos lados}}",
+        "budget": "Partidas presupuestarias",
+        "action": "Acciones notificadas",
+        "between": "{a} ↔ {b}"
+      }
     },
     "contracts": {
       "metaTitle": "Contratos públicos: {country}",
