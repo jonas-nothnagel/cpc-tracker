@@ -2079,6 +2079,10 @@
   margin: 0.8rem 0 0 6.1rem;
 }
 
+[data-brief] .brief-compare-result:empty {
+  margin: 0;
+}
+
 [data-brief] .brief-compare-figures {
   margin: 0.4rem 0 0.55rem;
   font-size: 0.875rem;

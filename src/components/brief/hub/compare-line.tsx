@@ -74,9 +74,10 @@ export function CompareLine({
         </span>
         {select("b")}
       </div>
-      {compare.a && compare.b && (
-        <div className="brief-compare-result" aria-live="polite">
-          {counts && counts.total > 0 ? (
+      {/* Mounted before it fills, so the result is announced when it does. */}
+      <div className="brief-compare-result" aria-live="polite">
+        {compare.a && compare.b &&
+          (counts && counts.total > 0 ? (
             <>
               <span className="brief-compare-bar">
                 <ResultBar counts={counts} />
@@ -100,9 +101,8 @@ export function CompareLine({
             </>
           ) : (
             <p className="brief-compare-figures">{t("none")}</p>
-          )}
-        </div>
-      )}
+          ))}
+      </div>
     </div>
   );
 }

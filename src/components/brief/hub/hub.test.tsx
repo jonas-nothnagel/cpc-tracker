@@ -799,4 +799,13 @@ describe("Hub: two documents compared", () => {
       expect(onOpenDocPair).toHaveBeenCalledWith("C", "A");
     });
   });
+
+  it("lets a rating chosen in the overall picture come before a held comparison", () => {
+    render(<Compared start={{ a: "A", b: "C" }} />);
+    enter("map");
+    expect(stage()).toBe("map:pair:A~C");
+    fireEvent.click(screen.getByRole("button", { name: "67% aligned" }));
+    enter("map");
+    expect(stage()).toBe("map:tone:reinforce");
+  });
 });

@@ -308,7 +308,12 @@ export function Hub({
         ? {
             kind: "map",
             ...(mapTone ? { tone: mapTone } : {}),
-            ...(axisDoc ? { focus: { kind: "doc", doc: axisDoc } } : heldFocus ? { focus: heldFocus } : {}),
+            // A rating chosen in the overall picture comes before a held comparison.
+            ...(axisDoc
+              ? { focus: { kind: "doc", doc: axisDoc } }
+              : heldFocus && !mapTone
+                ? { focus: heldFocus }
+                : {}),
           }
         : lead === "reinforce" || lead === "apart"
           ? { kind: "map", side: lead, focus: sideFocus(lead) }
