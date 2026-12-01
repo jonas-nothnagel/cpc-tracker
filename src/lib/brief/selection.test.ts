@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  compareValue,
+  compareWithin,
   defaultSelection,
+  parseCompare,
   parseSelection,
   selectionQuery,
 } from "./selection";
@@ -143,5 +146,35 @@ describe("selectionQuery", () => {
     expect(query).toBe("docs=NP%2CPEG%2CENR&lens=gga&sections=apart%2Coverall");
     const params = Object.fromEntries(new URLSearchParams(query));
     expect(parseSelection(params, SOURCE)).toEqual(selection);
+  });
+});
+
+describe("parseCompare", () => {
+  const docs = ["NP", "PEG", "PNSH"];
+  it("reads two documents of the brief in the order the link gives them", () => {
+    expect(parseCompare({ compare: "PNSH~NP" }, docs)).toEqual({ a: "PNSH", b: "NP" });
+  });
+  it("ignores a document outside the brief, one document twice, and anything malformed", () => {
+    for (const compare of ["NP~ENR", "NP~NP", "NP", "NP~PEG~PNSH", "~NP", ""]) {
+      expect(parseCompare({ compare }, docs)).toBeNull();
+    }
+    expect(parseCompare({}, docs)).toBeNull();
+  });
+  it("round-trips through its link value", () => {
+    const value = compareValue({ a: "PEG", b: "NP" });
+    expect(value).toBe("PEG~NP");
+    expect(parseCompare({ compare: value! }, docs)).toEqual({ a: "PEG", b: "NP" });
+    expect(compareValue({ a: "PEG", b: null })).toBeNull();
+  });
+});
+
+describe("compareWithin", () => {
+  it("keeps a comparison whose documents stay, as the same object", () => {
+    const compare = { a: "NP", b: "PEG" };
+    expect(compareWithin(compare, ["NP", "PEG", "PNSH"])).toBe(compare);
+  });
+  it("lets go of a document that leaves the brief, keeping the other where it was chosen", () => {
+    expect(compareWithin({ a: "NP", b: "PEG" }, ["PEG", "PNSH"])).toEqual({ a: null, b: "PEG" });
+    expect(compareWithin({ a: "NP", b: "PEG" }, ["NP", "PNSH"])).toEqual({ a: "NP", b: null });
   });
 });

@@ -24,6 +24,8 @@ export type MapFocus =
   | { kind: "mechanism"; mechanism: AlignmentMechanism }
   /** A document: its row and column. */
   | { kind: "doc"; doc: string }
+  /** Two documents: their block. */
+  | { kind: "pair"; a: string; b: string }
   /** A target: its row and column. */
   | { kind: "target"; id: string };
 
@@ -935,6 +937,8 @@ function sideAsked(side: HubTone, focus: MapFocus | undefined, data: BriefData):
   switch (focus.kind) {
     case "doc":
       return (p) => p.a === focus.doc || p.b === focus.doc;
+    case "pair":
+      return (p) => (p.a === focus.a && p.b === focus.b) || (p.a === focus.b && p.b === focus.a);
     case "target":
       return (p) => p.ca === focus.id || p.cb === focus.id;
     case "mechanism":
@@ -969,17 +973,19 @@ function emphasize(layout: HubLayout, particles: HubParticle[], stage: Extract<H
     });
     return;
   }
-  // The whole map: a document's row and column, or one rating, forward.
+  // The whole map: a document's row and column, two documents' block, or
+  // one rating, forward. Around two documents the rest stays in view.
   const tone = stage.tone ? DOT_ORDER.indexOf(stage.tone) : -1;
   const asked =
-    focus?.kind === "doc"
-      ? (p: HubParticle) => p.a === focus.doc || p.b === focus.doc
+    focus?.kind === "doc" || focus?.kind === "pair"
+      ? sideAsked("reinforce", focus, data)
       : tone >= 0
         ? (p: HubParticle) => p.tone === tone
         : null;
   if (!asked) return;
+  const rest = focus?.kind === "pair" ? MAP_BACK : MAP_FAINT;
   particles.forEach((p, i) => {
-    if (layout.visible[i]) layout.alpha[i] = asked(p) ? 1 : MAP_FAINT;
+    if (layout.visible[i]) layout.alpha[i] = asked(p) ? 1 : rest;
   });
 }
 

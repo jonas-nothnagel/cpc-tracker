@@ -134,6 +134,41 @@ export function keepUnchanged(current: BriefSelection, next: BriefSelection): Br
     : { docs, lens: next.lens, sections };
 }
 
+/** Two documents set side by side: the first as the reader chose it, then
+ *  the second (null while not chosen). */
+export interface DocCompare {
+  a: string | null;
+  b: string | null;
+}
+
+export const NO_COMPARE: DocCompare = { a: null, b: null };
+
+/** The link's parameter for two documents compared. */
+export const COMPARE_PARAM = "compare";
+
+/** The two documents a link compares (`compare=A~B`), when both are among
+ *  `docs` and differ; anything else is ignored. */
+export function parseCompare(params: LinkParams, docs: readonly string[]): DocCompare | null {
+  const raw = firstParam(params[COMPARE_PARAM]);
+  if (!raw) return null;
+  const [a, b, extra] = raw.split("~");
+  if (extra !== undefined || !a || !b || a === b || !docs.includes(a) || !docs.includes(b)) return null;
+  return { a, b };
+}
+
+/** The comparison's value in a link, while both of its documents are chosen. */
+export function compareValue(compare: DocCompare): string | null {
+  return compare.a && compare.b ? `${compare.a}~${compare.b}` : null;
+}
+
+/** A comparison kept to the documents still in the brief: a document that
+ *  leaves is let go, the other stays where it was chosen. */
+export function compareWithin(compare: DocCompare, docs: readonly string[]): DocCompare {
+  const a = compare.a && docs.includes(compare.a) ? compare.a : null;
+  const b = compare.b && docs.includes(compare.b) ? compare.b : null;
+  return a === compare.a && b === compare.b ? compare : { a, b };
+}
+
 /** Query string for a shareable link; only what differs from the standard brief. */
 export function selectionQuery(selection: BriefSelection, source: BriefSource): string {
   const fallback = defaultSelection(source);
