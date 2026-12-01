@@ -24,7 +24,7 @@ import {
   type HubTone,
   type MapFocus,
 } from "@/lib/brief/hub";
-import { SECTION_IDS, type SectionId } from "@/lib/brief/selection";
+import { NO_COMPARE, SECTION_IDS, type DocCompare, type SectionId } from "@/lib/brief/selection";
 import { getDocPairKey, getStorylineDocPairKeys } from "@/lib/coherence-briefing";
 import type { AlignmentMechanism } from "@/types";
 import { DOT_COLORS } from "../dot-field";
@@ -34,6 +34,7 @@ import { ReviewList } from "../sections/commitments";
 import { DocList, ResultBar } from "../sections/documents";
 import { useOverallHeadline } from "../sections/overall";
 import { ThemeList } from "../sections/themes";
+import { CompareLine } from "./compare-line";
 import { HubCanvas, type HubTarget } from "./hub-canvas";
 
 export type HubStep = "overview" | "map" | "reinforce" | "apart" | "documents";
@@ -119,6 +120,8 @@ export function Hub({
   onOpenTheme,
   onOpenCommitment,
   onOpenDocPair,
+  compare = NO_COMPARE,
+  onCompare,
   onExplore,
 }: {
   data: BriefData;
@@ -129,6 +132,10 @@ export function Hub({
   onOpenTheme?: (type: "reinforcement" | "friction", name: string) => void;
   onOpenCommitment?: (id: string) => void;
   onOpenDocPair?: (a: string, b: string) => void;
+  /** Two documents the reader sets side by side, in the map's line and on
+   *  the map itself. */
+  compare?: DocCompare;
+  onCompare?: (next: DocCompare) => void;
   /** Puts a target in the centre of the ring further down. */
   onExplore?: (id: string) => void;
 }) {
@@ -274,6 +281,20 @@ export function Hub({
   // side of the map, whichever step leads.
   const preview = previewOf(hovered);
   const axisDoc = hovered?.startsWith("axis:") ? hovered.slice(5) : null;
+  // The documents chosen for a comparison, while they are in the brief: one
+  // holds its row and column forward on the map, two their block. With a
+  // single pair of documents there is nothing to choose.
+  const chosenDocs =
+    data.pairs.length > 1
+      ? [compare.a, compare.b].filter((id): id is string => id !== null && data.docs.some((d) => d.doc.id === id))
+      : [];
+  const chosenPair = chosenDocs.length === 2 ? getDocPairKey(chosenDocs[0], chosenDocs[1]) : null;
+  const heldFocus: MapFocus | null =
+    chosenDocs.length === 2
+      ? { kind: "pair", a: chosenDocs[0], b: chosenDocs[1] }
+      : chosenDocs.length === 1
+        ? { kind: "doc", doc: chosenDocs[0] }
+        : null;
   const sideFocus = (side: HubTone): MapFocus => {
     if (axisDoc) return { kind: "doc", doc: axisDoc };
     const id = pickedOn(side);
@@ -287,7 +308,7 @@ export function Hub({
         ? {
             kind: "map",
             ...(mapTone ? { tone: mapTone } : {}),
-            ...(axisDoc ? { focus: { kind: "doc", doc: axisDoc } } : {}),
+            ...(axisDoc ? { focus: { kind: "doc", doc: axisDoc } } : heldFocus ? { focus: heldFocus } : {}),
           }
         : lead === "reinforce" || lead === "apart"
           ? { kind: "map", side: lead, focus: sideFocus(lead) }
@@ -391,7 +412,9 @@ export function Hub({
   // pairs on the map itself, a theme's pairs while it is pointed at.
   const previewTheme = preview?.focus.kind === "theme" ? themeRows(preview.side)[preview.focus.index] : undefined;
   const themeBlocks = previewTheme ? [...getStorylineDocPairKeys(previewTheme.storyline)] : null;
-  const outlined = themeBlocks ?? (lead === "map" && !preview ? leadBlocks : []);
+  // Documents the reader chose replace the findings' outlines.
+  const mapBlocks = chosenPair ? [chosenPair] : chosenDocs.length > 0 ? [] : leadBlocks;
+  const outlined = themeBlocks ?? (lead === "map" && !preview ? mapBlocks : []);
 
   // The document at the centre, in one line: its shares, and the other
   // document with the highest share of potential misalignment (among those
@@ -438,18 +461,42 @@ export function Hub({
     );
   };
 
+  // On the whole map, a document's name chooses it for a comparison: a
+  // first name holds it, a second opens the two, a chosen name lets it go.
+  const plainMap = stage.kind === "map" && !stage.side;
+  const chooseDoc = (id: string) => {
+    const { a, b } = compare;
+    if (id === a) onCompare?.({ a: null, b });
+    else if (id === b) onCompare?.({ a, b: null });
+    else if (a && b) onCompare?.({ a: id, b: null });
+    else if (a || b) onOpenDocPair?.(a ?? id, a ? id : (b as string));
+    else onCompare?.({ a: id, b: null });
+  };
+  // A block opens its two documents in the order the reader chose them.
+  const openBlock = (x: string, y: string) =>
+    compare.a === y || compare.b === x ? onOpenDocPair?.(y, x) : onOpenDocPair?.(x, y);
+  const chooseAction = (id: string) => {
+    if (id === compare.a || id === compare.b) return th("compare.tipLeave");
+    const one = compare.a && compare.b ? null : (compare.a ?? compare.b);
+    return one ? th("compare.tipWith", { doc: docName(one) }) : th("compare.tipChoose");
+  };
+
   const markCount = (side: HubTone, count: number) =>
     side === "apart" ? th("countApart", { count }) : tb("aligned.row", { count });
 
   const tipFor = (t: HubTarget): ReactNode => {
     if (t.kind === "axis") {
       const stat = data.docs.find((d) => d.doc.id === t.axis.key);
+      const action = plainMap && onCompare ? (
+        <span className="brief-hub-tip-action">{chooseAction(t.axis.key)}</span>
+      ) : null;
       if (!stat) return docName(t.axis.key);
       return (
         <>
           <strong>{stat.doc.name}</strong>
           <br />
           {pairCounts(stat.counts)}
+          {action}
         </>
       );
     }
@@ -489,6 +536,7 @@ export function Hub({
             </span>
           ))}
           {counts && <span className="brief-hub-tip-figures">{pairCounts(counts)}</span>}
+          {onOpenDocPair && <span className="brief-hub-tip-action">{th("compare.open")}</span>}
         </>
       );
     }
@@ -503,14 +551,19 @@ export function Hub({
     );
   };
   const clickable = (t: HubTarget) => {
-    // A document's name leads on to the documents while the brief keeps them.
-    if (t.kind === "axis") return keepsDocuments;
+    // A document's name chooses it on the whole map; elsewhere it leads on
+    // to the documents while the brief keeps them.
+    if (t.kind === "axis") return (plainMap && onCompare !== undefined) || keepsDocuments;
     if (t.kind !== "group") return true;
     if (stage.kind === "overview") return t.group.key === "reinforce" || t.group.key === "apart";
     return true;
   };
   const onSelect = (t: HubTarget) => {
     if (t.kind === "axis") {
+      if (plainMap && onCompare) {
+        chooseDoc(t.axis.key);
+        return;
+      }
       focusDoc(t.axis.key);
       goTo("documents");
       return;
@@ -529,7 +582,7 @@ export function Hub({
     else if (stage.kind === "doc") focusDoc(g.key);
     else if (stage.kind === "map") {
       const [a, b] = pairInOrder(g.key, data.scope.docs);
-      onOpenDocPair?.(a, b);
+      openBlock(a, b);
     }
   };
 
@@ -605,6 +658,8 @@ export function Hub({
           onHover={setHovered}
           center={center}
           markLabel={markLabel}
+          selected={lead === "map" && !preview ? chosenPair : null}
+          chosen={lead === "map" && !preview ? chosenDocs : undefined}
         />
       </div>
       <div className="brief-hub-steps">
@@ -654,6 +709,11 @@ export function Hub({
                   <p className="brief-hub-second" data-testid="hub-map-apart">
                     {leadLine("apart")}
                   </p>
+                )}
+                {/* Any two documents side by side; with only two, the
+                    headline already describes them. */}
+                {onCompare && onOpenDocPair && !onlyPair && (
+                  <CompareLine data={data} compare={compare} onCompare={onCompare} onOpen={openBlock} />
                 )}
               </section>
             )}

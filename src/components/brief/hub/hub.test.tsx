@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useState } from "react";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import en from "../../../../messages/en.json";
@@ -7,7 +8,7 @@ import { buildBriefData } from "@/lib/brief/data";
 import { scopeOf } from "@/lib/brief/compute";
 import { briefFixture } from "@/lib/brief/test-fixture";
 import { hubParticles, layoutHub } from "@/lib/brief/hub";
-import type { SectionId } from "@/lib/brief/selection";
+import { NO_COMPARE, type DocCompare, type SectionId } from "@/lib/brief/selection";
 import { Hub } from "./hub";
 
 const SOURCE = briefFixture({ themes: true });
@@ -671,5 +672,131 @@ describe("Hub", () => {
     const rowB = within(step("documents")).getAllByTestId("brief-doc-row").find((r) => r.getAttribute("data-doc") === "B")!;
     fireEvent.click(within(rowB).getByRole("button", { expanded: false }));
     expect(stage()).toBe("doc:B");
+  });
+});
+
+describe("Hub: two documents compared", () => {
+  /** The hub with the comparison held as the brief holds it. */
+  function Compared({ data = DATA, onOpenDocPair = vi.fn(), start = NO_COMPARE }: {
+    data?: typeof DATA;
+    onOpenDocPair?: (a: string, b: string) => void;
+    start?: DocCompare;
+  }) {
+    const [compare, setCompare] = useState<DocCompare>(start);
+    return (
+      <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
+        <Hub
+          data={data}
+          compare={compare}
+          onCompare={setCompare}
+          onOpenDocPair={(a, b) => {
+            setCompare({ a, b });
+            onOpenDocPair(a, b);
+          }}
+        />
+      </NextIntlClientProvider>
+    );
+  }
+  const line = () => within(step("map")).getByRole("group", { name: "Compare two documents" });
+  const choose = (side: "a" | "b", id: string) =>
+    fireEvent.change(screen.getByTestId(`compare-${side}`), { target: { value: id } });
+  const axisAt = (key: string) => {
+    const a = layoutHub({ kind: "map" }, hubParticles(DATA), DATA, 800, 500).axis.find((x) => x.key === key)!;
+    return a.edge === "row"
+      ? { clientX: a.labelX - 4, clientY: a.labelY }
+      : { clientX: a.labelX, clientY: a.labelY + a.labelHeight / 2 };
+  };
+  const on = () => [...document.querySelectorAll<HTMLElement>(".brief-hub-axis[data-on]")].map((el) => el.dataset.axis);
+
+  it("offers any two documents by name in the map's step, and none where the headline already names the only pair", () => {
+    render(<Compared />);
+    const options = within(screen.getByTestId("compare-a")).getAllByRole("option").map((o) => o.textContent);
+    expect(options).toEqual(["Choose a document", ...DATA.scope.docs.map((d) => d.name)]);
+    expect(within(line()).getByRole("combobox", { name: "First document" })).toBeTruthy();
+    expect(within(line()).getByRole("combobox", { name: "Second document" })).toBeTruthy();
+    cleanup();
+    render(<Compared data={buildBriefData(SOURCE, scopeOf(SOURCE, ["A", "B"]), null)} />);
+    expect(screen.queryByTestId("hub-compare")).toBeNull();
+  });
+
+  it("names a document's short name beside its name where the name does not hold it", () => {
+    const data = {
+      ...DATA,
+      scope: {
+        ...DATA.scope,
+        docs: DATA.scope.docs.map((d) =>
+          d.id === "B" ? { ...d, name: "National biodiversity targets for 2030", code: "NBSAP" } : d,
+        ),
+      },
+    };
+    render(<Compared data={data} />);
+    const options = within(screen.getByTestId("compare-a")).getAllByRole("option").map((o) => o.textContent);
+    expect(options).toContain("National biodiversity targets for 2030 (NBSAP)");
+  });
+
+  it("gives two chosen documents their figures, and opens them only on request, in the order chosen", () => {
+    const onOpenDocPair = vi.fn();
+    render(<Compared onOpenDocPair={onOpenDocPair} />);
+    enter("map");
+    choose("a", "C");
+    expect(stage()).toBe("map:doc:C");
+    // The first document chosen is left out of the second choice.
+    const second = within(screen.getByTestId("compare-b")).getAllByRole("option").map((o) => o.getAttribute("value"));
+    expect(second).toEqual(["", "A", "B"]);
+    expect(screen.queryByTestId("compare-figures")).toBeNull();
+    choose("b", "A");
+    expect(stage()).toBe("map:pair:C~A");
+    expect(screen.getByTestId("compare-figures").textContent).toBe(
+      "36 target pairs: 83% aligned, 17% partially aligned, 0% potential misalignment",
+    );
+    expect(onOpenDocPair).not.toHaveBeenCalled();
+    fireEvent.click(within(line()).getByRole("button", { name: "Open the comparison" }));
+    expect(onOpenDocPair).toHaveBeenCalledWith("C", "A");
+  });
+
+  it("on the map, a first name holds its document, a second opens the two, a chosen name lets go", () => {
+    withField(() => {
+      const onOpenDocPair = vi.fn();
+      render(<Compared onOpenDocPair={onOpenDocPair} />);
+      enter("map");
+      fireEvent.click(field(), axisAt("A"));
+      expect(stage()).toBe("map:doc:A");
+      expect((screen.getByTestId("compare-a") as HTMLSelectElement).value).toBe("A");
+      expect(on()).toEqual(["A"]);
+      fireEvent.click(field(), axisAt("C"));
+      expect(onOpenDocPair).toHaveBeenLastCalledWith("A", "C");
+      expect(stage()).toBe("map:pair:A~C");
+      // The chosen block's documents stay marked on the map's edges.
+      expect(on().sort()).toEqual(["A", "C"]);
+      fireEvent.click(field(), axisAt("A"));
+      expect(stage()).toBe("map:doc:C");
+      fireEvent.click(field(), axisAt("C"));
+      expect(stage()).toBe("map");
+      expect(onOpenDocPair).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  it("says on the cards what selecting does, and a block opens in the order the reader chose", () => {
+    withField(() => {
+      const onOpenDocPair = vi.fn();
+      render(<Compared onOpenDocPair={onOpenDocPair} start={{ a: "C", b: null }} />);
+      enter("map");
+      fireEvent.pointerMove(field(), axisAt("A"));
+      expect(screen.getByRole("presentation").querySelector(".brief-hub-tip-action")?.textContent).toBe(
+        "Select to compare with Document C",
+      );
+      fireEvent.pointerMove(field(), axisAt("C"));
+      expect(screen.getByRole("presentation").querySelector(".brief-hub-tip-action")?.textContent).toBe(
+        "Select to leave out of the comparison",
+      );
+      const block = layoutHub({ kind: "map" }, hubParticles(DATA), DATA, 800, 500).groups.find((g) => g.key === "A<->C")!;
+      const middle = { clientX: (block.x0 + block.x1) / 2, clientY: (block.y0 + block.y1) / 2 };
+      fireEvent.pointerMove(field(), middle);
+      expect(screen.getByRole("presentation").querySelector(".brief-hub-tip-action")?.textContent).toBe(
+        "Open the comparison",
+      );
+      fireEvent.click(field(), middle);
+      expect(onOpenDocPair).toHaveBeenCalledWith("C", "A");
+    });
   });
 });

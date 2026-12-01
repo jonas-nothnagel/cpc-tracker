@@ -47,7 +47,9 @@ export function stageKey(stage: HubStage): string {
           ? `:kind:${f.mechanism}`
           : f.kind === "doc"
             ? `:doc:${f.doc}`
-            : f.kind === "target"
+            : f.kind === "pair"
+              ? `:pair:${f.a}~${f.b}`
+              : f.kind === "target"
               ? `:target:${f.id}`
               : ":top";
     if (stage.side) return `map:${stage.side}${focus}`;
@@ -345,6 +347,8 @@ export function HubCanvas({
   onHover,
   center,
   markLabel,
+  selected = null,
+  chosen = [],
 }: {
   data: BriefData;
   stage: HubStage;
@@ -365,6 +369,11 @@ export function HubCanvas({
   center?: ReactNode;
   /** A named target's label on the map. */
   markLabel?: (mark: HubMark) => ReactNode;
+  /** Key of a block the reader chose: traced to its documents like a
+   *  pointed one, while nothing else is pointed at. */
+  selected?: string | null;
+  /** Documents the reader chose, their names marked on the map's edges. */
+  chosen?: readonly string[];
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -412,9 +421,10 @@ export function HubCanvas({
   const tipGroup = tipKey === undefined ? -1 : layout.groups.findIndex((g) => g.key === tipKey);
   const listed = highlight === null ? -1 : layout.groups.findIndex((g) => g.key === highlight);
   const bright = tipGroup >= 0 ? tipGroup : listed;
-  // The pointed block, traced to its two documents; its row's and its
-  // column's names are marked.
-  const pointedGroup = tipGroup >= 0 ? layout.groups[tipGroup] : null;
+  // The pointed block (else the chosen one), traced to its two documents;
+  // its row's and its column's names are marked.
+  const selectedGroup = selected === null ? null : (layout.groups.find((g) => g.key === selected) ?? null);
+  const pointedGroup = tipGroup >= 0 ? layout.groups[tipGroup] : tip ? null : selectedGroup;
   const guides = useMemo(() => (pointedGroup ? pairGuides(layout, pointedGroup) : []), [layout, pointedGroup]);
   const guidesRef = useRef<HubSegment[]>([]);
   // A block of the map is named in a card set by the block, not the
@@ -648,7 +658,9 @@ export function HubCanvas({
           const on =
             tip?.target.kind === "axis"
               ? tip.target.axis.key === a.key
-              : pointedGroup?.row !== undefined && (a.edge === "row" ? pointedGroup.row : pointedGroup.column) === a.key;
+              : pointedGroup?.row !== undefined
+                ? (a.edge === "row" ? pointedGroup.row : pointedGroup.column) === a.key
+                : chosen.includes(a.key);
           return (
             <div
               key={`${a.edge}:${a.key}`}

@@ -514,7 +514,7 @@
           },
           "map": {
             "title": "Mapa de los documentos",
-            "body": "Los mismos puntos, un bloque por cada par de documentos: cada fila es un documento nombrado a la izquierda, cada columna un documento nombrado bajo el mapa, y cada punto se sitúa donde se cruzan sus dos metas. Al señalar un bloque se nombran sus dos documentos y se dan sus cifras; al seleccionar un bloque se abre ese par de documentos, y al seleccionar un nombre ese documento pasa al centro, más abajo."
+            "body": "Los mismos puntos, un bloque por cada par de documentos: cada fila es un documento nombrado a la izquierda, cada columna un documento nombrado bajo el mapa, y cada punto se sitúa donde se cruzan sus dos metas. Al señalar un bloque se nombran sus dos documentos y se dan sus cifras; al seleccionar un bloque se abre ese par de documentos. Al seleccionar un nombre, ese documento queda resaltado, y un segundo nombre abre los dos; la línea junto al mapa compara dos documentos cualesquiera por su nombre."
           },
           "areas": {
             "title": "Por área temática",
@@ -3048,6 +3048,19 @@
         "reinforce": "Alineaciones fuertes por par de documentos",
         "apart": "Posibles desalineaciones por par de documentos",
         "doc": "{doc} con cada uno de los demás documentos"
+      },
+      "compare": {
+        "label": "Comparar dos documentos",
+        "compare": "Comparar",
+        "with": "con",
+        "choose": "Elija un documento",
+        "open": "Abrir la comparación",
+        "none": "No se compararon pares de metas entre estos dos documentos.",
+        "tipChoose": "Seleccionar para comparar con otro documento",
+        "tipWith": "Seleccionar para comparar con {doc}",
+        "tipLeave": "Seleccionar para quitar de la comparación",
+        "first": "Primer documento",
+        "second": "Segundo documento"
       }
     },
     "explore": {

@@ -8,11 +8,17 @@ import { buildBriefData } from "@/lib/brief/data";
 import { linkParams } from "@/lib/brief/link";
 import { paginate } from "@/lib/brief/sections";
 import {
+  COMPARE_PARAM,
+  compareValue,
+  compareWithin,
   defaultSelection,
   keepUnchanged,
+  NO_COMPARE,
+  parseCompare,
   parseSelection,
   selectionQuery,
   type BriefSelection,
+  type DocCompare,
   type SectionId,
 } from "@/lib/brief/selection";
 import type { BriefSource, LensId } from "@/lib/brief/source";
@@ -51,6 +57,14 @@ function driftLines(scope: Scope, max = 108): string[] {
     }
   }
   return lines;
+}
+
+/** The page's address with `params` as its query, its hash kept, without a
+ *  server round trip. */
+function replaceQuery(params: URLSearchParams) {
+  const query = params.toString();
+  const url = `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`;
+  window.history.replaceState(window.history.state, "", url);
 }
 
 /** Sections the coherence overview shows on screen, each while the brief
@@ -95,6 +109,17 @@ export function BriefApp({
   const tx = useTranslations("brief.explore");
   const [selection, setSelection] = useState(initialSelection);
   const [panels, setPanels] = useState<PanelState[]>([]);
+  // Two documents the reader sets side by side; the link carries them once
+  // both are chosen, so a comparison can be sent on.
+  const [compare, setCompareState] = useState<DocCompare>(NO_COMPARE);
+  const setCompare = useCallback((next: DocCompare) => {
+    setCompareState(next);
+    const params = new URLSearchParams(window.location.search);
+    const value = compareValue(next);
+    if (value) params.set(COMPARE_PARAM, value);
+    else params.delete(COMPARE_PARAM);
+    replaceQuery(params);
+  }, []);
   const [mode, setMode] = useState<"read" | "preview">("read");
   const [builderOpen, setBuilderOpen] = useState(false);
   const [currency, setCurrency] = useLinkCurrency(localCurrency);
@@ -122,6 +147,13 @@ export function BriefApp({
   const update = useCallback(
     (next: BriefSelection) => {
       setSelection(next);
+      // A comparison keeps the documents still in the brief; a panel on a
+      // pair of documents closes with either of them.
+      const kept = compareWithin(compare, next.docs);
+      if (kept !== compare) setCompareState(kept);
+      setPanels((stack) =>
+        stack.some((p) => p.kind === "docPair" && !(next.docs.includes(p.a) && next.docs.includes(p.b))) ? [] : stack,
+      );
       // A shallow URL update keeps the brief shareable without a server
       // round trip; every number is computed here from the source.
       const params = new URLSearchParams(selectionQuery(next, source));
@@ -131,11 +163,11 @@ export function BriefApp({
         const value = current.get(key);
         if (value) params.set(key, value);
       }
-      const query = params.toString();
-      const url = `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`;
-      window.history.replaceState(window.history.state, "", url);
+      const value = compareValue(kept);
+      if (value) params.set(COMPARE_PARAM, value);
+      replaceQuery(params);
     },
-    [source],
+    [source, compare],
   );
 
   const scope = useMemo(() => scopeOf(source, selection.docs), [source, selection.docs]);
@@ -164,6 +196,12 @@ export function BriefApp({
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (params.docs || params.lens || params.sections) setSelection((cur) => keepUnchanged(cur, linked));
     followExploreLink(params, linked.docs);
+    // Two documents the link compares: chosen, with their panel open.
+    const linkedCompare = parseCompare(params, linked.docs);
+    if (linkedCompare?.a && linkedCompare.b) {
+      setCompareState(linkedCompare);
+      setPanels([{ kind: "docPair", a: linkedCompare.a, b: linkedCompare.b }]);
+    }
     // Once, as the page loads.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -177,11 +215,15 @@ export function BriefApp({
   const handlers: SectionHandlers = useMemo(
     () => ({
       onOpenPair: (a, b) => setPanels([{ kind: "pair", a, b }]),
-      onOpenDocPair: (a, b) => setPanels([{ kind: "docPair", a, b }]),
+      // Opening a pair of documents, from anywhere, chooses the two.
+      onOpenDocPair: (a, b) => {
+        setCompare({ a, b });
+        setPanels([{ kind: "docPair", a, b }]);
+      },
       onOpenCommitment: (id) => setPanels([{ kind: "commitment", id }]),
       onOpenTheme: (type, name) => setPanels([{ kind: "theme", type, name }]),
     }),
-    [],
+    [setCompare],
   );
 
   // A target from the overview goes to the ring's centre, and the reader with it.
@@ -256,6 +298,8 @@ export function BriefApp({
                   onOpenTheme={handlers.onOpenTheme}
                   onOpenCommitment={handlers.onOpenCommitment}
                   onOpenDocPair={handlers.onOpenDocPair}
+                  compare={compare}
+                  onCompare={setCompare}
                   onExplore={explore ? exploreTarget : undefined}
                 />
               ) : undefined

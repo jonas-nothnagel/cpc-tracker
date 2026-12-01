@@ -514,7 +514,7 @@
           },
           "map": {
             "title": "Map of the documents",
-            "body": "The same dots, one block for each pair of documents: each row is a document named at the left, each column a document named under the map, and each dot sits where its two targets meet. Pointing at a block names its two documents and gives its figures; selecting a block opens that pair of documents, and selecting a name puts that document at the centre further down."
+            "body": "The same dots, one block for each pair of documents: each row is a document named at the left, each column a document named under the map, and each dot sits where its two targets meet. Pointing at a block names its two documents and gives its figures; selecting a block opens that pair of documents. Selecting a name holds that document forward, and a second name opens the two; the line beside the map compares any two documents by name."
           },
           "areas": {
             "title": "By thematic area",
@@ -3048,6 +3048,19 @@
         "reinforce": "Strong alignments by pair of documents",
         "apart": "Potential misalignments by pair of documents",
         "doc": "{doc} with each other document"
+      },
+      "compare": {
+        "label": "Compare two documents",
+        "compare": "Compare",
+        "with": "with",
+        "choose": "Choose a document",
+        "open": "Open the comparison",
+        "none": "No target pairs between these two documents were compared.",
+        "tipChoose": "Select to compare with another document",
+        "tipWith": "Select to compare with {doc}",
+        "tipLeave": "Select to leave out of the comparison",
+        "first": "First document",
+        "second": "Second document"
       }
     },
     "explore": {

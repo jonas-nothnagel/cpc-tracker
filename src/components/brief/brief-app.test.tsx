@@ -231,12 +231,57 @@ describe("BriefApp from a shared link", () => {
     }
   });
 
+  it("opens the two documents the link compares, and keeps them in the link", () => {
+    renderLinked("?compare=C~A");
+    expect(screen.getByRole("dialog", { name: /Document C.*Document A/ })).toBeTruthy();
+    expect((screen.getByTestId("compare-a") as HTMLSelectElement).value).toBe("C");
+    expect((screen.getByTestId("compare-b") as HTMLSelectElement).value).toBe("A");
+    expect(new URLSearchParams(window.location.search).get("compare")).toBe("C~A");
+  });
+
+  it("ignores a comparison with a document the brief leaves out", () => {
+    renderLinked("?docs=A%2CB&compare=A~C");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
   it("ignores what the brief does not hold, and leaves a plain link as it came", () => {
     renderLinked("?docs=Z&focus=nowhere");
     expect(figures()).toEqual(["3 policy documents", "7 targets", "16 target pairs compared"]);
     cleanup();
     renderLinked("");
     expect(window.location.search).toBe("");
+  });
+});
+
+describe("BriefApp: two documents compared", () => {
+  const compareParam = () => new URLSearchParams(window.location.search).get("compare");
+
+  it("writes two chosen documents into the link, and takes them out when one is let go", () => {
+    renderApp();
+    fireEvent.change(screen.getByTestId("compare-a"), { target: { value: "B" } });
+    expect(compareParam()).toBeNull();
+    fireEvent.change(screen.getByTestId("compare-b"), { target: { value: "C" } });
+    expect(compareParam()).toBe("B~C");
+    fireEvent.click(screen.getByRole("button", { name: "Open the comparison" }));
+    expect(screen.getByRole("dialog", { name: /Document B.*Document C/ })).toBeTruthy();
+    fireEvent.change(screen.getByTestId("compare-b"), { target: { value: "" } });
+    expect(compareParam()).toBeNull();
+  });
+
+  it("keeps the comparison through other choices, and lets go of a document that leaves the brief", () => {
+    renderApp();
+    fireEvent.change(screen.getByTestId("compare-a"), { target: { value: "A" } });
+    fireEvent.change(screen.getByTestId("compare-b"), { target: { value: "C" } });
+    const sections = screen.getByRole("group", { name: "In the brief" });
+    fireEvent.click(within(sections).getByRole("checkbox", { name: /Strongest alignments/ }));
+    expect(compareParam()).toBe("A~C");
+    fireEvent.click(screen.getByRole("checkbox", { name: /Document C/ }));
+    expect(compareParam()).toBeNull();
+    // Two documents are one pair, which the map's headline names.
+    expect(screen.queryByTestId("hub-compare")).toBeNull();
+    fireEvent.click(screen.getByRole("checkbox", { name: /Document C/ }));
+    expect((screen.getByTestId("compare-a") as HTMLSelectElement).value).toBe("A");
+    expect((screen.getByTestId("compare-b") as HTMLSelectElement).value).toBe("");
   });
 });
 
