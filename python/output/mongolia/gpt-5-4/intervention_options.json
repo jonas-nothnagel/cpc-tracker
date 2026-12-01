@@ -1,0 +1,382 @@
+{
+  "schema": 1,
+  "promptVersion": 5,
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "servedBy": [
+    "claude-opus-5-5"
+  ],
+  "builtAt": "2026-12-01T12:33:10Z",
+  "country": "mongolia",
+  "countryName": "Mongolia",
+  "evidenceHash": "2abc9831cf3e4444",
+  "scope": {
+    "docs": [
+      "SECTORAL",
+      "NDC",
+      "NITIPA",
+      "NBSAP",
+      "NAP",
+      "FSS",
+      "NRVTS",
+      "ILDN"
+    ],
+    "docLabels": [
+      "Vision 2050",
+      "NDC",
+      "Res. 91",
+      "NBSAP",
+      "NAP",
+      "FSS",
+      "NRVTS",
+      "ILDN"
+    ],
+    "docNames": [
+      "Vision 2050",
+      "Nationally Determined Contribution",
+      "National targets for implementation of the Paris Agreement",
+      "National biodiversity targets for 2030",
+      "National Adaptation Plan to Climate Change",
+      "Food Supply and Security Measures",
+      "LDN Targets",
+      "Investing in Land Degradation Neutrality"
+    ],
+    "focus": null,
+    "lens": "globe"
+  },
+  "totals": {
+    "targets": 178,
+    "scored": 13404,
+    "flagged": 671,
+    "share": 0.05005968367651447
+  },
+  "asked": {
+    "min": 5,
+    "max": 10
+  },
+  "status": "ok",
+  "options": [
+    {
+      "id": "c23adc80231e",
+      "contentHash": "01bd99ba981a",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Screen food-sector energy and farm support against green subsidy criteria",
+      "intervention": "The government could apply green criteria, as the biodiversity subsidy target plans, when energy, loan and investment support under the food programme is next allocated. This could run through the yearly eligibility rules for that support.",
+      "reasoning": "The food programme offers cheaper electricity, heat and fuel to food producers, and long-term finance for new livestock and feed farms. The National biodiversity targets for 2030 aim to reform support that harms nature, and Vision 2050 aims to reduce it. Without shared criteria, the same support may grow under one plan and be cut back under another.",
+      "checkFirst": "Whether green criteria for subsidies have been drafted, which food programme support lines they would cover, and how Vision 2050's own text words its subsidy aim.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "FSS_11__NBSAP_16",
+            "FSS_11__SECTORAL_15",
+            "FSS_18__NBSAP_16",
+            "FSS_29__NBSAP_16"
+          ]
+        },
+        {
+          "type": "nationalTarget",
+          "ids": [
+            "NT16"
+          ]
+        }
+      ],
+      "confidence": "high",
+      "check": {
+        "verdict": "partly",
+        "unsupportedClaims": [
+          "This could run through the yearly eligibility rules for that support (no annual allocation or eligibility cycle is shown in the evidence)"
+        ]
+      },
+      "synthesisedTargets": [
+        "SECTORAL_15"
+      ],
+      "quote": {
+        "row": "NT16",
+        "text": "Harmful subsidies have been identified but not yet translated into policy decisions."
+      }
+    },
+    {
+      "id": "58657b87fcac",
+      "contentHash": "40aacb673e45",
+      "kind": "coordination",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Track livestock support against pasture carrying capacity with one indicator",
+      "intervention": "Programmes that fund intensive livestock, feed supply and herder water points could report on one shared indicator of herd numbers against pasture carrying capacity. Support could then be steered toward animal quality rather than larger grazing herds.",
+      "reasoning": "The food programme aims at 50.0 thousand head of beef breeds and 50.0 thousand of dairy breeds, plus more feed. Vision 2050 aims to keep livestock numbers within what pastures can carry. If support adds animals that graze, the two aims may pull apart.",
+      "checkFirst": "Whether the supported intensive farms are stall-fed or rely on pasture, and how Vision 2050's own text sets the herd limit.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "FSS_18__SECTORAL_1",
+            "FSS_28__SECTORAL_1",
+            "NDC_11__SECTORAL_1",
+            "NITIPA_2__SECTORAL_1"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "synthesisedTargets": [
+        "SECTORAL_1"
+      ]
+    },
+    {
+      "id": "c6ae908bb1bd",
+      "contentHash": "533399e5c7b0",
+      "kind": "funding_pathway",
+      "area": "finance",
+      "horizon": "now",
+      "title": "Review shared contracts for irrigation and herder water points",
+      "intervention": "The government could review the public contracts that serve both irrigated cropland and livestock water supply, to see whether they draw on the same water sources. The findings could inform water permits for later contracts.",
+      "reasoning": "Vision 2050 aims to expand irrigated farming, and the food programme aims to grow irrigated rice and sugar beet. The adaptation plan and the Nationally Determined Contribution add wells, ponds and water points for herders. Several public contracts serve both sides, so the same local water may be counted on twice.",
+      "checkFirst": "Which water bodies the shared contracts actually use, whether permits account for both irrigation and herder needs, and how Vision 2050's own text words the irrigation aim.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "FSS_21__NAP_10",
+            "FSS_21__NDC_11",
+            "NAP_10__SECTORAL_8",
+            "NDC_11__SECTORAL_8"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "synthesisedTargets": [
+        "SECTORAL_8"
+      ]
+    },
+    {
+      "id": "03054a24ebe6",
+      "contentHash": "f699dffbd910",
+      "kind": "coordination",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Build one water estimate shared by farming and ecosystem programmes",
+      "intervention": "Programmes expanding irrigation and those protecting water and drylands could use one shared estimate of available water for each river basin. It could guide water permits and the siting of new ponds and irrigation.",
+      "reasoning": "The food programme expands irrigated cash crops, while the biodiversity targets seek secure drinking water and efficient water use. The adaptation plan protects water in land hit by desertification, where the Nationally Determined Contribution builds irrigation ponds and canals. Each counts on the same limited water.",
+      "checkFirst": "Whether a basin-level estimate of available water already exists and whether it covers groundwater as well as rivers and lakes.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "FSS_21__NBSAP_9",
+            "NAP_4__NDC_4",
+            "NBSAP_14__SECTORAL_8"
+          ]
+        },
+        {
+          "type": "nationalTarget",
+          "ids": [
+            "NT02"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "partly",
+        "unsupportedClaims": [
+          "the Nationally Determined Contribution builds irrigation ponds and canals (canals are not mentioned in the evidence)"
+        ]
+      },
+      "synthesisedTargets": [
+        "SECTORAL_8"
+      ],
+      "quote": {
+        "row": "NT02",
+        "text": "Furthermore, the sustainable use of water resources is being hindered by inadequate planning regarding the number of water points, resource management, and rational utilization."
+      }
+    },
+    {
+      "id": "4d68d9c392bb",
+      "contentHash": "726989c5f3d8",
+      "kind": "implementation_pathway",
+      "area": "implementation",
+      "horizon": "now",
+      "title": "Check new farmland sites against planned protected areas first",
+      "intervention": "Before up to 200,000 hectares of newly reclaimed land are turned into farmland, candidate sites could be checked against planned protected areas and wildlife corridors. The national land-use planning scheme, which the food programme already names, could carry this check.",
+      "reasoning": "The food programme aims to convert new land to farming and add irrigated cropland. The biodiversity targets aim to protect 30% of the country, and the Nationally Determined Contribution aims to enlarge protected areas and corridors. Both draw on the same land, so the order of decisions matters.",
+      "checkFirst": "Where the land planned for conversion lies, and whether candidate protected areas and corridors are mapped in a form land-use planners can use.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "FSS_15__ILDN_3",
+            "FSS_15__NBSAP_3",
+            "FSS_15__NDC_1"
+          ]
+        },
+        {
+          "type": "area",
+          "ids": [
+            "globe:globe_7"
+          ]
+        },
+        {
+          "type": "nationalTarget",
+          "ids": [
+            "NT01"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "quote": {
+        "row": "NT01",
+        "text": "Further implementation should strengthen inter-sectoral coordination, link public and private budgets/financing to Target 1 actions, ensure institutional stability, and improve M&E and accountability systems (including incentives) at all levels."
+      }
+    },
+    {
+      "id": "694f1c7dd878",
+      "contentHash": "b5fc05da9987",
+      "kind": "funding_pathway",
+      "area": "finance",
+      "horizon": "now",
+      "title": "Compare soil protection contracts with planned cropland and fodder expansion",
+      "intervention": "The government could review the public contracts that serve both farmland expansion and the national soil protection programme, and map where each will act. This could keep new cultivation away from land being restored.",
+      "reasoning": "The food programme expands cropland and fodder supply, while Vision 2050 plans a national programme to protect soil and combat desertification. Public contracts serve both aims at once. If new cultivation reaches fragile or restored land, the gains from soil protection may be lost.",
+      "checkFirst": "Where works under the shared contracts are located, whether planned expansion areas include degraded land, and how Vision 2050's own text words the soil programme.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "FSS_15__SECTORAL_12",
+            "FSS_18__SECTORAL_12"
+          ]
+        },
+        {
+          "type": "nationalTarget",
+          "ids": [
+            "NT08"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "synthesisedTargets": [
+        "SECTORAL_12"
+      ],
+      "quote": {
+        "row": "NT08",
+        "text": "Minimize land-use change: Limit the conversion of fallow and natural lands; reduce land-use changes overall; and, in particular, designate biodiversity-critical areas for protection based on comprehensive ecological, social, and economic assessments, withdrawing them from intensive use where necessary."
+      }
+    },
+    {
+      "id": "d1457c00c511",
+      "contentHash": "c21193e8e0a6",
+      "kind": "implementation_pathway",
+      "area": "implementation",
+      "horizon": "now",
+      "title": "Plan hydropower plant sites with source protection and river flow rules",
+      "intervention": "The siting and design of the two planned hydropower plants could be checked against freshwater source areas planned for protection and against ecological flow rules. The environmental impact assessment for each plant could carry this check.",
+      "reasoning": "The Paris Agreement targets cut emissions through two new hydropower plants. Vision 2050 aims to protect freshwater source areas and river sources, and the Nationally Determined Contribution aims to set ecological flows. Dams change river flows and habitats in the same river systems.",
+      "checkFirst": "Where the two plants and their reservoirs would lie, and whether those sites overlap source areas that Vision 2050's own text names for protection.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "NAP_3__NITIPA_7",
+            "NDC_3__NITIPA_7",
+            "NITIPA_7__SECTORAL_10"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "partly",
+        "unsupportedClaims": [
+          "The environmental impact assessment for each plant could carry this check."
+        ]
+      },
+      "synthesisedTargets": [
+        "SECTORAL_10"
+      ]
+    },
+    {
+      "id": "ae20fbd45ede",
+      "contentHash": "4dcff34e75a5",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Add land-use conditions to support for households moving to rural farming",
+      "intervention": "Support for citizens and businesses moving from the capital into farming could carry conditions on where and how intensively they graze or cultivate. Loan rules could exclude protected areas and corridors and link herd size to pasture capacity.",
+      "reasoning": "The food programme supports relocated households to take up livestock farming and agriculture. The Nationally Determined Contribution expands protected land and seeks sustainable pasture use and restoration, and Vision 2050 limits herds to pasture capacity. New entrants may add grazing in pastures already under pressure.",
+      "checkFirst": "How relocation support is delivered in practice, and whether current loan terms already carry land-use or stocking conditions.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "FSS_13__NDC_1",
+            "FSS_13__NDC_13",
+            "FSS_13__SECTORAL_1"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "partly",
+        "unsupportedClaims": [
+          "New entrants may add grazing in pastures already under pressure (that pastures are already under pressure is not stated)"
+        ]
+      },
+      "synthesisedTargets": [
+        "SECTORAL_1"
+      ]
+    },
+    {
+      "id": "23d076c92c8e",
+      "contentHash": "03662d28975a",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "next_revision",
+      "title": "Consider how water transfer studies relate to source area protection",
+      "intervention": "The next update of the Nationally Determined Contribution could take up how its water storage, flow transfer and hydropower studies relate to freshwater source areas planned for protection. This is a matter for that update, not a change to current targets.",
+      "reasoning": "The water target of the Nationally Determined Contribution includes possible flow transfer from the Selenge and Orkhon basins to the Gobi, plus canals and ponds. Vision 2050 aims to protect freshwater source areas, and the LDN Targets expand special protected areas. These may cover the same basins.",
+      "checkFirst": "Whether the flow transfer and hydropower studies have started, and which source areas Vision 2050's own text names for protection.",
+      "evidence": [
+        {
+          "type": "pair",
+          "ids": [
+            "NDC_4__NRVTS_24",
+            "NDC_4__SECTORAL_10"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "synthesisedTargets": [
+        "SECTORAL_10"
+      ]
+    }
+  ],
+  "rejected": [],
+  "corrections": [],
+  "calls": {
+    "draft": 1,
+    "retry": 0,
+    "check": 9,
+    "topUp": 0
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "promptVersion": 5,
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "servedBy": [
+    "claude-opus-5-5"
+  ],
+  "builtAt": "2026-12-01T12:36:47Z",
+  "country": "cote-divoire",
+  "countryName": "Côte d'Ivoire",
+  "evidenceHash": "2023b7511b37293b",
+  "scope": {
+    "docs": [
+      "NDC",
+      "NBT",
+      "LDN"
+    ],
+    "docLabels": [
+      "NDC",
+      "NBT",
+      "LDN"
+    ],
+    "docNames": [
+      "Nationally Determined Contributions 3.0",
+      "National Biodiversity Targets",
+      "Land Degradation Neutrality targets"
+    ],
+    "focus": null,
+    "lens": "globe"
+  },
+  "totals": {
+    "targets": 209,
+    "scored": 5215,
+    "flagged": 128,
+    "share": 0.024544582933844677
+  },
+  "asked": {
+    "min": 5,
+    "max": 10
+  },
+  "status": "ok",
+  "options": [
+    {
+      "id": "f2cb285a92fd",
+      "contentHash": "e1dffba60c13",
+      "kind": "coordination",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Screen bare land recovery sites against conservation priority areas",
+      "intervention": "The land and biodiversity programmes could jointly screen candidate sites for recovering 7,200 hectares of bare land for farming. The screen could use shared maps of planned protected areas and known habitat of threatened species.",
+      "reasoning": "The Land Degradation Neutrality targets aim to bring bare land back into farming. The National Biodiversity Targets aim to expand protected areas toward 30% of land and sea and to protect threatened species' habitat. If the same land suits both uses, the two aims may pull apart at site level.",
+      "checkFirst": "Whether the candidate sites for bare land recovery have been identified, and whether any overlap areas proposed for protection or known threatened species habitat.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "LDN_6",
+            "NBT_13",
+            "NBT_6"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "LDN_6__NBT_13",
+            "LDN_6__NBT_6"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "57551705dae6",
+      "contentHash": "cbadd5a41b09",
+      "kind": "implementation_pathway",
+      "area": "implementation",
+      "horizon": "now",
+      "title": "Check land status of recovery sites against forest monitoring coverage",
+      "intervention": "Before bare land is brought into farming, its legal land status could be checked against the forest areas covered by enhanced monitoring. Recovery work could start first on sites clearly outside classified, rural domain and agroforest areas.",
+      "reasoning": "The land targets aim to recover bare land for farming. The climate plan aims to extend enhanced monitoring to all agroforests, classified forests and rural domain forests, from about 25% in 2024. Where land status is unclear, new farming may add pressure on forests the climate plan seeks to protect.",
+      "checkFirst": "Whether the bare land planned for recovery lies inside or next to classified, rural domain or agroforest areas, and how clear its land status and tenure are.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "LDN_6",
+            "NDC_135",
+            "NDC_136"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "LDN_6__NDC_135",
+            "LDN_6__NDC_136"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "378b846c7fe8",
+      "contentHash": "b421d4fefaa0",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Set sourcing rules for biomass power plant fuel",
+      "intervention": "Guidance could set where fuel for the planned 122 megawatts of biomass power may come from, for example farm and processing residues rather than natural forests or restored land. The guidance could apply when biomass plants are licensed or approved.",
+      "reasoning": "The climate plan aims to build 122 megawatts of biomass power by 2035, from none in 2020. The biodiversity targets aim to protect natural areas and avoid harm to nature from climate action, and the land targets aim to expand forest cover. If plant fuel comes from forests or restored land, these aims may pull apart.",
+      "checkFirst": "What fuel the planned biomass plants are expected to use, and whether any sourcing conditions already apply under energy or environmental permits.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "LDN_1",
+            "NBT_11",
+            "NBT_14",
+            "NDC_35"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "LDN_1__NDC_35",
+            "NBT_11__NDC_35",
+            "NBT_14__NDC_35"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "0bd48ea69e1f",
+      "contentHash": "c09de19a3779",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Add nature screening to approval of new irrigation facilities",
+      "intervention": "Approval of new or rehabilitated irrigation and farm water facilities could include a check on nearby protected areas, threatened species habitat and river water needs. The check could sit alongside the existing aim of using nature-based solutions in these facilities.",
+      "reasoning": "The climate plan aims to develop irrigation and farm water infrastructure. The biodiversity targets aim to expand protected areas, restore ecologically important areas and protect threatened species. Facilities may draw on the same land and water, so the aims may pull apart where they share a watershed.",
+      "checkFirst": "Whether planned irrigation facilities lie in watersheds that hold protected areas or threatened species habitat, and what environmental review they already undergo.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "NBT_13",
+            "NBT_19",
+            "NBT_6",
+            "NDC_124"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "NBT_13__NDC_124",
+            "NBT_19__NDC_124",
+            "NBT_6__NDC_124"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "760fd35f9c13",
+      "contentHash": "8ff220ad3859",
+      "kind": "implementation_pathway",
+      "area": "implementation",
+      "horizon": "now",
+      "title": "Plan farm productivity gains with nature-friendly practices first",
+      "intervention": "Work to raise productivity on 800,000 hectares of farmland could give priority to low-impact practices where farms border ecologically important areas or species habitat. Priority biodiversity areas could be left out of intensification work.",
+      "reasoning": "The land targets aim to raise productivity on farmland that is losing it. The biodiversity targets aim to reduce pressure from intensive farming, protect threatened species and expand protected areas. If gains come from heavier inputs or land change near sensitive sites, the aims may pull apart.",
+      "checkFirst": "Which practices the productivity programme plans to use, and how much of the 800,000 hectares lies near protected areas or threatened species habitat.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "LDN_5",
+            "NBT_13",
+            "NBT_19",
+            "NBT_6"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "LDN_5__NBT_13",
+            "LDN_5__NBT_19",
+            "LDN_5__NBT_6"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "a1990c49b2b2",
+      "contentHash": "c4744be0d077",
+      "kind": "coordination",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Track forest conversion jointly across energy and farm programmes",
+      "intervention": "The energy and agriculture programmes could report forest land used by their projects into one shared count of forest conversion. This count could be read against the limit of 1% forest conversion.",
+      "reasoning": "The land targets limit forest conversion to other uses to 1%. The climate plan aims for 46.3% renewable power by 2035 and wider climate-smart farming, both of which need land. Without a shared count, siting choices in each programme may together pull against the conversion limit.",
+      "checkFirst": "Whether a single national count of forest conversion already exists and whether energy and farming projects feed into it.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "LDN_3",
+            "NDC_120",
+            "NDC_30"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "LDN_3__NDC_120",
+            "LDN_3__NDC_30"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "006eb71e0e97",
+      "contentHash": "fb0a61f036bd",
+      "kind": "coordination",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Plan forest expansion and irrigation together by watershed",
+      "intervention": "Forest and agriculture planners could map where new forest cover and new irrigation facilities are planned in the same watersheds. Shared watershed plans could settle land and water use before works begin.",
+      "reasoning": "The land targets aim to increase forest cover by 3 million hectares. The climate plan aims to expand irrigation and farm water facilities. Both need land and water, so they may pull apart where they fall in the same landscapes.",
+      "checkFirst": "Whether planned tree planting areas and planned irrigation sites overlap in any watershed, and whether watershed plans exist there.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "LDN_2",
+            "NDC_124"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "LDN_2__NDC_124"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "8c50ccd61f57",
+      "contentHash": "911f427d8a03",
+      "kind": "implementation_pathway",
+      "area": "implementation",
+      "horizon": "now",
+      "title": "Check road works routes near forests and protected areas",
+      "intervention": "Plans to build or upgrade climate-resilient roads in flood-prone areas could be checked against forest areas and protected areas before routes are fixed. Routes or designs could be adjusted where overlap appears.",
+      "reasoning": "The climate plan aims to make roads and buildings more resilient, including new roads in flood-prone areas. The land targets limit forest conversion, and the biodiversity targets aim to expand protected areas. Roads through forests, wetlands or river areas may split habitat and pull against these aims.",
+      "checkFirst": "Where the planned road works lie and whether any cross forests, wetlands or areas proposed for protection.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "LDN_3",
+            "NBT_13",
+            "NDC_167",
+            "NDC_168"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "LDN_3__NDC_167",
+            "NBT_13__NDC_168"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "67345c118692",
+      "contentHash": "4f72a07ecbbc",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "next_revision",
+      "title": "Review nature safeguards for farm measures in the next climate plan",
+      "intervention": "The next revision of the Nationally Determined Contributions could take up how climate-smart farming and resilient rice measures relate to ecologically important areas and threatened species habitat. This is a matter for that revision, not a change to current targets.",
+      "reasoning": "The climate plan aims to spread climate-resilient rice to 70% of rice areas by 2035 and to scale up climate-smart farming. The biodiversity targets aim to reduce farm pressure in sensitive freshwater and land areas and protect species habitat. The current climate measures are broad, so their links to these areas are not stated.",
+      "checkFirst": "Whether rice-growing areas and climate-smart farming zones overlap with wetlands or other ecologically important areas, and when the next climate plan revision is due.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "NBT_19",
+            "NBT_6",
+            "NDC_120",
+            "NDC_129"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "NBT_19__NDC_129",
+            "NBT_6__NDC_120"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    }
+  ],
+  "rejected": [],
+  "corrections": [],
+  "calls": {
+    "draft": 1,
+    "retry": 0,
+    "check": 9,
+    "topUp": 0
+  }
+}

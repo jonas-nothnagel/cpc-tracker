@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -86,6 +87,36 @@ def all_targets_files() -> list[str]:
     if DEFAULT_TARGETS_FILE in found:
         return [DEFAULT_TARGETS_FILE, *[f for f in found if f != DEFAULT_TARGETS_FILE]]
     return found
+
+
+def stem_for(targets_file: str) -> str:
+    """mongolia-targets.json -> mongolia (matches the output dir layout)."""
+    return re.sub(r"-?targets\.json$", "", targets_file)
+
+
+# Mirrors PREFERRED_DEFAULT_SLUGS in src/lib/dashboard-data.ts: the model dir
+# the dashboard shows by default when a country has per-model outputs.
+PREFERRED_MODEL_SLUGS = ["gpt-5-4", "gpt-5-5"]
+
+
+def resolve_out_dir(stem: str, output_dir: Path | None = None) -> Path | None:
+    """A country's output folder as the site reads it: the flat layout, or the
+    dashboard-default model subfolder (Mongolia keeps one folder per model).
+    None when the country has no analysis on disk."""
+    base = (output_dir or OUTPUT_DIR) / stem
+    if (base / "alignment.json").exists():
+        return base
+    if not base.exists():
+        return None
+    candidates = sorted(
+        p for p in base.iterdir()
+        if p.is_dir() and (p / "alignment.json").exists()
+    )
+    for slug in PREFERRED_MODEL_SLUGS:
+        for path in candidates:
+            if path.name == slug:
+                return path
+    return candidates[0] if candidates else None
 
 
 def country_display_name(country: str) -> str:

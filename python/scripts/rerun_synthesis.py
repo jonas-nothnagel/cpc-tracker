@@ -37,7 +37,6 @@ import argparse
 import asyncio
 import json
 import logging
-import re
 import sys
 from pathlib import Path
 
@@ -49,6 +48,8 @@ from src.config import (  # noqa: E402
     OUTPUT_DIR,
     all_targets_files,
     country_display_name,
+    resolve_out_dir,
+    stem_for,
 )
 from src.country_taxonomies import load_country_taxonomies  # noqa: E402
 from src.llm import set_language  # noqa: E402
@@ -72,36 +73,8 @@ logger = logging.getLogger("rerun_synthesis")
 DEFAULT_TARGETS = all_targets_files()
 
 
-def stem_for(targets_file: str) -> str:
-    """mongolia-targets.json -> mongolia (matches the output dir layout)."""
-    return re.sub(r"-?targets\.json$", "", targets_file)
-
-
 def _load(path: Path):
     return json.loads(path.read_text()) if path.exists() else None
-
-
-# Mirrors PREFERRED_DEFAULT_SLUGS in src/lib/dashboard-data.ts: the model dir
-# the dashboard shows by default when a country has per-model outputs.
-PREFERRED_MODEL_SLUGS = ["gpt-5-4", "gpt-5-5"]
-
-
-def resolve_out_dir(stem: str) -> Path | None:
-    """Flat layout, or the dashboard-default model subdir (Mongolia)."""
-    base = OUTPUT_DIR / stem
-    if (base / "alignment.json").exists():
-        return base
-    if not base.exists():
-        return None
-    candidates = sorted(
-        p for p in base.iterdir()
-        if p.is_dir() and (p / "alignment.json").exists()
-    )
-    for slug in PREFERRED_MODEL_SLUGS:
-        for path in candidates:
-            if path.name == slug:
-                return path
-    return candidates[0] if candidates else None
 
 
 async def rerun_country(targets_file: str) -> None:

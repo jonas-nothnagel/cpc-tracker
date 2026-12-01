@@ -1,0 +1,440 @@
+{
+  "schema": 1,
+  "promptVersion": 5,
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "servedBy": [
+    "claude-opus-5-5"
+  ],
+  "builtAt": "2026-12-01T12:35:04Z",
+  "country": "sri-lanka",
+  "countryName": "Sri Lanka",
+  "evidenceHash": "df57cf73765af32b",
+  "scope": {
+    "docs": [
+      "NDC",
+      "NBSAP",
+      "LDN",
+      "NAgP",
+      "NEnvP",
+      "NEneP",
+      "NWRP",
+      "NLTP",
+      "NTP",
+      "NPWM",
+      "NWP",
+      "NPPPP"
+    ],
+    "docLabels": [
+      "NDC",
+      "NBSAP",
+      "LDN",
+      "NAgP",
+      "NEnvP",
+      "NEneP",
+      "NWRP",
+      "NLTP",
+      "NTP",
+      "NPWM",
+      "NWP",
+      "NPPPP"
+    ],
+    "docNames": [
+      "Nationally Determined Contributions 3.0",
+      "Draft National Biodiversity Strategy and Action Plan",
+      "Land Degradation Neutrality document",
+      "National Agriculture Policy",
+      "National Environment Policy",
+      "National Energy Policy",
+      "National Water Resource Policy",
+      "National Land Transport Policy",
+      "National Tourism Policy",
+      "National Policy of Waste Management",
+      "National Wildlife Policy",
+      "National Physical Planning Policy and Plan"
+    ],
+    "focus": null,
+    "lens": "globe"
+  },
+  "totals": {
+    "targets": 225,
+    "scored": 22226,
+    "flagged": 315,
+    "share": 0.01417259065958787
+  },
+  "asked": {
+    "min": 5,
+    "max": 10
+  },
+  "status": "ok",
+  "options": [
+    {
+      "id": "438588722e39",
+      "contentHash": "4df69ed04d0a",
+      "kind": "coordination",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Screen reserved energy sites against planned conservation and wildlife areas",
+      "intervention": "Those planning energy, conservation and land use could compare the sites and corridors reserved for future energy infrastructure with areas planned for conservation. A shared map and a joint check before sites are secured could serve this.",
+      "reasoning": "The National Energy Policy reserves land early for power plants, pipelines and power lines, to avoid costly site changes. The biodiversity plan aims to conserve 30% of land and inland waters, and the wildlife policy aims to protect wildlife resources. Reserved sites may fall in the same places, so these aims may pull apart.",
+      "checkFirst": "Whether specific energy sites have already been earmarked, and whether maps of planned conservation areas exist that could be compared with them.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "NBSAP_3",
+            "NEneP_9"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "NBSAP_3__NEneP_9",
+            "NEneP_9__NPPPP_1",
+            "NEneP_9__NWP_1"
+          ]
+        },
+        {
+          "type": "nationalTarget",
+          "ids": [
+            "NT02"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "quote": {
+        "row": "NT02",
+        "text": "Fragmented execution often results in infrastructure projects being planned in isolation from the national physical planning boundaries."
+      }
+    },
+    {
+      "id": "fb211fc3f5b3",
+      "contentHash": "9db37a11b62f",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Set siting rules for biomass and fuel wood plantations",
+      "intervention": "Guidance under the National Energy Policy could set where new biomass and rubber fuel wood plantations may go. It could keep them off natural forest and land needed for food, using the land suitability classification the National Environment Policy plans.",
+      "reasoning": "The energy policy encourages biomass energy plantations and more rubber plantations for fuel wood, to cut fuel imports. The environment policy aims to raise forest cover to one-third of the land, and the agriculture policy aims for a food system that withstands disasters. All three draw on the same limited land.",
+      "checkFirst": "How much plantation expansion is planned and where, and whether a land suitability classification is already in use.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "NEneP_5",
+            "NEnvP_3"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "NAgP_11__NEneP_5",
+            "NBSAP_10__NEneP_5",
+            "NEneP_5__NEnvP_1",
+            "NEneP_5__NEnvP_3"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "d9b5fb9dd183",
+      "contentHash": "5d1aa5736da5",
+      "kind": "funding_pathway",
+      "area": "finance",
+      "horizon": "now",
+      "title": "Review park road spending against wildlife and protected-area aims",
+      "intervention": "The budget line for improving the road network in national parks could be reviewed against wildlife and protected-area aims. The review could cover routes, scale, animal crossings and limits on traffic.",
+      "reasoning": "The wildlife policy aims to protect, enlarge and connect protected areas. The environment policy plans elephant corridors and safe crossing points on roads. Upgraded park roads can help park management, but they can also split habitats and bring more vehicles.",
+      "checkFirst": "What works the budget line pays for, where the roads run, and whether they cross known elephant routes.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "NEnvP_34",
+            "NWP_9"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "BER_P084__NBSAP_3",
+            "BER_P084__NEnvP_34",
+            "BER_P084__NWP_9"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "77ed788a9718",
+      "contentHash": "d61ef7382c09",
+      "kind": "implementation_pathway",
+      "area": "implementation",
+      "horizon": "now",
+      "title": "Plan visitor zones before new nature tourism sites open",
+      "intervention": "New tourism destinations in natural areas could be planned with conservation managers, with zones and visitor limits set before building starts. The tented safari development in Maduru Oya and Gal Oya National Parks could be an early case.",
+      "reasoning": "The National Tourism Policy aims to develop new destinations based on natural heritage. The biodiversity plan aims to manage protected areas and critical habitats, and the physical planning policy asks all development to conserve sensitive settings. Visitor buildings and traffic may add pressure in the same places.",
+      "checkFirst": "Which new destinations are planned inside or near protected areas, and what the safari development actually includes.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "NTP_14"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "BER_P087__NBSAP_1",
+            "BER_P087__NEnvP_32",
+            "NBSAP_3__NTP_14",
+            "NPPPP_1__NTP_14"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "4b254ae449f2",
+      "contentHash": "bf5af8131287",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "next_revision",
+      "title": "Consider climate goals in the next energy policy revision",
+      "intervention": "The next revision of the National Energy Policy could take up how its gas, oil and refining measures fit the renewable power and emission aims of Nationally Determined Contributions 3.0.",
+      "reasoning": "Nationally Determined Contributions 3.0 aims for 70% renewable electricity by 2030 and a 20.09% cut in emissions against business as usual. The energy policy also plans LNG terminals, oil and gas exploration and more refining for supply security. Both support renewables, but new fossil investments may keep emissions high for many years.",
+      "checkFirst": "Which gas, oil and refining projects are actually planned, and how their timing compares with the 2030 renewable goal.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "NDC_18",
+            "NDC_19",
+            "NEneP_1"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "NDC_18__NEneP_1",
+            "NDC_19__NEneP_5",
+            "NEneP_1__NEnvP_8"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "5cfbf8fc58c4",
+      "contentHash": "a4f969b124ff",
+      "kind": "coordination",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Count energy water needs in river basin planning",
+      "intervention": "Water and energy planners could use the same basin-by-basin estimate of available water when assessing energy projects. Energy water needs could be counted in the sector allocations and river basin plans of the National Water Resource Policy.",
+      "reasoning": "The water policy treats water for homes, food security and the environment as first needs, shared out basin by basin. The energy policy plans biomass plantations, LNG terminals and refining, which may use water and sites in the same basins. Without a shared estimate, energy needs may cut into these priority uses.",
+      "checkFirst": "Whether basin-by-basin water assessments exist, and which planned energy projects lie in basins already short of water.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "NWRP_1",
+            "NWRP_7"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "NDC_17__NEneP_1",
+            "NEneP_1__NWRP_7",
+            "NEneP_5__NWRP_1"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "aebf8d3e5d7b",
+      "contentHash": "c8bb24f2f8eb",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Issue guidance on development near natural reserves",
+      "intervention": "Guidance on the physical plan's aim of using the potential of locations could list reserves, wet zone forests and mangrove sites to keep free of development. It could draw on conservation maps held by the agencies concerned.",
+      "reasoning": "The National Physical Planning Policy and Plan encourages development that uses natural reserves and scenic settings. The wildlife policy calls for urgent conservation of all remaining wet zone forests, and the land degradation document plans mangrove restoration. Development may be steered to the same places.",
+      "checkFirst": "How this part of the physical plan is applied in practice, and whether permits already exclude protected and restoration sites.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "NPPPP_4"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "LDN_4__NPPPP_4",
+            "NBSAP_3__NPPPP_4",
+            "NPPPP_4__NWP_10"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "partly",
+        "unsupportedClaims": [
+          "It could draw on conservation maps held by the agencies concerned."
+        ]
+      }
+    },
+    {
+      "id": "fed9d13711d7",
+      "contentHash": "b5ad49deae67",
+      "kind": "coordination",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Align crop zoning with conservation and forest cover planning",
+      "intervention": "Crop zoning and national cropping plans could use the same land maps as planning for conservation areas and forest cover. A shared indicator of farmland and forest land could track both.",
+      "reasoning": "The agriculture policy aims to raise crop output through crop zoning and cropping plans. The biodiversity plan aims to conserve 30% of land, and the environment policy aims for forest on one-third of the land. If output grows by adding farmland, it may take land meant for these aims.",
+      "checkFirst": "Whether higher crop output is planned on existing farmland or through new land, and in which areas.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "NAgP_13"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "NAgP_13__NBSAP_3",
+            "NAgP_13__NEnvP_3",
+            "NDC_2__NEnvP_3"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "ace4436ea19c",
+      "contentHash": "17edf685ecf0",
+      "kind": "funding_pathway",
+      "area": "finance",
+      "horizon": "now",
+      "title": "Explore payments from power and water users for catchment protection",
+      "intervention": "The payment for ecosystem services approach named in the national biodiversity report could be explored with power generation and water users. Under it, users pay for upstream protection that secures their water and energy supply.",
+      "reasoning": "The national report names such payments in the power and water sectors as a way forward, and states that fiscal tightening limits public incentives. The energy policy plans carbon plantations in hydropower catchments, while the environment policy seeks strict conservation of sensitive catchments. Payments could support catchment protection that serves both.",
+      "checkFirst": "Whether such payments can operate under current law, and which power and water users could take part.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "NBSAP_11"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "NBSAP_11__NEneP_1",
+            "NEneP_6__NEnvP_30"
+          ]
+        },
+        {
+          "type": "nationalTarget",
+          "ids": [
+            "NT11"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "quote": {
+        "row": "NT11",
+        "text": "Ongoing fiscal tightening has limited the government's ability to provide direct subsidies or tax incentives."
+      }
+    },
+    {
+      "id": "80d3e1e302f3",
+      "contentHash": "9496df72ffff",
+      "kind": "implementation_pathway",
+      "area": "implementation",
+      "horizon": "now",
+      "title": "Place carbon plantations away from natural forests and restoration sites",
+      "intervention": "Carbon sequestration plantations under the energy policy could be sited after checking maps of natural wet zone forest and restoration priority sites. Pooling forest and restoration data across agencies could guide this.",
+      "reasoning": "The energy policy plans carbon plantations in hydropower catchments and on land kept for future energy sites. The wildlife policy seeks to conserve all remaining wet zone forests, and the biodiversity plan aims to restore degraded ecosystems. Plantations on these lands may replace natural forest or restoration work.",
+      "checkFirst": "Where carbon plantations are planned and whether up-to-date maps of wet zone forest and restoration sites are available.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "NEneP_6"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "BER_P072__NEneP_6",
+            "NBSAP_1__NEneP_6",
+            "NEneP_6__NWP_10"
+          ]
+        },
+        {
+          "type": "nationalTarget",
+          "ids": [
+            "NT01"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "quote": {
+        "row": "NT01",
+        "text": "The wide distribution of data into many government organisations with the absence of a central data gathering, tracking and evaluation"
+      }
+    }
+  ],
+  "rejected": [],
+  "corrections": [],
+  "calls": {
+    "draft": 1,
+    "retry": 0,
+    "check": 10,
+    "topUp": 0
+  }
+}

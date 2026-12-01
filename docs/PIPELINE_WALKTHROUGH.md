@@ -167,6 +167,25 @@ Precomputed states now cover the full corpus, every single-document-hidden state
 
 ---
 
+## Step 9: Policy Intervention Options (experimental, run by hand)
+
+- **Scripts:** `intervention_evidence.py` (evidence index and pack, no AI), `intervention_prompts.py` (prompts and their provenance), `synthesize_interventions.py` (draft, rule checks, check call), run with `scripts/build_interventions.py`
+- **Writes:** `intervention_evidence.json`, `intervention_options.json`
+- **Model:** Claude Opus 5.5 through the Anthropic API (`ANTHROPIC_API_KEY`), not the pipeline's model
+
+On the branch `experiment/policy-options` only; `run_analysis.py` does not call it.
+
+```bash
+python scripts/build_interventions.py --evidence-only                                   # the index, every country, no AI
+python scripts/build_interventions.py --print-prompt --targets-file mongolia-targets.json   # prompts, provenance, the pack
+python scripts/build_interventions.py --estimate --targets-file mongolia-targets.json       # what a run can cost at most
+python scripts/build_interventions.py --generate --targets-file mongolia-targets.json       # the list (paid)
+```
+
+`select_pack` cuts the evidence for one request by rules R0 to R5 (scope, seed targets covering at least 80% of potential misalignments (50%, the brief's headline rule, until 2026-12-01), seed document pairs and thematic areas with at least 30 scored pairs and a share above the scope's, one pair in full per seed, the other layers per target shown, one size bound). `generate` drafts 5 to 10 options (1 to 5 for a focus), drops ids the pack did not print, retries once when an option breaks a rule, then has each option checked against the text of the evidence it cites (`render_cited`). Options read as not supported, as naming an institution the evidence does not name, as making a money claim or as rewording an adopted target are rejected and stay in the file with the reason. Since prompt version 2 every option carries a `horizon` (`now` or `next_revision`). Prompt version 3 (run for the five countries on 2026-11-30) asks for plain words: the pack lists each document with the name the brief writes for it (`brief_doc_name`, mirroring `briefDocName`), and the rule checks (`plain_word_rules`) reject ids, document codes that are not part of a document's name, the method's own words and sentences over 30 words; an optional `report_quote` must name a cited national report row and stand word for word in its key challenges (`check_quote`), and is kept as `quote`. Prompt version 4 (2026-11-30; Panama re-run on it; all five lists re-run on version 5 with the 80% seed on 2026-12-01) handles a report written in another language: the index carries the row's English display translation (`challengesEn`, from `nr7_{iso}.en.json`), the pack prints it labelled as a machine translation, and the quote must then also give the matching English sentence (`text_en`, kept as `textEn`), word for word in that translation. Answers are cached under `.cache/intervention_options_v{PROMPT_VERSION}/`, so a re-run costs nothing until the prompt or the evidence changes. The brief shows the list after its overview's steps, at full width, as "Recommendations" (`src/components/brief/interventions/`); its old page, `/{country}/brief/interventions`, redirects there. `PROMPTS_REVIEWED` in `intervention_prompts.py` gates every paid call; `TOP_UP_REVIEWED` gates the top-up message.
+
+---
+
 ## Output files (`python/output/{country}/`)
 
 | File | Step | Always? |
@@ -180,6 +199,7 @@ Precomputed states now cover the full corpus, every single-document-hidden state
 | `nr7_pseudo_targets.json`, `nr7_alignment.json` | 6b (opt-in) | if NR7 data and the run is requested |
 | `data/external/nr7_{iso3}.json` (under `python/data/`, not `output/`) | 6b | if NR7 data |
 | `budget_alignment.json`, `budget_pseudo_targets.json` | 7 | if BER data |
+| `intervention_evidence.json`, `intervention_options.json` | 9 (experimental) | only when run by hand |
 | `status.json`, `footprint.json` | all | yes (progress + footprint) |
 
 ---
