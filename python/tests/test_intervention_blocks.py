@@ -138,3 +138,24 @@ def test_a_block_keeps_the_basis_it_was_written_from(countryx_pack):
     _, _, blocks = countryx_pack
     assert blocks[0]["basis"]["area"] == "globe_9"
     assert block_from_basis(blocks[1]["basis"], build_evidence_index("countryx"))["text"] == blocks[1]["text"]
+
+
+# Piece 3 ended with no human rights lens on the spending table (Jonas, 2 December
+# 2026); the block states the budget lines read under the themes as a fact.
+@pytest.mark.parametrize(("stem", "line"), [
+    ("mongolia", "0 of the 28 reviewed budget lines engage a theme."),
+    ("sri-lanka", "5 of the 106 reviewed budget lines engage a theme."),
+])
+def test_the_human_rights_block_states_how_many_budget_lines_engage_a_theme(stem, line):
+    blocks = {b["id"]: b for b in evidence_blocks(build_evidence_index(stem))}
+    text = blocks["coverage:hr"]["text"].splitlines()
+    assert line in text
+    assert text.index(line) == len(text) - 2  # before the themes with no target
+    engaging, read = (int(w) for w in line.split()[0:4:3])
+    assert blocks["coverage:hr"]["basis"]["budgetLines"] == {"engaging": engaging, "read": read}
+
+
+def test_without_a_review_read_under_the_themes_the_block_states_no_count():
+    block = {b["id"]: b for b in evidence_blocks(build_evidence_index("countryx"))}["coverage:hr"]
+    assert "budget lines" not in block["text"]
+    assert "budgetLines" not in block["basis"]

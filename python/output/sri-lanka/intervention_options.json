@@ -430,14 +430,14 @@
     },
     {
       "id": "4b8f6ab47e54",
-      "contentHash": "423e41efd582",
+      "contentHash": "c7367b743a0c",
       "kind": "funding_pathway",
       "area": "finance",
       "horizon": "now",
-      "title": "Map how biodiversity planning and finance targets are paid for",
-      "intervention": "Map which budgets pay for the planning and finance targets, including recurrent agency budgets and donor projects that the biodiversity spending review does not cover. This mapping could feed the biodiversity plan's resource mobilisation work and annual budget preparation.",
-      "reasoning": "Biodiversity planning and finance holds 25% of the targets placed in a thematic area, while 1% of the reviewed biodiversity spending for 2015-2024 falls under it. The lines counted there pay for wildlife trade convention work, a land use climate transparency project and preparation of the biodiversity plan. The national report on the funding and capacity target states that the economic crisis is limiting public budget allocations.",
-      "checkFirst": "Which budgets outside the reviewed biodiversity lines, such as staff, agency or donor budgets, already pay for planning, data and finance work under these targets.",
+      "title": "Review how biodiversity planning and finance targets are paid for",
+      "intervention": "Map which budgets pay for the planning, finance and data targets in this area, including budgets outside the reviewed biodiversity lines. This could be done through the annual budget process and the biodiversity finance work already under way.",
+      "reasoning": "Biodiversity planning and finance holds 25% of the targets placed in an area, 56 of 225, but 1% of the reviewed biodiversity spending for 2015-2024. The budget lines read into it cover the endangered species trade convention, climate transparency for land use, and preparing the biodiversity strategy. The review counts biodiversity-relevant lines only, so other budgets may pay for these targets, and the national report notes weak tracking of biodiversity finance.",
+      "checkFirst": "Which ministry and sector budgets outside the reviewed biodiversity lines already pay for planning, finance and data work under these targets?",
       "evidence": [
         {
           "type": "target",
@@ -465,7 +465,7 @@
       },
       "quote": {
         "row": "NT15",
-        "text": "Economic crisis limiting public budget allocations"
+        "text": "Dependence on donor funding rather than domestic self-financing"
       },
       "basis": {
         "type": "spending",
@@ -565,14 +565,14 @@
     },
     {
       "id": "da3ef606b297",
-      "contentHash": "f176a1440a73",
+      "contentHash": "8dc2918c7ee4",
       "kind": "policy_adjustment",
       "area": "alignment",
       "horizon": "next_revision",
-      "title": "Consider environmental defenders in the next biodiversity plan revision",
-      "intervention": "The next revision of the Draft National Biodiversity Strategy and Action Plan could take up whether and how to address people who defend environmental and land rights. It could also consider how access to justice for indigenous communities near protected areas is supported.",
-      "reasoning": "Among the documents in scope, 4 targets engage access to justice and 11 engage Indigenous Peoples and local communities, while no target engages environmental human rights defenders. The national report on data, participation and access to justice describes indigenous people held in protected areas despite access permits. It reports that human rights defenders and environmental organisations intervened in such cases.",
-      "checkFirst": "Whether laws, regulations or policies outside the documents in scope already protect environmental human rights defenders, and whether experts confirm this draft theme list.",
+      "title": "Consider environmental rights defenders in the next biodiversity strategy revision",
+      "intervention": "The next revision of the Draft National Biodiversity Strategy and Action Plan could take up whether and how to recognise people who defend environmental rights. It could draw on the national report's account of court cases on access to protected areas.",
+      "reasoning": "Of the 225 targets, 56 engage at least one human rights theme, but none engage environmental human rights defenders. The national report describes indigenous people held for entering protected areas, with rights defenders and environmental groups helping them in court. This does not show the issue is neglected, since laws and documents outside this analysis may cover it.",
+      "checkFirst": "Whether laws, court practice or policies outside these twelve documents already protect environmental human rights defenders, and whether the draft themes are confirmed by expert review.",
       "evidence": [
         {
           "type": "target",
@@ -593,7 +593,7 @@
           ]
         }
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "check": {
         "verdict": "supported",
         "unsupportedClaims": []
@@ -653,7 +653,11 @@
           }
         ],
         "engaged": 56,
-        "total": 225
+        "total": 225,
+        "budgetLines": {
+          "engaging": 5,
+          "read": 106
+        }
       }
     }
   ],
@@ -680,6 +684,24 @@
       "calls": {
         "add": 1,
         "retry": 0,
+        "check": 2
+      },
+      "rejected": []
+    },
+    {
+      "promptVersion": 6,
+      "builtAt": "2026-12-02T16:18:20Z",
+      "blocks": [
+        "spend:globe_5",
+        "coverage:hr"
+      ],
+      "model": "claude-opus-5-5",
+      "servedBy": [
+        "claude-opus-5-5"
+      ],
+      "calls": {
+        "add": 1,
+        "retry": 1,
         "check": 2
       },
       "rejected": []

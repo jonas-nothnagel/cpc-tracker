@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { uploadsAvailable } from "@/lib/upload/available";
+import { howItWorksPath } from "@/lib/how-it-works";
 
 interface HeaderProps {
   subtitle?: string;
@@ -51,17 +52,19 @@ export function Header({
   const uploadItem = uploadsAvailable(currentCountryId ?? basePath?.replace(/^\//, ""))
     ? [{ href: `${basePath ?? ""}/upload`, label: t("nav.uploadData") }]
     : [];
+  // How it works: a country shared on its own has its own, told on its data.
+  const howItWorksHref = howItWorksPath(currentCountryId ?? basePath?.replace(/^\//, ""));
   const navItems = basePath
     ? [
         { href: basePath, label: t("nav.home") },
         ...exploreItem,
-        { href: "/methodology", label: t("nav.howItWorks") },
+        { href: howItWorksHref, label: t("nav.howItWorks") },
         ...uploadItem,
       ]
     : [
         { href: "/", label: t("nav.home") },
         ...exploreItem,
-        { href: "/methodology", label: t("nav.howItWorks") },
+        { href: howItWorksHref, label: t("nav.howItWorks") },
         ...uploadItem,
       ];
 
