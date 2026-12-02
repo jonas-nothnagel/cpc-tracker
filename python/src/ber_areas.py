@@ -79,6 +79,38 @@ Order the array from highest score to lowest.
 {catalogue}"""
 
 
+# Human rights scoring guidance for budget lines, added to the prompt of the
+# `hr` lens only (2 December 2026). PROJECT-DEFINED framing, not source-traced
+# taxonomy text: it is the guidance targets get (classify.py,
+# _HR_SCORING_GUIDANCE), with "the target" read as "what the line pays for".
+# Without it SYSTEM_TEMPLATE asks which theme "describes what the money is
+# spent on", the topical reading classify.py's guidance was written to stop
+# (a mining or data line placed under a rights theme by its subject alone), and
+# the brief would set budget lines placed by topic beside targets scored by
+# engagement in the same lens. Added between the response format and the
+# categories, so every other lens's prompt, and its cached answers, stay as
+# they were. Approved by the project lead on 2 December 2026, with the lens's
+# name below; a test holds both word for word.
+HR_LINE_GUIDANCE = """# HOW TO SCORE THIS TAXONOMY
+These categories are human rights themes. Score whether the line ENGAGES the right, not whether it shares a topic, sector or actor with the theme.
+
+A line engages a right when what it pays for would change whether people can exercise that right - by guaranteeing, extending, protecting, restricting or creating accountability for it, or by removing a barrier to it.
+
+Shared subject matter is NOT engagement:
+- Naming, regulating or funding an actor group does not by itself engage that group's rights. Licensing, market development, industrial policy and sector regulation involving businesses are not the business theme unless the line pays for human rights due diligence, accountability for human rights harms, or remedy.
+- Producing, sharing or using information does not by itself engage the right to information. Scientific data, monitoring systems, research collaboration and inter-agency information exchange are not the information theme unless the line pays for the public's ability to obtain, understand or act on information about decisions that affect them.
+- Naming a group as a beneficiary is not the same as addressing that group's participation, consent, protection or non-discrimination.
+
+Purely technical, financial, infrastructural or administrative lines commonly engage no theme at all. When that is so, return {"ranked": []} - an empty array is a correct and expected answer, not a failure.
+
+Interpret the 0.0-1.0 scale as follows for this taxonomy:
+- 0.85-1.0 the line is spent explicitly on securing, protecting or enforcing this right
+- 0.6-0.84 a clear, deliberate rights dimension, though not the line's main purpose
+- 0.4-0.59 the right is plausibly affected and the information given names the right or its holders
+- 0.2-0.39 indirect; a reviewer could reasonably disagree
+- omit     shared topic, sector or actor only"""
+
+
 ALL_COUNTRIES = ("mongolia", "panama", "sri-lanka")
 
 # The lenses a line can be placed in: where each lens's areas come from, the
@@ -91,7 +123,10 @@ ALL_COUNTRIES = ("mongolia", "panama", "sri-lanka")
 # GGA) and the `tooltip` of Sri Lanka's adaptation taxonomy
 # (python/data/sri-lanka-taxonomies.json) state them. The areas are those the
 # targets are classified with; Sri Lanka's own adaptation lens replaces the GGA
-# there, as it does in the brief.
+# there, as it does in the brief. The human rights lens (2 December 2026)
+# follows the climate lenses' pattern: the brief's lens name in lower case,
+# then its source's title and date as `_sources.hr_categories` states them. It
+# alone adds scoring guidance (HR_LINE_GUIDANCE).
 BER_LENSES: dict[str, dict[str, Any]] = {
     "globe": {
         "categories": "globe_categories",
@@ -122,6 +157,15 @@ BER_LENSES: dict[str, dict[str, Any]] = {
             "from the country's NDC 3.0 and the Global Goal on Adaptation)"
         ),
     },
+    "hr": {
+        "categories": "hr_categories",
+        "countries": ALL_COUNTRIES,
+        "name": (
+            "human rights (UNDP's \"Human rights themes for AI Flagship Policy Coherence Tracker\", "
+            "draft of July 2026)"
+        ),
+        "guidance": HR_LINE_GUIDANCE,
+    },
 }
 
 
@@ -137,11 +181,19 @@ def lens_categories(lens: str, country: str) -> list[dict[str, Any]]:
     return next(t for t in taxonomies if t["taxonomyType"] == spec["taxonomy"])["categories"]
 
 
-def system_prompt(lens_name: str, categories: Sequence[dict[str, Any]]) -> str:
+def system_prompt(lens_name: str, categories: Sequence[dict[str, Any]], guidance: str | None = None) -> str:
     """The framing and the lens's full catalogue, in the classifier's own
-    format. Every line of a lens shares it, so both models can cache it."""
+    format. Every line of a lens shares it, so both models can cache it.
+    A lens's own scoring guidance goes before the categories; without one the
+    prompt is SYSTEM_TEMPLATE alone, as it always was."""
     catalogue = "\n".join(f"- {c['id']}: {c['name']} -- {c.get('description', '')}" for c in categories)
-    return SYSTEM_TEMPLATE.format(lens=lens_name, catalogue=catalogue)
+    prompt = SYSTEM_TEMPLATE.format(lens=lens_name, catalogue=catalogue)
+    if not guidance:
+        return prompt
+    head, marker, tail = prompt.partition("\n\n# CATEGORIES\n")
+    if not marker:
+        raise ValueError("SYSTEM_TEMPLATE has no '# CATEGORIES' heading to place the lens's guidance before")
+    return f"{head}\n\n{guidance}{marker}{tail}"
 
 
 def user_message(description: str) -> str:
@@ -240,9 +292,10 @@ async def place_with_pipeline_model(
     lens_name: str,
     namespace: str = PIPELINE_NAMESPACE,
     max_tokens: int = 900,
+    guidance: str | None = None,
 ) -> dict[str, list[dict[str, Any]]]:
     """code -> ranked areas from the pipeline's model, cached like every call."""
-    system = system_prompt(lens_name, categories)
+    system = system_prompt(lens_name, categories, guidance)
     codes = list(descriptions)
     calls = [{"system": system, "user": user_message(descriptions[c]), "temperature": 0.0, "max_tokens": max_tokens} for c in codes]
     raw = await call_llm_batch(calls, cache_namespace=namespace, desc=f"Budget lines ({lens_name})")
@@ -287,6 +340,7 @@ async def place_with_claude(
     lens_name: str,
     namespace: str = CLAUDE_NAMESPACE,
     enum: bool = True,
+    guidance: str | None = None,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, int]]:
     """code -> {ranked, model} from the second model, and the run's usage.
 
@@ -297,7 +351,7 @@ async def place_with_claude(
     """
     import anthropic  # a dev dependency: only this check needs it
 
-    system = system_prompt(lens_name, categories)
+    system = system_prompt(lens_name, categories, guidance)
     schema = _claude_schema(categories, enum=enum)
     valid = {c["id"] for c in categories}
     client = anthropic.AsyncAnthropic(max_retries=6)
