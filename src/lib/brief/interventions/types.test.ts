@@ -70,3 +70,37 @@ describe("a country's list of intervention options, as read from its file", () =
     expect(parseInterventionsFile([])).toBeNull();
   });
 });
+
+describe("an option resting on an evidence block", () => {
+  const spending = {
+    type: "spending", lens: "globe", area: "globe_9", areaName: "Sustainable use", targets: 93, placed: 250,
+    targetShare: 0.372, spendShare: 0.0212, years: [2020, 2021], lines: ["Water"], byDocument: { "Food Security Programme": 30 },
+    areas: [{ id: "globe_9", name: "Sustainable use", targetShare: 0.372, spendShare: 0.0212 }],
+  };
+  const coverage = {
+    type: "coverage", lens: "hr", engaged: 51, total: 250,
+    themes: [{ id: "hr_access_justice", name: "Access to justice", targets: 0 }],
+  };
+  const parse = (o: Record<string, unknown>) =>
+    parseInterventionsFile({ schema: 1, status: "ok", builtAt: "", options: [optionFixture(), optionFixture({ id: "x", ...o })] })!.options;
+
+  it("keeps the block's figures and its evidence ids", () => {
+    const [, spend] = parse({ evidence: [{ type: "areaSpending", ids: ["spend:globe_9"] }], basis: spending });
+    // What the pack alone needs (line names, counts by document, every area) stays behind.
+    const { lines: _lines, byDocument: _byDocument, areas: _areas, ...core } = spending;
+    expect(spend.basis).toEqual(core);
+    expect(spend.evidence).toEqual([{ type: "areaSpending", ids: ["spend:globe_9"] }]);
+    const [, cover] = parse({ evidence: [{ type: "lensCoverage", ids: ["coverage:hr"] }], basis: coverage });
+    expect(cover.basis).toEqual(coverage);
+  });
+
+  it("leaves out an option whose figures it cannot read", () => {
+    expect(parse({ basis: { ...spending, targetShare: "37%" } }).map((o) => o.id)).toEqual([optionFixture().id]);
+    expect(parse({ basis: { ...coverage, themes: "none" } }).map((o) => o.id)).toEqual([optionFixture().id]);
+    expect(parse({ basis: { type: "other" } }).map((o) => o.id)).toEqual([optionFixture().id]);
+  });
+
+  it("reads an option without a block as before", () => {
+    expect(parse({}).every((o) => o.basis === undefined)).toBe(true);
+  });
+});
