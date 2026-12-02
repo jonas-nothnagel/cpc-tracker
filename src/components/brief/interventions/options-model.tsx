@@ -10,6 +10,7 @@ import {
   discardOrphan,
   editOwn,
   emptyState,
+  isOwnId,
   moveSelected,
   parseState,
   reconcile,
@@ -63,6 +64,16 @@ export interface OptionsModel {
 }
 
 const Model = createContext<OptionsModel | null>(null);
+
+/**
+ * An option's rank and the shortlist's length as the feedback ledger gets
+ * them: among the recommendations only, so nothing of the reader's own
+ * priorities, not even how many there are, leaves the browser.
+ */
+export function ledgerRank(state: ReaderState, id: string): { rank: number; listSize: number } {
+  const listed = state.selected.filter((x) => !isOwnId(x));
+  return { rank: listed.indexOf(id) + 1, listSize: listed.length };
+}
 
 export function useOptions(): OptionsModel {
   const model = useContext(Model);
@@ -157,7 +168,7 @@ function ModelProvider({
       country: countryId,
       option,
       decision,
-      ...(decision === "selected" ? { rank, listSize: next.selected.length } : {}),
+      ...(decision === "selected" ? ledgerRank(next, option.id) : {}),
       locale,
     });
   };
@@ -177,7 +188,11 @@ function ModelProvider({
       const rank = next.selected.indexOf(o.id) + 1;
       setState(next);
       setStatus(say("moved", o, rank));
-      void sendDecision({ country: countryId, option: o, decision: "selected", rank, listSize: next.selected.length, locale });
+      // Passing one of the reader's own priorities is not a move among the
+      // recommendations: the ledger hears nothing of it.
+      const after = ledgerRank(next, o.id);
+      if (after.rank === ledgerRank(state, o.id).rank) return;
+      void sendDecision({ country: countryId, option: o, decision: "selected", ...after, locale });
     },
     note: (o, text) => setState((cur) => setNote(cur, o, text)),
     discardOrphan: (index) => setState((cur) => discardOrphan(cur, index)),

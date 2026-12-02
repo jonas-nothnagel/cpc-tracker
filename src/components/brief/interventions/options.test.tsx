@@ -628,3 +628,39 @@ describe("a reader's own priorities", () => {
     }
   });
 });
+
+describe("a reader's own priorities on the printed shortlist", () => {
+  it("prints own priorities in rank order, marked as the reader's", () => {
+    renderBrief();
+    openOption(/joint siting/);
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Add to shortlist" }));
+    fireEvent.click(within(optionsStep()).getByRole("button", { name: "Add a priority" }));
+    fireEvent.change(within(dialog()).getByRole("textbox", { name: "Title" }), { target: { value: "Fund the dry-land pilots" } });
+    fireEvent.change(within(dialog()).getByRole("textbox", { name: "Description" }), {
+      target: { value: "Start in two provinces." },
+    });
+    const sheet = document.querySelector(".iv-sheet") as HTMLElement;
+    const items = [...sheet.querySelectorAll(".iv-sheet-list > li")] as HTMLElement[];
+    expect(items).toHaveLength(2);
+    expect(within(items[0]).getByText("Priority 1 · Joint planning")).toBeInTheDocument();
+    expect(within(items[1]).getByText("Priority 2 · Added by the reader")).toBeInTheDocument();
+    expect(within(items[1]).getByText("Fund the dry-land pilots")).toBeInTheDocument();
+    expect(within(items[1]).getByText("Start in two provinces.")).toBeInTheDocument();
+    expect(items[1].querySelector(".iv-sheet-figures")).toBeNull();
+  });
+
+  it("sends ranks among the recommendations only", () => {
+    renderBrief();
+    fireEvent.click(within(optionsStep()).getByRole("button", { name: "Add a priority" }));
+    fireEvent.change(within(dialog()).getByRole("textbox", { name: "Title" }), { target: { value: "Mine" } });
+    openOption(/forest line/);
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Add to shortlist" }));
+    expect(within(dialog()).getByText("On your shortlist, priority 2 of 2")).toBeInTheDocument();
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Move up" }));
+    // Passing the reader's own priority is no move among the recommendations.
+    expect(within(dialog()).getByText("On your shortlist, priority 1 of 2")).toBeInTheDocument();
+    expect(vi.mocked(sendDecision).mock.calls.map(([a]) => [a.option.id, a.decision, a.rank, a.listSize])).toEqual([
+      ["opt000000002", "selected", 1, 1],
+    ]);
+  });
+});

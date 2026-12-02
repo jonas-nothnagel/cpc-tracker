@@ -4,8 +4,9 @@ import { useLocale, useTranslations } from "next-intl";
 import { briefDate } from "@/lib/brief/sheet";
 import { useEvidenceLines } from "./evidence-lines";
 import { useFigures } from "./figures";
-import { useOptions } from "./options-model";
+import { useOptions, useOwnTitle } from "./options-model";
 import { RefText } from "./ref-text";
+import { isOwnId, type OwnPriority } from "@/lib/brief/interventions/state";
 import type { InterventionOption } from "@/lib/brief/interventions/types";
 
 /** Marks the page while the selection prints; see options.css. */
@@ -77,13 +78,34 @@ function SheetOption({ option, rank }: { option: InterventionOption; rank: numbe
   );
 }
 
-/** The reader's selected options in their order, each whole, with the
- *  reader's analysis: shown only when the selection is printed. */
+/** A priority the reader added: marked as theirs, with their own words. */
+function SheetOwn({ own, rank }: { own: OwnPriority; rank: number }) {
+  const t = useTranslations("brief.interventions");
+  const title = useOwnTitle();
+  return (
+    <li className="iv-sheet-option">
+      <p className="iv-sheet-kind">
+        {t("sheet.priority", { rank })} · {t("own.added")}
+      </p>
+      <h2 className="iv-sheet-title">{title(own)}</h2>
+      {own.text.trim() && <p className="iv-sheet-step iv-sheet-note">{own.text}</p>}
+    </li>
+  );
+}
+
+type Shortlisted = { option: InterventionOption } | { own: OwnPriority };
+
+/** The reader's selected options and own priorities in their order, each
+ *  whole, with the reader's analysis: shown only when the selection is printed. */
 export function SelectionSheet({ countryName }: { countryName: string }) {
   const t = useTranslations("brief.interventions");
   const locale = useLocale();
-  const { state, byId, file } = useOptions();
-  const selected = state.selected.flatMap((id) => byId.get(id) ?? []);
+  const { state, byId, file, own } = useOptions();
+  const selected = state.selected.flatMap((id): Shortlisted[] => {
+    if (isOwnId(id)) return own.filter((o) => o.id === id).map((o) => ({ own: o }));
+    const option = byId.get(id);
+    return option ? [{ option }] : [];
+  });
   if (selected.length === 0) return null;
   return (
     <section className="iv-sheet" aria-hidden="true">
@@ -96,9 +118,13 @@ export function SelectionSheet({ countryName }: { countryName: string }) {
         })}
       </p>
       <ol className="iv-sheet-list">
-        {selected.map((option, i) => (
-          <SheetOption key={option.id} option={option} rank={i + 1} />
-        ))}
+        {selected.map((entry, i) =>
+          "own" in entry ? (
+            <SheetOwn key={entry.own.id} own={entry.own} rank={i + 1} />
+          ) : (
+            <SheetOption key={entry.option.id} option={entry.option} rank={i + 1} />
+          ),
+        )}
       </ol>
     </section>
   );
