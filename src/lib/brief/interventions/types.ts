@@ -82,8 +82,11 @@ export interface InterventionOption {
   /** One sentence of a cited national report row's key challenges, word for
    *  word (checked by the pipeline, prompt version 3). For a report written
    *  in another language, `textEn` is the matching sentence of its English
-   *  machine translation, also word for word (prompt version 4). */
-  quote?: { row: string; text: string; textEn?: string };
+   *  machine translation, also word for word (prompt version 4). In a list
+   *  translated into another language than the report's, `translation` is
+   *  the matching part of the report's translation into the list's language,
+   *  word for word (python/scripts/translate_interventions.py). */
+  quote?: { row: string; text: string; textEn?: string; translation?: string };
   /** Set on an option resting on an evidence block (prompt version 6): the
    *  block's figures, shown in its panel in place of the target pairs. */
   basis?: OptionBasis;
@@ -186,6 +189,7 @@ function parseOption(raw: unknown): InterventionOption | null {
   const quoteRow = text(rawQuote?.row);
   const quoteText = text(rawQuote?.text);
   const quoteEn = text(rawQuote?.textEn);
+  const quoteTranslation = text(rawQuote?.translation);
   // An option resting on a block shows its figures; one whose figures cannot
   // be read is left out rather than shown without them.
   const basis = o.basis === undefined ? undefined : parseBasis(o.basis);
@@ -205,7 +209,14 @@ function parseOption(raw: unknown): InterventionOption | null {
     check: { verdict, unsupportedClaims: strings(check?.unsupportedClaims) },
     ...(synthesised.length > 0 ? { synthesisedTargets: synthesised } : {}),
     ...(quoteRow && quoteText
-      ? { quote: { row: quoteRow, text: quoteText, ...(quoteEn ? { textEn: quoteEn } : {}) } }
+      ? {
+          quote: {
+            row: quoteRow,
+            text: quoteText,
+            ...(quoteEn ? { textEn: quoteEn } : {}),
+            ...(quoteTranslation ? { translation: quoteTranslation } : {}),
+          },
+        }
       : {}),
     ...(basis ? { basis } : {}),
   };

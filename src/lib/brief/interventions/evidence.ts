@@ -24,6 +24,9 @@ export interface EvidenceNames {
   docPairs: Record<string, { a: string; b: string }>;
   /** A cited thematic area's name. */
   areas: Record<string, string>;
+  /** The brief's name, in the page's language, for each category the
+   *  figures of a cited evidence block name (its area, its themes), by id. */
+  categories?: Record<string, string>;
   /** The ids of the public contracts serving both targets of a cited pair,
    *  where any do; one contract may serve several pairs. */
   contracts?: Record<string, string[]>;
@@ -41,7 +44,7 @@ interface ReportRow {
 type SourceParts = {
   commitments: Pick<BriefSource["commitments"][number], "id">[];
   documents: Pick<BriefSource["documents"][number], "id">[];
-  lenses: Pick<BriefSource["lenses"][number], "taxonomyType" | "categories">[];
+  lenses: Pick<BriefSource["lenses"][number], "id" | "taxonomyType" | "categories">[];
 };
 
 function rowsOf(data: Json, key: string): Json[] {
@@ -106,6 +109,19 @@ export function evidenceNames(
     if (at > 0 && name) areas[id] = name;
   }
 
+  // A block's figures carry English names; the page names the categories as
+  // the brief does in its language (lib/dashboard-data.ts localizes them).
+  const categories: Record<string, string> = {};
+  for (const { basis } of file.options) {
+    if (!basis) continue;
+    const lens = source.lenses.find((l) => l.id === basis.lens);
+    const ids = basis.type === "spending" ? [basis.area] : basis.themes.map((t) => t.id);
+    for (const id of ids) {
+      const name = lens?.categories.find((c) => c.id === id)?.name;
+      if (name) categories[id] = name;
+    }
+  }
+
   const contracts: Record<string, string[]> = {};
   if (contractsFile) {
     for (const [id, pair] of Object.entries(pairs)) {
@@ -114,7 +130,7 @@ export function evidenceNames(
     }
   }
 
-  return { pairs, items, rows, docPairs, areas, contracts };
+  return { pairs, items, rows, docPairs, areas, categories, contracts };
 }
 
 /** Every id the page may mark in the AI's text: the country's targets, and
