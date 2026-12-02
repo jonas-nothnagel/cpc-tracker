@@ -560,3 +560,139 @@ async def test_english_beside_a_translated_quote_must_be_the_translation_s_own_w
     result, call = await run(corpus, [drafts, five()])
     assert call.labels()[:2] == ["draft", "retry"]
     assert reason in call.seen[1]["user"]
+
+
+# ---------------------------------------------------------------------------
+# Additions: one more call for the spending and human rights blocks (piece 2)
+# ---------------------------------------------------------------------------
+
+from src.intervention_blocks import block_from_basis, with_blocks  # noqa: E402
+
+SPEND = {
+    "type": "spending", "lens": "globe", "area": "g1", "areaName": "Forests", "targets": 3, "placed": 5,
+    "targetShare": 0.6, "spendShare": 0.1, "years": [2020, 2021], "byDocument": {"Alpha plan": 3},
+    "lines": ["Forest line"], "areas": [{"id": "g1", "name": "Forests", "targetShare": 0.6, "spendShare": 0.1}],
+}
+COVER = {
+    "type": "coverage", "lens": "hr", "engaged": 2, "total": 7,
+    "themes": [{"id": "hr_a", "name": "Access to justice", "targets": 0}, {"id": "hr_b", "name": "Gender equality", "targets": 2}],
+}
+
+
+def blocks_pack(corpus):  # noqa: F811
+    blocks = [block_from_basis(SPEND, corpus["index"]), block_from_basis(COVER, corpus["index"])]
+    return with_blocks(ie.select_pack(corpus["index"]), blocks), blocks
+
+
+def spend_option(**over) -> dict:
+    return option(
+        "Review how forest work is financed", "funding_pathway", (),
+        evidence=[{"type": "areaSpending", "ids": ["spend:g1"]}], **over,
+    )
+
+
+def cover_option(**over) -> dict:
+    return option(
+        "Consider access to justice at the next plan", "policy_adjustment", (), horizon="next_revision",
+        evidence=[{"type": "lensCoverage", "ids": ["coverage:hr"]}], **over,
+    )
+
+
+@pytest.fixture
+def cleared_add(monkeypatch):
+    monkeypatch.setattr(ip, "ADD_CLEARED_FOR", ("demo",))
+
+
+async def add(corpus, drafts, checks=None, existing=None):  # noqa: F811
+    pack, _ = blocks_pack(corpus)
+    existing = existing or (await run(corpus, [five()]))[0]
+    call = FakeCall(drafts, checks)
+    out = await si.generate_additions(corpus["index"], pack, existing, call=call, now=NOW)
+    return out, call, existing
+
+
+def test_an_option_citing_only_a_block_keeps_the_rules(corpus):  # noqa: F811
+    pack, _ = blocks_pack(corpus)
+    valid, problems = si.validate_draft([spend_option(), cover_option()], pack, corpus["index"])
+    assert problems == [] and len(valid) == 2
+
+
+def test_the_spending_block_is_money_evidence(corpus):  # noqa: F811
+    assert si.money_evidence(corpus["index"], {"areaSpending": ["spend:g1"]}) is True
+    assert si.money_evidence(corpus["index"], {"lensCoverage": ["coverage:hr"]}) is False
+
+
+def test_the_check_rejects_a_claim_that_a_theme_is_neglected():
+    assert si._check_reasons({**SUPPORTED, "absence_claim": False}) == []
+    assert si._check_reasons({**SUPPORTED, "absence_claim": True}) == [
+        "the check found a claim that the country neglects a human rights theme"
+    ]
+
+
+async def test_additions_leave_the_list_as_it_was_and_carry_their_basis(corpus, cleared_add):  # noqa: F811
+    out, call, existing = await add(corpus, [[spend_option(), cover_option()]])
+    before = json.loads(json.dumps(existing, ensure_ascii=False))
+    assert [json.dumps(o, ensure_ascii=False) for o in out["options"][:5]] == [
+        json.dumps(o, ensure_ascii=False) for o in before["options"]
+    ]
+    assert {k: v for k, v in out.items() if k not in ("options", "additions")} == {
+        k: v for k, v in before.items() if k not in ("options", "additions")
+    }
+    added = out["options"][5:]
+    assert [o["basis"] for o in added] == [SPEND, COVER]
+    assert added[0]["evidence"] == [{"type": "areaSpending", "ids": ["spend:g1"]}]
+    assert call.labels() == ["add", "check", "check"]
+    assert out["additions"] == [{
+        "promptVersion": ip.PROMPT_VERSION, "builtAt": NOW, "blocks": ["spend:g1", "coverage:hr"],
+        "model": "claude-opus-5-5", "servedBy": ["claude-opus-5-5"],
+        "calls": {"add": 1, "retry": 0, "check": 2}, "rejected": [],
+    }]
+
+
+async def test_the_add_message_names_the_blocks_and_the_options_kept(corpus, cleared_add):  # noqa: F811
+    out, call, existing = await add(corpus, [[spend_option(), cover_option()]])
+    pack, _ = blocks_pack(corpus)
+    kept = [{"title": o["title"], "kind": o["kind"], "ids": [i for g in o["evidence"] for i in g["ids"]]} for o in existing["options"]]
+    assert call.seen[0]["system"] == ip.DRAFT_SYSTEM
+    assert call.seen[0]["user"] == ip.add_user(["spend:g1", "coverage:hr"], kept, ie.render_pack(pack))
+
+
+async def test_the_check_of_an_added_option_reads_its_block_in_full(corpus, cleared_add):  # noqa: F811
+    _, call, _ = await add(corpus, [[spend_option()]])
+    _, blocks = blocks_pack(corpus)
+    check = next(c for c in call.seen if c["label"] == "check")
+    assert blocks[0]["text"] in check["user"] and blocks[1]["text"] not in check["user"]
+
+
+async def test_an_added_option_resting_on_no_block_or_on_both_is_rejected(corpus, cleared_add):  # noqa: F811
+    both = option(
+        "Review forest work and justice together", "funding_pathway", (),
+        evidence=[{"type": "areaSpending", "ids": ["spend:g1"]}, {"type": "lensCoverage", "ids": ["coverage:hr"]}],
+    )
+    neither = option("Explore shared siting criteria again", pairs=("A_1__B_3",))
+    out, call, existing = await add(corpus, [[both, neither], [both, neither]])
+    assert call.labels() == ["add", "retry"]
+    assert len(out["options"]) == len(existing["options"])
+    reasons = [r["reasons"] for r in out["additions"][0]["rejected"]]
+    assert reasons == [
+        ["rests on both blocks; an added option rests on one"],
+        ["rests on none of the blocks asked for: spend:g1, coverage:hr"],
+    ]
+
+
+async def test_a_second_add_replaces_the_earlier_additions(corpus, cleared_add):  # noqa: F811
+    first, _, existing = await add(corpus, [[spend_option(), cover_option()]])
+    second, _, _ = await add(corpus, [[spend_option()]], existing=first)
+    assert len(second["options"]) == len(existing["options"]) + 1
+    assert len(second["additions"]) == 2
+
+
+async def test_additions_wait_for_a_country_to_be_cleared(corpus):  # noqa: F811
+    with pytest.raises(RuntimeError, match="ADD_CLEARED_FOR"):
+        await add(corpus, [[spend_option()]])
+
+
+async def test_additions_need_a_block_in_the_pack(corpus, cleared_add):  # noqa: F811
+    existing = (await run(corpus, [five()]))[0]
+    with pytest.raises(ValueError, match="no evidence block"):
+        await si.generate_additions(corpus["index"], ie.select_pack(corpus["index"]), existing, call=FakeCall([]), now=NOW)

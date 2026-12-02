@@ -20,7 +20,13 @@ from src.intervention_blocks import (
     widest_gap,
     with_blocks,
 )
-from src.intervention_evidence import ID_TYPES, allowed_ids, build_evidence_index, render_cited, select_pack
+from src.intervention_evidence import (
+    ID_TYPES,
+    allowed_ids,
+    build_evidence_index,
+    render_cited,
+    select_pack,
+)
 
 
 def _coverage(stem: str) -> dict | None:

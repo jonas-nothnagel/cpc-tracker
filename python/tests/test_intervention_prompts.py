@@ -70,8 +70,10 @@ def test_option_schema_is_strict_and_uses_the_shared_vocabulary():
         assert f"- {field}: " in ip.DRAFT_SYSTEM
 
 
-def test_check_schema_matches_the_five_questions():
-    assert ip.CHECK_SCHEMA["required"] == ["verdict", "unsupported_claims", "names_actor", "money_claim", "rewords_target"]
+def test_check_schema_matches_the_six_questions():
+    assert ip.CHECK_SCHEMA["required"] == [
+        "verdict", "unsupported_claims", "names_actor", "money_claim", "rewords_target", "absence_claim",
+    ]
     assert ip.CHECK_SCHEMA["properties"]["verdict"]["enum"] == ["supported", "partly", "not_supported"]
     for field in ip.CHECK_SCHEMA["required"]:
         assert f"{field}: " in ip.CHECK_SYSTEM
@@ -101,11 +103,14 @@ def test_provenance_names_a_source_for_every_block_and_the_review_state():
     assert "project lead's words" in rows[2]["source"]
     assert "project lead's words" in rows[3]["source"] and "2026-11-20" in rows[3]["source"]
     # Version 5 rewords the four kinds' meanings at the project lead's request;
-    # he cleared them on 2026-12-01. Versions 3 and 4 stay cleared.
-    assert ip.PROMPT_VERSION == 5
-    assert ip.PROMPTS_REVIEWED is True and ip.TOP_UP_REVIEWED is False
+    # he cleared them on 2026-12-01. Versions 3 and 4 stay cleared. Version 6's
+    # lines (2026-12-02) are unread.
+    assert ip.PROMPT_VERSION == 6
+    assert ip.PROMPTS_REVIEWED is False and ip.TOP_UP_REVIEWED is False
     unread = [row["block"] for row in rows if "NOT YET REVIEWED" in row["source"]]
-    assert unread == ["Top-up message (top_up_user)"]
+    assert unread[-1] == "Top-up message (top_up_user)"
+    assert [row for row in unread[:-1] if not ("Version 6" in row or "add_user" in row or "Evidence blocks" in row)] == []
+    assert len(unread) == 5
     kinds = next(row for row in rows if row["block"].startswith("How readers see each kind"))
     assert "cleared by the project lead on 2026-12-01" in kinds["source"]
     cleared = [row["block"] for row in rows if "cleared by the project lead on 2026-11-30" in row["source"]]
@@ -123,8 +128,8 @@ def test_provenance_names_a_source_for_every_block_and_the_review_state():
     assert kept == [
         "One-line meaning of each horizon",
         "Untrusted-input sentence (draft and check)",
-        "Rule 3, money",
-        "Rules 1, 2, 4, 5 and 8 (8 was rule 7)",
+        "Rule 3, money, other than its version 6 lines",
+        "Rules 1 (after its first sentence), 2, 4, 5 and 8 (8 was rule 7)",
     ]
     retry = next(row for row in rows if row["block"].startswith("Corrective retry"))
     assert "synthesis_style.corrections_block" in retry["source"]
@@ -197,3 +202,49 @@ def test_money_rule_allows_a_funding_constraint_only_from_the_national_report():
 def test_a_quote_from_a_translated_report_comes_with_the_translation_s_own_sentence():
     assert "text_en is the matching sentence of that translation, copied word for word" in ip.DRAFT_SYSTEM
     assert "Where no row fits, all three are empty." in ip.DRAFT_SYSTEM
+
+
+# Version 6 (piece 2 of the 2 December plan): the handover's proposed lines,
+# word for word; not yet read by the project lead.
+V6_DRAFT = [
+    "It may also hold a THEMATIC AREA SPENDING block, which sets a thematic area's share of the targets beside its share of the reviewed biodiversity spending, and a HUMAN RIGHTS THEMES block, which counts the targets that engage each human rights theme.",
+    "An option that rests on a THEMATIC AREA SPENDING or HUMAN RIGHTS THEMES block names what that block shows and the step a government could consider there.",
+    "1. Evidence. Every option cites at least one pair, national report row, THEMATIC AREA SPENDING block or HUMAN RIGHTS THEMES block from the pack, by its id exactly as printed.",
+    "A THEMATIC AREA SPENDING block says where the reviewed spending sits, never whether an area's targets are funded: other budgets may pay for the same targets. Quote its shares as printed, and do not say or imply that an area is short of money. The step such an option names is to look at how the area is financed, including budgets the review does not cover.",
+    "A funding_pathway option cites money evidence from the pack: a budget line read against a target, a pair with public contracts serving both targets, a national report row that states a funding constraint, or a THEMATIC AREA SPENDING block.",
+    "9. Absence. A HUMAN RIGHTS THEMES block says which themes the targets of the documents in scope engage. A theme with no target is not a finding that the country neglects it: laws and documents outside this analysis may cover it, and the themes are a draft under expert review. Say what the documents in scope show, and name in check_first where an expert could look. Give such an option the horizon next_revision unless the pack shows a step that can be taken now.",
+    "- evidence: the ids the option rests on, grouped by type (target, pair, docPair, area, nationalTarget, areaSpending, lensCoverage).",
+]
+V6_CHECK = [
+    "Answer six questions.",
+    "Quoting an area's share of the targets and of the reviewed spending as the evidence prints them is not such a claim. Saying or implying that the area is underfunded is.",
+    "6. absence_claim: true when the option says or implies that the country neglects, fails or lacks protection for a human rights theme. Saying that no target of the documents in scope engages the theme is not such a claim.",
+]
+
+
+def test_version_6_carries_the_proposed_lines_word_for_word():
+    assert ip.PROMPT_VERSION == 6 and ip.CACHE_NAMESPACE == "intervention_options_v6"
+    for line in V6_DRAFT:
+        assert line in ip.DRAFT_SYSTEM
+    for line in V6_CHECK:
+        assert line in ip.CHECK_SYSTEM
+    # Rule 3's money sentence before version 6 is replaced, not kept beside the new one.
+    assert "or a national report row that states a funding constraint.\n" not in ip.DRAFT_SYSTEM
+
+
+def test_version_6_is_unread_and_the_add_call_is_cleared_for_country_x_only():
+    assert ip.PROMPTS_REVIEWED is False
+    assert ip.ADD_CLEARED_FOR == ("countryx",)
+
+
+def test_add_user_asks_one_option_per_block_and_carries_the_whole_pack():
+    kept = [{"title": "Check the siting", "kind": "coordination", "ids": ["A_1__B_1"]}]
+    text = ip.add_user(["spend:globe_9", "coverage:hr"], kept, "PACK")
+    assert text.startswith(
+        "Write one option for each of these blocks of the evidence pack: spend:globe_9, coverage:hr. "
+        "Each option rests on its block and may also cite targets, pairs and national report rows from the rest "
+        "of the pack where they belong to the same thematic area or theme. The options below are already kept, "
+        "each with the ids it rests on. Do not repeat them. Where a block supports no option under the rules, "
+        "write none for it."
+    )
+    assert "OPTIONS KEPT\n- Check the siting (coordination): A_1__B_1\n\nEVIDENCE PACK\nPACK" in text

@@ -174,8 +174,8 @@ def spending_table(
     reviewed = sum(line["total"] for line in lines)
     areas = []
     for area, name in names.items():
-        mine = sorted((l for l in lines if l["area"] == area), key=lambda l: (-l["total"], l["code"]))
-        spend = sum(l["total"] for l in mine)
+        mine = sorted((ln for ln in lines if ln["area"] == area), key=lambda ln: (-ln["total"], ln["code"]))
+        spend = sum(ln["total"] for ln in mine)
         if not targets_of[area] and not spend > 0:
             continue
         areas.append({
@@ -185,7 +185,7 @@ def spending_table(
             "targetShare": len(targets_of[area]) / placed if placed else 0.0,
             "spend": spend,
             "spendShare": spend / reviewed if reviewed else 0.0,
-            "lines": [{"code": l["code"], "name": l["name"], "total": l["total"]} for l in mine],
+            "lines": [{"code": ln["code"], "name": ln["name"], "total": ln["total"]} for ln in mine],
         })
     areas.sort(key=lambda a: (-len(a["targets"]), -a["spend"], a["name"]))
     return {"years": years, "placed": placed, "reviewed": reviewed, "areas": areas}
@@ -234,7 +234,7 @@ def spending_basis(
         "spendShare": area["spendShare"],
         "years": table["years"],
         "byDocument": by_doc,
-        "lines": [l["name"] for l in area["lines"]],
+        "lines": [ln["name"] for ln in area["lines"]],
         "areas": [
             {"id": a["id"], "name": a["name"], "targetShare": a["targetShare"], "spendShare": a["spendShare"]}
             for a in table["areas"]
