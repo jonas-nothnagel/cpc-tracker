@@ -18,7 +18,7 @@ from src.ber_areas import (
     lens_categories,
     system_prompt,
 )
-from src.config import DATA_DIR
+from src.config import DATA_DIR, OUTPUT_DIR
 
 GLOBE_NAME = "GLOBE (BIOFIN's Global Biodiversity Expenditure taxonomy)"
 
@@ -131,3 +131,72 @@ def test_every_lens_name_reads_in_the_framing_and_traces_to_its_source():
         spec = BER_LENSES[lens]
         prompt = system_prompt(name, lens_categories(lens, spec["countries"][0]))
         assert prompt.startswith(f"You place one line of a government budget in a {name} taxonomy.")
+
+
+# ---------------------------------------------------------------------------
+# The human rights lens (2 December 2026)
+# ---------------------------------------------------------------------------
+
+STORED = [
+    ("globe", "mongolia"),
+    ("globe", "panama"),
+    ("globe", "sri-lanka"),
+    ("sector", "mongolia"),
+    ("sector", "panama"),
+    ("sector", "sri-lanka"),
+    ("gga", "mongolia"),
+    ("gga", "panama"),
+    ("adaptation", "sri-lanka"),
+]
+
+
+@pytest.mark.parametrize(("lens", "country"), STORED)
+def test_the_other_lenses_send_the_prompt_their_files_record(lens, country):
+    # Byte for byte what python/output/<country>/ber_areas_<lens>.json records
+    # as sent, so their cached answers still apply.
+    spec = BER_LENSES[lens]
+    stored = json.loads((OUTPUT_DIR / country / f"ber_areas_{lens}.json").read_text())["system"]
+    prompt = system_prompt(spec["name"], lens_categories(lens, country), spec.get("guidance"))
+    assert prompt == stored
+    assert "# HOW TO SCORE THIS TAXONOMY" not in prompt
+
+
+def test_the_approved_human_rights_text_stays_word_for_word():
+    # The lens name and HR_LINE_GUIDANCE as the project lead approved them on
+    # 2 December 2026, and as the run of that day sent them (every country's
+    # ber_areas_hr.json records the prompt).
+    spec = BER_LENSES["hr"]
+    assert hashlib.sha256(spec["guidance"].encode()).hexdigest() == "77a0e9e404397441b4574dfef04325c40019ec235e4b00b1e8e75478e6ca1ff2"
+    assert hashlib.sha256(spec["name"].encode()).hexdigest() == "d81bef4c171dda152f112861c2dbea8c1f369f9820490748289f676625cca0af"
+    for country in spec["countries"]:
+        stored = json.loads((OUTPUT_DIR / country / "ber_areas_hr.json").read_text())["system"]
+        assert stored == system_prompt(spec["name"], lens_categories("hr", country), spec["guidance"])
+
+
+def test_human_rights_serves_every_review_with_its_nine_themes():
+    assert BER_LENSES["hr"]["countries"] == ("mongolia", "panama", "sri-lanka")
+    for country in BER_LENSES["hr"]["countries"]:
+        assert len(lens_categories("hr", country)) == 9
+
+
+def test_the_human_rights_name_traces_to_its_source():
+    sources = json.loads((DATA_DIR / "categories.json").read_text())["_sources"]
+    name = BER_LENSES["hr"]["name"]
+    title = "Human rights themes for AI Flagship Policy Coherence Tracker"
+    assert title in name and title in sources["hr_categories"]
+    assert "July 2026" in name and "July 2026" in sources["hr_categories"]
+    assert name.startswith("human rights (")
+
+
+def test_human_rights_guidance_sits_between_the_response_format_and_the_themes():
+    spec = BER_LENSES["hr"]
+    prompt = system_prompt(spec["name"], lens_categories("hr", "panama"), spec["guidance"])
+    assert prompt.startswith(f"You place one line of a government budget in a {spec['name']} taxonomy.")
+    assert prompt.index("# RESPONSE FORMAT") < prompt.index("# HOW TO SCORE THIS TAXONOMY") < prompt.index("# CATEGORIES")
+    assert '{"ranked": []}' in prompt
+    assert "- hr_access_justice: Access to justice -- Descriptive actions:" in prompt
+    # Without the guidance the prompt is the framing alone.
+    assert system_prompt(spec["name"], lens_categories("hr", "panama")) == SYSTEM_TEMPLATE.format(
+        lens=spec["name"],
+        catalogue="\n".join(f"- {c['id']}: {c['name']} -- {c.get('description', '')}" for c in lens_categories("hr", "panama")),
+    )

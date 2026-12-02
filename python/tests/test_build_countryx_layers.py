@@ -134,6 +134,18 @@ def test_no_country_x_file_names_any_real_country():
     assert {name: words for name, words in found.items() if words} == {}
 
 
+def test_country_x_how_it_works_names_no_real_country():
+    # The walkthrough's copy and its data set in the shared scene script
+    # (scripts/methodology-i18n/build_countryx.py); the style sheet is left
+    # out, where font names such as Georgia are not places.
+    public = OUTPUT.parent.parent / "public"
+    page = (public / "methodology-experience.countryx.html").read_text(encoding="utf-8")
+    scene = (public / "methodology-scene.js").read_text(encoding="utf-8")
+    block = scene[scene.index("// BEGIN countryx"): scene.index("// END countryx")]
+    assert place_names(re.sub(r"<style>.*?</style>", "", page, flags=re.S)) == []
+    assert place_names(block) == []
+
+
 def test_no_country_x_explanation_uses_a_retired_term():
     banned = re.compile(BANNED)
     for name in ("alignment.json", "measure_alignment.json", "budget_alignment.json"):

@@ -24,7 +24,12 @@ describe("security headers", () => {
     expect(header(framed, "X-Frame-Options")).toBe("SAMEORIGIN");
     // The source names the framed files (every locale) and nothing else.
     const re = new RegExp("^" + framed.source.replace(/^\/:file\((.*)\)$/, "/$1") + "$");
-    for (const f of ["/methodology-experience.html", "/methodology-experience.es.html", "/methodology-experience.mn.html"]) {
+    for (const f of [
+      "/methodology-experience.html",
+      "/methodology-experience.es.html",
+      "/methodology-experience.mn.html",
+      "/methodology-experience.countryx.html",
+    ]) {
       expect(re.test(f), f).toBe(true);
     }
     for (const f of ["/methodology-brief.html", "/mongolia", "/methodology-experience.html/x"]) {
