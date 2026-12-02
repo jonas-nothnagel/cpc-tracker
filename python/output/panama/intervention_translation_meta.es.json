@@ -1,0 +1,24 @@
+{
+  "note": "Machine translation of the English list for display; the prose only. Not read by a native speaker.",
+  "source": "intervention_options.json",
+  "sourceBuiltAt": "2026-12-01T12:29:59Z",
+  "locale": "es",
+  "model": "gpt-5.4",
+  "temperature": 0.0,
+  "date": "2026-12-02T16:23:08Z",
+  "prompts": {
+    "system": "You are a professional translator specialising in UN climate and biodiversity policy documents.\nTranslate the provided English text into Spanish, in a faithful, professional, institutional register suitable for policy makers.\n\nHard rules:\n- Preserve ALL numbers, percentages, and units exactly as written. Do not add, drop, or alter any number, and keep a percent sign attached to its number.\n- Preserve these acronyms VERBATIM, never translated, expanded, or re-cased: NDC, NBSAP, NAP, BTR, BER, LDN, ILDN, FSS, NRVTS, IPCC, GLOBE, GGA, NbS, REDD+, UNFCCC, CBD, SDG, NR7, CO₂, LULUCF, OECM.\n- Render \"possible misalignment\" or \"potential misalignment\" as \"posible desalineación\". Never use \"contradicción\", \"conflicto\", or \"tensión\".\n- Do not use em dashes.\n- Keep structural elements intact: line breaks, lists, and colons stay where they were.\n- Return only the Spanish translation. No commentary, no notes, no quotation marks wrapping the result.",
+    "user": "Translate this text to {target}:\n\n{text}",
+    "glossaryRule": "- Where the text names one of these, use the name given, capitalised only where it begins a sentence: {pairs}.",
+    "retryNote": "\n\nAn earlier translation of it broke these rules: {issues}. Follow every rule.",
+    "quoteSystem": "You are given a passage of a country's 7th National Report to the Convention on Biological Diversity in English, and the Spanish translation of the whole text it comes from. Return the part of the Spanish translation that translates the passage, copied exactly as it stands there. Return only that text, no quotes, no notes.",
+    "quoteUser": "PASSAGE\n{quote}\n\n{language_upper} TRANSLATION OF THE WHOLE TEXT\n{whole}"
+  },
+  "promptsProvenance": "translate_snapshots' prompt; the glossary rule, the retry note and the quote prompt are project-defined, drafted with AI assistance on 2 December 2026.",
+  "names": {
+    "Biodiversity planning and finance": "Planificación y financiación de la biodiversidad"
+  },
+  "texts": 42,
+  "retried": 0,
+  "quotes": {}
+}
