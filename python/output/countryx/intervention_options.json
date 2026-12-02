@@ -295,6 +295,195 @@
         "verdict": "supported",
         "unsupportedClaims": []
       }
+    },
+    {
+      "id": "a5ae2436c565",
+      "contentHash": "40a838a8a661",
+      "kind": "funding_pathway",
+      "area": "finance",
+      "horizon": "now",
+      "title": "Review how sustainable use targets are financed across all budgets",
+      "intervention": "Map which budgets pay for the sustainable use targets, including budgets outside the reviewed biodiversity spending. This could be done in the next budget preparation cycle, read against the targets of the Food Security Programme and the National Adaptation Plan.",
+      "reasoning": "Sustainable use, meaning the careful use of land, water and wild resources, holds 37% of the targets but 2% of the reviewed biodiversity spending in 2020-2021. The only budget line read into this area is water resource, lake and river management. Most of these targets sit in the Food Security Programme and the National Adaptation Plan, whose costs may be met by budgets the review does not cover.",
+      "checkFirst": "Which agriculture, water and adaptation budgets outside the biodiversity review already pay for these targets, and how the review placed each budget line in an area.",
+      "evidence": [
+        {
+          "type": "area",
+          "ids": [
+            "globe:globe_9"
+          ]
+        },
+        {
+          "type": "areaSpending",
+          "ids": [
+            "spend:globe_9"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "basis": {
+        "type": "spending",
+        "lens": "globe",
+        "area": "globe_9",
+        "areaName": "Sustainable use",
+        "targets": 93,
+        "placed": 250,
+        "targetShare": 0.372,
+        "spendShare": 0.021213073538654936,
+        "years": [
+          2020,
+          2021
+        ],
+        "byDocument": {
+          "Nationally Determined Contribution": 23,
+          "National Adaptation Plan": 29,
+          "Climate Change Strategy": 8,
+          "National Biodiversity Strategy and Action Plan": 3,
+          "Food Security Programme": 30
+        },
+        "lines": [
+          "Water resource, lake and river management"
+        ],
+        "areas": [
+          {
+            "id": "globe_9",
+            "name": "Sustainable use",
+            "targetShare": 0.372,
+            "spendShare": 0.021213073538654936
+          },
+          {
+            "id": "globe_5",
+            "name": "Biodiversity planning and finance",
+            "targetShare": 0.228,
+            "spendShare": 0.23978629792583284
+          },
+          {
+            "id": "globe_4",
+            "name": "Green economy",
+            "targetShare": 0.216,
+            "spendShare": 0.0
+          },
+          {
+            "id": "globe_6",
+            "name": "Pollution management",
+            "targetShare": 0.056,
+            "spendShare": 0.6128221244500315
+          },
+          {
+            "id": "globe_8",
+            "name": "Restoration",
+            "targetShare": 0.048,
+            "spendShare": 0.07903834066624765
+          },
+          {
+            "id": "globe_2",
+            "name": "Biodiversity awareness and knowledge",
+            "targetShare": 0.044,
+            "spendShare": 0.0
+          },
+          {
+            "id": "globe_7",
+            "name": "Protected areas and other conservation measures",
+            "targetShare": 0.028,
+            "spendShare": 0.04714016341923319
+          },
+          {
+            "id": "globe_1",
+            "name": "Access and benefit sharing",
+            "targetShare": 0.004,
+            "spendShare": 0.0
+          },
+          {
+            "id": "globe_3",
+            "name": "Biosafety",
+            "targetShare": 0.004,
+            "spendShare": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "b7f1ed00182c",
+      "contentHash": "b05b6e70d9a1",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "next_revision",
+      "title": "Consider access to justice and environmental defenders at next revisions",
+      "intervention": "The next revisions of the six climate, nature, land and food documents could consider whether to address access to justice and environmental human rights defenders. This could draw on how existing national laws already treat these themes.",
+      "reasoning": "Of 250 targets in the six documents, 51 engage at least one human rights theme. No target engages access to justice, meaning ways to challenge environmental decisions, or environmental human rights defenders, people who act to protect nature. Laws and documents outside these six may already cover both themes.",
+      "checkFirst": "Whether national environmental, administrative or human rights laws already cover these themes, and whether experts confirm the draft themes and how targets were matched to them.",
+      "evidence": [
+        {
+          "type": "lensCoverage",
+          "ids": [
+            "coverage:hr"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "check": {
+        "verdict": "partly",
+        "unsupportedClaims": [
+          "draw on how existing national laws already treat these themes"
+        ]
+      },
+      "basis": {
+        "type": "coverage",
+        "lens": "hr",
+        "themes": [
+          {
+            "id": "hr_information_education",
+            "name": "Information and education",
+            "targets": 23
+          },
+          {
+            "id": "hr_participation",
+            "name": "Free, meaningful and active public participation",
+            "targets": 13
+          },
+          {
+            "id": "hr_access_justice",
+            "name": "Access to justice",
+            "targets": 0
+          },
+          {
+            "id": "hr_indigenous_local_communities",
+            "name": "Indigenous Peoples and local communities",
+            "targets": 11
+          },
+          {
+            "id": "hr_gender_equality",
+            "name": "Gender equality",
+            "targets": 10
+          },
+          {
+            "id": "hr_children_youth",
+            "name": "Children and youth",
+            "targets": 7
+          },
+          {
+            "id": "hr_defenders",
+            "name": "Environmental Human Rights Defenders",
+            "targets": 0
+          },
+          {
+            "id": "hr_business",
+            "name": "Businesses",
+            "targets": 1
+          },
+          {
+            "id": "hr_disabilities",
+            "name": "Rights of Persons with Disabilities",
+            "targets": 5
+          }
+        ],
+        "engaged": 51,
+        "total": 250
+      }
     }
   ],
   "rejected": [],
@@ -307,5 +496,25 @@
     "retry": 1,
     "check": 9,
     "topUp": 0
-  }
+  },
+  "additions": [
+    {
+      "promptVersion": 6,
+      "builtAt": "2026-12-02T15:28:52Z",
+      "blocks": [
+        "spend:globe_9",
+        "coverage:hr"
+      ],
+      "model": "claude-opus-5-5",
+      "servedBy": [
+        "claude-opus-5-5"
+      ],
+      "calls": {
+        "add": 1,
+        "retry": 1,
+        "check": 2
+      },
+      "rejected": []
+    }
+  ]
 }
