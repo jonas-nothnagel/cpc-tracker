@@ -52,8 +52,8 @@
       "area": "alignment",
       "horizon": "now",
       "title": "Planificar conjuntamente las rutas de los corredores logísticos con la planificación de las áreas protegidas",
-      "intervention": "Los planificadores ambientales y logísticos podrían evaluar conjuntamente las rutas propuestas de carreteras, puertos y corredores en función de las áreas protegidas actuales y previstas y de las áreas críticas para las especies. El plan maestro de logística mencionado en el plan gubernamental podría ser un ámbito para hacerlo.",
-      "reasoning": "El plan gubernamental tiene por objeto construir corredores logísticos, carreteras, puertos y almacenamiento de petróleo crudo. El pacto por la naturaleza tiene por objeto ampliar las áreas protegidas hasta el 40% de la superficie terrestre y proteger las especies nativas prioritarias. Las nuevas rutas pueden atravesar los mismos paisajes, y un plan de uso del suelo de la cuenca del Canal, del que se ha informado, ya orienta la protección en una zona compartida.",
+      "intervention": "Los planificadores ambientales y logísticos podrían evaluar conjuntamente las rutas propuestas de carreteras, puertos y corredores en relación con las áreas protegidas actuales y previstas, así como con las áreas críticas para las especies. El plan maestro de logística mencionado en el plan gubernamental podría ser un ámbito para hacerlo.",
+      "reasoning": "El plan gubernamental tiene por objeto construir corredores logísticos, carreteras, puertos y almacenamiento de petróleo crudo. El pacto por la naturaleza tiene por objeto ampliar las áreas protegidas hasta el 40% de la tierra y proteger las especies nativas prioritarias. Las nuevas rutas pueden atravesar los mismos paisajes, y un plan de uso del suelo de la cuenca del Canal, ya reportado, ya orienta la protección en una zona compartida.",
       "checkFirst": "Si alguna obra planificada de corredor, puerto o carretera se encuentra dentro de áreas protegidas o áreas críticas para las especies existentes o propuestas, o junto a ellas.",
       "evidence": [
         {
@@ -124,7 +124,7 @@
       "title": "Utilizar estudios de viabilidad de embalses para comprobar la superposición con corredores biológicos",
       "intervention": "Los estudios a corto plazo para nuevos embalses multipropósito podrían cartografiar la superposición con corredores biológicos, áreas de restauración y áreas críticas para las especies antes de que se definan los diseños. Esto se ajusta a la fase de estudio que el plan de seguridad hídrica ya establece.",
       "reasoning": "El plan de seguridad hídrica prevé embalses multipropósito en siete ríos identificados, primero mediante estudios y posteriormente mediante construcción. El pacto por la naturaleza tiene por objeto restaurar 100,000 ha, gestionar tres corredores biológicos y proteger especies nativas prioritarias. Los embalses pueden inundar o modificar la tierra y el agua en las mismas cuencas.",
-      "checkFirst": "Si los ríos designados para embalses atraviesan los tres corredores biológicos nombrados, los sitios de restauración o las áreas de especies críticas.",
+      "checkFirst": "Si los ríos nombrados para los embalses atraviesan los tres corredores biológicos nombrados, los sitios de restauración o las áreas de especies críticas.",
       "evidence": [
         {
           "type": "target",
@@ -154,9 +154,9 @@
       "kind": "policy_adjustment",
       "area": "alignment",
       "horizon": "now",
-      "title": "Añadir controles de especies invasoras a la modernización de las aduanas y los puertos",
+      "title": "Añadir controles de especies invasoras a la modernización de aduanas y puertos",
       "intervention": "Las verificaciones de especies invasoras podrían incorporarse en la labor de digitalización aduanera, incluidos Paperless Customs y el Customs Logistics Integration Program. La modernización de puertos y fronteras podría incluir puntos de inspección para la carga que pueda transportar especies no autóctonas.",
-      "reasoning": "El plan gubernamental tiene por objeto ampliar los puertos, aeropuertos, pasos fronterizos y flujos comerciales. El pacto por la naturaleza tiene por objeto reducir en 10% la tasa a la que llegan y se establecen nuevas especies invasoras. Un mayor volumen de carga y más conexiones de transporte pueden abrir más rutas para las especies no autóctonas.",
+      "reasoning": "El plan gubernamental tiene por objeto ampliar los puertos, aeropuertos, pasos fronterizos y flujos comerciales. El pacto por la naturaleza tiene por objeto reducir en 10% la tasa a la que llegan y se establecen nuevas especies invasoras. Un mayor volumen de carga y de conexiones de transporte puede abrir más rutas para las especies no autóctonas.",
       "checkFirst": "Qué organismos realizan ahora controles de bioseguridad en puertos, aeropuertos y pasos fronterizos, y si los sistemas aduaneros previstos pueden contener esa información.",
       "evidence": [
         {
@@ -188,8 +188,8 @@
       "area": "finance",
       "horizon": "now",
       "title": "Revisar las partidas presupuestarias de acuicultura y maricultura en función de las normas sobre especies y ubicación",
-      "intervention": "Las partidas presupuestarias para la acuicultura rural, la maricultura y la infraestructura de piscicultura podrían interpretarse en relación con los objetivos sobre especies invasoras, áreas protegidas y restauración costera. Las condiciones de gasto podrían incluir la evaluación de especies y la ubicación lejos de zonas estrictamente protegidas o de restauración.",
-      "reasoning": "Estas partidas presupuestarias financian equipos, suministros e infraestructura para ampliar la acuicultura y la maricultura. El pacto por la naturaleza tiene por objeto reducir las nuevas especies invasoras, proteger estrictamente las aguas marinas y continentales, y restaurar los manglares en las zonas costeras vulnerables. Las especies cultivadas no autóctonas o los nuevos emplazamientos de cultivo pueden ir en contra de estos objetivos.",
+      "intervention": "Las partidas presupuestarias para la acuicultura rural, la maricultura y la infraestructura de piscicultura podrían interpretarse en relación con los objetivos sobre especies invasoras, áreas protegidas y restauración costera. Las condiciones de gasto podrían incluir la evaluación de especies y la ubicación fuera de zonas estrictamente protegidas o de restauración.",
+      "reasoning": "Estas partidas presupuestarias financian equipos, suministros e infraestructura para ampliar la acuicultura y la maricultura. El pacto por la naturaleza tiene por objeto reducir las nuevas especies invasoras, proteger estrictamente las aguas marinas y continentales, y restaurar los manglares en las zonas costeras vulnerables. Las especies cultivadas no autóctonas o los nuevos emplazamientos de explotación pueden ir en contra de estos objetivos.",
       "checkFirst": "Qué especies cultivan estos programas y dónde se ubican las explotaciones financiadas en relación con las áreas protegidas y las zonas de restauración costera.",
       "evidence": [
         {
@@ -224,8 +224,8 @@
       "area": "finance",
       "horizon": "now",
       "title": "Incluir líneas de apoyo a la ganadería en la revisión de los incentivos",
-      "intervention": "El inventario de incentivos en el marco del pacto por la naturaleza podría incluir líneas de apoyo a la ganadería, como el mejoramiento de ganado bovino y caprino y los servicios de salud animal. Cada línea podría analizarse en función de su efecto sobre la conversión forestal dentro de los corredores biológicos.",
-      "reasoning": "El pacto por la naturaleza tiene por objeto identificar todos los incentivos perjudiciales para la biodiversidad y poner fin a la expansión no planificada de las explotaciones agrícolas hacia los bosques en corredores biológicos. Varias líneas de apoyo a la ganadería pueden fomentar el crecimiento de los hatos en esos paisajes. El informe nacional señala que dicho inventario requiere trazabilidad presupuestaria y una verificación de los efectos directos e indirectos.",
+      "intervention": "El inventario de incentivos en el marco del pacto por la naturaleza podría incluir líneas de apoyo a la ganadería, como el mejoramiento de ganado bovino y caprino y los servicios de salud animal. Cada línea podría analizarse en función de su efecto sobre la conversión de bosques dentro de los corredores biológicos.",
+      "reasoning": "El pacto por la naturaleza tiene por objeto identificar todos los incentivos perjudiciales para la biodiversidad y poner fin a la expansión no planificada de las explotaciones agrícolas hacia los bosques en corredores biológicos. Varias líneas de apoyo a la ganadería pueden fomentar el crecimiento de los hatos en esos paisajes. El informe nacional señala que dicho inventario requiere un seguimiento presupuestario y una verificación de los efectos directos e indirectos.",
       "checkFirst": "Si los programas ganaderos financiados por estas líneas operan en los corredores biológicos o cerca de ellos, o en suelos orgánicos identificados.",
       "evidence": [
         {
@@ -271,7 +271,7 @@
       "horizon": "now",
       "title": "Utilizar mapas de turberas y humedales para examinar la vivienda y la subdivisión de tierras",
       "intervention": "Los mapas de humedales y turberas podrían utilizarse para examinar proyectos de vivienda, solicitudes de subdivisión de tierras y de segregación de explotaciones agrícolas. El nuevo marco jurídico de uso del suelo en el plan gubernamental podría incorporar este examen.",
-      "reasoning": "El plan gubernamental tiene por objeto ampliar la vivienda, la subdivisión de tierras y los servicios relacionados con la tierra en todas las provincias. El pacto por la naturaleza tiene por objeto proteger el 70% de las turberas y humedales identificados. El informe nacional señala que los mapas actualizados de estos suelos constituyen un desafío principal.",
+      "reasoning": "El plan gubernamental tiene por objeto ampliar la vivienda, la subdivisión de tierras y los servicios de tierras en todas las provincias. El pacto por la naturaleza tiene por objeto proteger el 70% de las turberas y humedales identificados. El informe nacional señala que los mapas actualizados de estos suelos constituyen un desafío principal.",
       "checkFirst": "Hasta qué punto los mapas actuales de turberas y humedales cubren las áreas donde se prevé la construcción de viviendas o la subdivisión de tierras.",
       "evidence": [
         {
@@ -313,7 +313,7 @@
       "kind": "implementation_pathway",
       "area": "implementation",
       "horizon": "now",
-      "title": "Utilizar el inventario de humedales al planificar obras portuarias y costeras",
+      "title": "Basarse en el inventario de humedales al planificar obras portuarias y costeras",
       "intervention": "La modernización portuaria y las obras viales costeras podrían planificarse utilizando el inventario nacional de humedales y las zonas prioritarias del plan de adaptación costera. Las obras en esas zonas podrían ubicarse y programarse para evitar los sitios de restauración de manglares y humedales.",
       "reasoning": "El plan gubernamental tiene por objeto modernizar los puertos, incluidos los puertos provinciales más pequeños, y construir carreteras y almacenamiento de petróleo. El pacto por la naturaleza tiene por objeto restaurar manglares, dunas y humedales costeros en zonas costeras prioritarias. El informe nacional menciona la infraestructura costera entre las presiones sobre los humedales y los manglares.",
       "checkFirst": "Si el inventario nacional de humedales está lo suficientemente avanzado como para orientar la ubicación de puertos, y cuáles de las obras portuarias previstas se encuentran en zonas costeras prioritarias.",
@@ -357,9 +357,9 @@
       "area": "alignment",
       "horizon": "next_revision",
       "title": "Considerar criterios de ubicación para las obras fluviales en el próximo plan hídrico",
-      "intervention": "La próxima revisión del plan de seguridad hídrica podría abordar cómo se emplazan las obras de dragado, canalización de ríos y drenaje en cuencas hidrográficas protegidas o de alto valor. También podría considerar cómo dichas obras se relacionan con los nuevos corredores de transporte.",
-      "reasoning": "El plan de seguridad hídrica incluye dragado, canalización de ríos y drenaje urbano para reducir el riesgo de inundación. El pacto por la naturaleza tiene por objeto la protección estricta y la conectividad ecológica en cuencas hidrográficas prioritarias, mientras que el plan gubernamental construye carreteras y puertos que pueden compartir zonas propensas a inundaciones. Sin normas comunes de emplazamiento, las obras fluviales y los corredores pueden desvincularse de la protección de las cuencas hidrográficas.",
-      "checkFirst": "Si los permisos ambientales vigentes ya establecen reglas de ubicación para las obras fluviales dentro de las áreas protegidas y las cuencas hidrográficas prioritarias.",
+      "intervention": "La próxima revisión del plan de seguridad hídrica podría abordar cómo se emplazan las obras de dragado, canalización fluvial y drenaje en cuencas hidrográficas protegidas o de alto valor. También podría considerar cómo dichas obras se relacionan con los nuevos corredores de transporte.",
+      "reasoning": "El plan de seguridad hídrica incluye dragado, canalización de ríos y drenaje urbano para reducir el riesgo de inundación. El pacto por la naturaleza tiene por objeto la protección estricta y la conectividad ecológica en cuencas hidrográficas prioritarias, mientras que el plan gubernamental construye carreteras y puertos que pueden compartir zonas propensas a inundaciones. Sin normas comunes de ubicación, las obras fluviales y los corredores pueden desvincularse de la protección de las cuencas hidrográficas.",
+      "checkFirst": "Si los permisos ambientales vigentes ya establecen normas de ubicación para las obras fluviales dentro de las áreas protegidas y las cuencas hidrográficas prioritarias.",
       "evidence": [
         {
           "type": "target",
@@ -390,8 +390,8 @@
       "area": "finance",
       "horizon": "now",
       "title": "Mapear cómo se financian las metas de planificación y financiación de la biodiversidad",
-      "intervention": "Determinar qué presupuestos financian las metas sobre planificación y financiación de la biodiversidad, incluidos los presupuestos fuera del gasto en biodiversidad revisado. Esto podría hacerse en el proceso presupuestario anual, mediante el etiquetado de las partidas que contribuyen a estas metas.",
-      "reasoning": "La planificación y financiación de la biodiversidad concentra 38% de las metas ubicadas en un área en los cuatro documentos, pero 14% del gasto en biodiversidad revisado para 2016-2024. Las partidas revisadas en esta área corresponden principalmente a funciones generales, como administraciones regionales, servicios administrativos, administración de personal, cooperación técnica y asesoría jurídica. Esta brecha muestra dónde se sitúan los recursos revisados, no si las metas están financiadas, ya que otros presupuestos pueden sufragarlas.",
+      "intervention": "Mapear qué presupuestos financian las metas sobre planificación y financiación de la biodiversidad, incluidos los presupuestos fuera del gasto en biodiversidad revisado. Esto podría hacerse en el proceso presupuestario anual, etiquetando las partidas que sirven a estas metas.",
+      "reasoning": "La planificación y financiación de la biodiversidad concentra 38% de las metas ubicadas en un área en los cuatro documentos, pero 14% del gasto en biodiversidad revisado para 2016-2024. Las partidas revisadas en esta área son en su mayoría funciones generales, como administraciones regionales, servicios administrativos, administración de personal, cooperación técnica y asesoría jurídica. Esta brecha muestra dónde se sitúa el dinero revisado, no si las metas están financiadas, ya que otros presupuestos pueden financiarlas.",
       "checkFirst": "Una persona experta podría confirmar qué ministerios y fondos, fuera de las líneas de biodiversidad revisadas, ya financian el trabajo de planificación y financiación, y si esas líneas pueden rastrearse hasta metas específicas.",
       "evidence": [
         {
@@ -405,7 +405,7 @@
       "check": {
         "verdict": "partly",
         "unsupportedClaims": [
-          "Las líneas revisadas en esta área son en su mayoría funciones generales (la evidencia nombra solo cinco de 35 líneas; las otras 30 no se muestran)"
+          "Las partidas revisadas en esta área son en su mayoría funciones generales (la evidencia nombra solo cinco de 35 partidas; las otras 30 no se muestran)"
         ]
       },
       "basis": {

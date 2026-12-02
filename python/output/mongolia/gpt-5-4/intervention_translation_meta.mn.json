@@ -1,0 +1,41 @@
+{
+  "note": "Machine translation of the English list for display; the prose only. Not read by a native speaker.",
+  "source": "intervention_options.json",
+  "sourceBuiltAt": "2026-12-01T12:33:10Z",
+  "locale": "mn",
+  "model": "gpt-5.4",
+  "temperature": 0.0,
+  "date": "2026-12-02T16:33:16Z",
+  "prompts": {
+    "system": "You are a professional translator specialising in UN climate and biodiversity policy documents.\nTranslate the provided English text into Mongolian using the Mongolian Cyrillic script, in a faithful, professional, institutional register suitable for policy makers.\n\nHard rules:\n- Preserve ALL numbers, percentages, and units exactly as written. Do not add, drop, or alter any number, and keep a percent sign attached to its number.\n- Preserve these acronyms VERBATIM, never translated, expanded, or re-cased: NDC, NBSAP, NAP, BTR, BER, LDN, ILDN, FSS, NRVTS, IPCC, GLOBE, GGA, NbS, REDD+, UNFCCC, CBD, SDG, NR7, CO₂, LULUCF, OECM.\n- Render \"possible misalignment\" or \"potential misalignment\" as \"болзошгүй үл нийцэл\". Never use \"зөрчил\" or \"зөрчилдөөн\".\n- Do not use em dashes.\n- Keep structural elements intact: line breaks, lists, and colons stay where they were.\n- Return only the Mongolian translation. No commentary, no notes, no quotation marks wrapping the result.",
+    "user": "Translate this text to {target}:\n\n{text}",
+    "unitsRule": "- Write the names of units, such as hectares or tonnes, in Mongolian; only the numbers stay exactly as written.",
+    "glossaryRule": "- Where the text names one of these, use the name given, capitalised only where it begins a sentence: {pairs}.",
+    "documentRule": "- Where the text names one of these documents, use the name given: {pairs}.",
+    "claimContext": "- The text is a note on this recommendation, given for context only; return the translation of the note alone: {option}",
+    "retryNote": "\n\nAn earlier translation of it broke these rules: {issues}. Follow every rule.",
+    "quoteSystem": "You are given a passage of a country's 7th National Report to the Convention on Biological Diversity in English, and the Mongolian translation of the whole text it comes from. Return the part of the Mongolian translation that translates the passage, copied exactly as it stands there. Return only that text, no quotes, no notes.",
+    "quoteUser": "PASSAGE\n{quote}\n\n{language_upper} TRANSLATION OF THE WHOLE TEXT\n{whole}"
+  },
+  "promptsProvenance": "translate_snapshots' prompt; the units, glossary and document rules, the claim context, the retry note and the quote prompt are project-defined, drafted with AI assistance on 2 December 2026. The names come from src/data/category-translations.ts and the country config's display labels.",
+  "names": {
+    "Access to justice": "Шүүх эрх зүйн хүртээмж",
+    "Environmental Human Rights Defenders": "Байгаль орчны хүний эрхийн хамгаалагчид",
+    "Sustainable use": "Тогтвортой ашиглалт"
+  },
+  "documentNames": {
+    "National biodiversity targets for 2030": "Биологийн төрөл зүйлийн 2030 оны үндэсний зорилтууд",
+    "Nationally Determined Contribution": "Үндэсний хэмжээнд тодорхойлсон хувь нэмэр",
+    "Food Supply and Security Measures": "Хүнсний хангамж, аюулгүй байдлыг хангах арга хэмжээ",
+    "Vision 2050": "Алсын хараа 2050",
+    "LDN Targets": "Газрын доройтлын саармагжуулалтын зорилтууд"
+  },
+  "texts": 48,
+  "retried": 1,
+  "quotes": {
+    "c23adc80231e": "kept",
+    "03054a24ebe6": "kept",
+    "4d68d9c392bb": "kept",
+    "694f1c7dd878": "kept"
+  }
+}
