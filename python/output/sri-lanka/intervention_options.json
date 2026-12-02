@@ -427,6 +427,234 @@
         "row": "NT01",
         "text": "The wide distribution of data into many government organisations with the absence of a central data gathering, tracking and evaluation"
       }
+    },
+    {
+      "id": "4b8f6ab47e54",
+      "contentHash": "423e41efd582",
+      "kind": "funding_pathway",
+      "area": "finance",
+      "horizon": "now",
+      "title": "Map how biodiversity planning and finance targets are paid for",
+      "intervention": "Map which budgets pay for the planning and finance targets, including recurrent agency budgets and donor projects that the biodiversity spending review does not cover. This mapping could feed the biodiversity plan's resource mobilisation work and annual budget preparation.",
+      "reasoning": "Biodiversity planning and finance holds 25% of the targets placed in a thematic area, while 1% of the reviewed biodiversity spending for 2015-2024 falls under it. The lines counted there pay for wildlife trade convention work, a land use climate transparency project and preparation of the biodiversity plan. The national report on the funding and capacity target states that the economic crisis is limiting public budget allocations.",
+      "checkFirst": "Which budgets outside the reviewed biodiversity lines, such as staff, agency or donor budgets, already pay for planning, data and finance work under these targets.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "NBSAP_15"
+          ]
+        },
+        {
+          "type": "nationalTarget",
+          "ids": [
+            "NT15"
+          ]
+        },
+        {
+          "type": "areaSpending",
+          "ids": [
+            "spend:globe_5"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "quote": {
+        "row": "NT15",
+        "text": "Economic crisis limiting public budget allocations"
+      },
+      "basis": {
+        "type": "spending",
+        "lens": "globe",
+        "area": "globe_5",
+        "areaName": "Biodiversity planning and finance",
+        "targets": 56,
+        "placed": 225,
+        "targetShare": 0.24888888888888888,
+        "spendShare": 0.007084274665310081,
+        "years": [
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "byDocument": {
+          "Nationally Determined Contributions 3.0": 2,
+          "Draft National Biodiversity Strategy and Action Plan": 6,
+          "Land Degradation Neutrality document": 2,
+          "National Agriculture Policy": 5,
+          "National Environment Policy": 21,
+          "National Water Resource Policy": 2,
+          "National Land Transport Policy": 4,
+          "National Tourism Policy": 4,
+          "National Wildlife Policy": 6,
+          "National Physical Planning Policy and Plan": 4
+        },
+        "lines": [
+          "Convention on international Trade in Endangered Species of Wild Fauna and Flora Convention",
+          "Enhanced Transparency Framework for Agriculture, Forestry and other land use sectors. (GEF/FAO)",
+          "Preparation of the National Biodiversity Strategic Action Plan to Support the Implementation of the Convention on Biological Diversity (GOSL/UNDP)"
+        ],
+        "areas": [
+          {
+            "id": "globe_5",
+            "name": "Biodiversity planning and finance",
+            "targetShare": 0.24888888888888888,
+            "spendShare": 0.007084274665310081
+          },
+          {
+            "id": "globe_9",
+            "name": "Sustainable use",
+            "targetShare": 0.23555555555555555,
+            "spendShare": 0.10721858343759325
+          },
+          {
+            "id": "globe_4",
+            "name": "Green economy",
+            "targetShare": 0.2311111111111111,
+            "spendShare": 0.0031725836345630775
+          },
+          {
+            "id": "globe_6",
+            "name": "Pollution management",
+            "targetShare": 0.09777777777777778,
+            "spendShare": 0.11842385035634233
+          },
+          {
+            "id": "globe_7",
+            "name": "Protected areas and other conservation measures",
+            "targetShare": 0.08444444444444445,
+            "spendShare": 0.5185145183526767
+          },
+          {
+            "id": "globe_8",
+            "name": "Restoration",
+            "targetShare": 0.044444444444444446,
+            "spendShare": 0.17367784217204965
+          },
+          {
+            "id": "globe_2",
+            "name": "Biodiversity awareness and knowledge",
+            "targetShare": 0.035555555555555556,
+            "spendShare": 0.055318965662261896
+          },
+          {
+            "id": "globe_3",
+            "name": "Biosafety",
+            "targetShare": 0.013333333333333334,
+            "spendShare": 0.01658938171920296
+          },
+          {
+            "id": "globe_1",
+            "name": "Access and benefit sharing",
+            "targetShare": 0.008888888888888889,
+            "spendShare": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "da3ef606b297",
+      "contentHash": "f176a1440a73",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "next_revision",
+      "title": "Consider environmental defenders in the next biodiversity plan revision",
+      "intervention": "The next revision of the Draft National Biodiversity Strategy and Action Plan could take up whether and how to address people who defend environmental and land rights. It could also consider how access to justice for indigenous communities near protected areas is supported.",
+      "reasoning": "Among the documents in scope, 4 targets engage access to justice and 11 engage Indigenous Peoples and local communities, while no target engages environmental human rights defenders. The national report on data, participation and access to justice describes indigenous people held in protected areas despite access permits. It reports that human rights defenders and environmental organisations intervened in such cases.",
+      "checkFirst": "Whether laws, regulations or policies outside the documents in scope already protect environmental human rights defenders, and whether experts confirm this draft theme list.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "NBSAP_14"
+          ]
+        },
+        {
+          "type": "nationalTarget",
+          "ids": [
+            "NT14"
+          ]
+        },
+        {
+          "type": "lensCoverage",
+          "ids": [
+            "coverage:hr"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "quote": {
+        "row": "NT14",
+        "text": "In these situations, human rights defenders and environmental organizations have intervened, often resulting in favorable outcomes in court."
+      },
+      "basis": {
+        "type": "coverage",
+        "lens": "hr",
+        "themes": [
+          {
+            "id": "hr_information_education",
+            "name": "Information and education",
+            "targets": 24
+          },
+          {
+            "id": "hr_participation",
+            "name": "Free, meaningful and active public participation",
+            "targets": 24
+          },
+          {
+            "id": "hr_access_justice",
+            "name": "Access to justice",
+            "targets": 4
+          },
+          {
+            "id": "hr_indigenous_local_communities",
+            "name": "Indigenous Peoples and local communities",
+            "targets": 11
+          },
+          {
+            "id": "hr_gender_equality",
+            "name": "Gender equality",
+            "targets": 4
+          },
+          {
+            "id": "hr_children_youth",
+            "name": "Children and youth",
+            "targets": 3
+          },
+          {
+            "id": "hr_defenders",
+            "name": "Environmental Human Rights Defenders",
+            "targets": 0
+          },
+          {
+            "id": "hr_business",
+            "name": "Businesses",
+            "targets": 4
+          },
+          {
+            "id": "hr_disabilities",
+            "name": "Rights of Persons with Disabilities",
+            "targets": 2
+          }
+        ],
+        "engaged": 56,
+        "total": 225
+      }
     }
   ],
   "rejected": [],
@@ -436,5 +664,25 @@
     "retry": 0,
     "check": 10,
     "topUp": 0
-  }
+  },
+  "additions": [
+    {
+      "promptVersion": 6,
+      "builtAt": "2026-12-02T15:46:25Z",
+      "blocks": [
+        "spend:globe_5",
+        "coverage:hr"
+      ],
+      "model": "claude-opus-5-5",
+      "servedBy": [
+        "claude-opus-5-5"
+      ],
+      "calls": {
+        "add": 1,
+        "retry": 0,
+        "check": 2
+      },
+      "rejected": []
+    }
+  ]
 }

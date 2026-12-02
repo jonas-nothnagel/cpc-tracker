@@ -344,6 +344,83 @@
         "verdict": "supported",
         "unsupportedClaims": []
       }
+    },
+    {
+      "id": "b7f1ed00182c",
+      "contentHash": "bb31a5c66fd6",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "next_revision",
+      "title": "Review three human rights themes absent from current targets",
+      "intervention": "The next revision of each of the three documents could consider whether access to justice, environmental human rights defenders and disability rights belong in it. This could be taken up in the consultation that prepares each revision.",
+      "reasoning": "Of 209 targets in the climate plan, the national biodiversity targets and the land degradation targets, 27 engage at least one human rights theme. No target engages access to justice, environmental human rights defenders or the rights of persons with disabilities, while gender equality has 13 targets and public participation has 9. This describes what these three documents hold, not what other laws or plans may already cover.",
+      "checkFirst": "Whether national laws, the constitution or other sector plans already cover these three themes, and whether experts confirm the draft themes and how targets were matched to them.",
+      "evidence": [
+        {
+          "type": "lensCoverage",
+          "ids": [
+            "coverage:hr"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "basis": {
+        "type": "coverage",
+        "lens": "hr",
+        "themes": [
+          {
+            "id": "hr_information_education",
+            "name": "Information and education",
+            "targets": 4
+          },
+          {
+            "id": "hr_participation",
+            "name": "Free, meaningful and active public participation",
+            "targets": 9
+          },
+          {
+            "id": "hr_access_justice",
+            "name": "Access to justice",
+            "targets": 0
+          },
+          {
+            "id": "hr_indigenous_local_communities",
+            "name": "Indigenous Peoples and local communities",
+            "targets": 7
+          },
+          {
+            "id": "hr_gender_equality",
+            "name": "Gender equality",
+            "targets": 13
+          },
+          {
+            "id": "hr_children_youth",
+            "name": "Children and youth",
+            "targets": 4
+          },
+          {
+            "id": "hr_defenders",
+            "name": "Environmental Human Rights Defenders",
+            "targets": 0
+          },
+          {
+            "id": "hr_business",
+            "name": "Businesses",
+            "targets": 2
+          },
+          {
+            "id": "hr_disabilities",
+            "name": "Rights of Persons with Disabilities",
+            "targets": 0
+          }
+        ],
+        "engaged": 27,
+        "total": 209
+      }
     }
   ],
   "rejected": [],
@@ -353,5 +430,24 @@
     "retry": 0,
     "check": 9,
     "topUp": 0
-  }
+  },
+  "additions": [
+    {
+      "promptVersion": 6,
+      "builtAt": "2026-12-02T15:46:51Z",
+      "blocks": [
+        "coverage:hr"
+      ],
+      "model": "claude-opus-5-5",
+      "servedBy": [
+        "claude-opus-5-5"
+      ],
+      "calls": {
+        "add": 1,
+        "retry": 1,
+        "check": 1
+      },
+      "rejected": []
+    }
+  ]
 }

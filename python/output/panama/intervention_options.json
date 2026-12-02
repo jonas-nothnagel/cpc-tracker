@@ -382,6 +382,152 @@
         "verdict": "supported",
         "unsupportedClaims": []
       }
+    },
+    {
+      "id": "26ba7c0823a0",
+      "contentHash": "f1ef762cf8ba",
+      "kind": "funding_pathway",
+      "area": "finance",
+      "horizon": "now",
+      "title": "Map how biodiversity planning and finance targets are paid for",
+      "intervention": "Map which budgets pay for the targets on biodiversity planning and finance, including budgets outside the reviewed biodiversity spending. This could be done in the annual budget process, by tagging the lines that serve these targets.",
+      "reasoning": "Biodiversity planning and finance holds 38% of the targets placed in an area across the four documents, but 14% of the reviewed biodiversity spending for 2016-2024. The reviewed lines in this area are mostly general functions, such as regional administrations, administrative services, personnel administration, technical cooperation and legal advisory. This gap shows where the reviewed money sits, not whether the targets are funded, since other budgets may pay for them.",
+      "checkFirst": "An expert could confirm which ministries and funds outside the reviewed biodiversity lines already pay for planning and finance work, and whether those lines can be traced to specific targets.",
+      "evidence": [
+        {
+          "type": "areaSpending",
+          "ids": [
+            "spend:globe_5"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "partly",
+        "unsupportedClaims": [
+          "The reviewed lines in this area are mostly general functions (the evidence names only five of 35 lines; the other 30 are not shown)"
+        ]
+      },
+      "basis": {
+        "type": "spending",
+        "lens": "globe",
+        "area": "globe_5",
+        "areaName": "Biodiversity planning and finance",
+        "targets": 38,
+        "placed": 99,
+        "targetShare": 0.3838383838383838,
+        "spendShare": 0.14287135913569116,
+        "years": [
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "byDocument": {
+          "Pacto de Panamá con la Naturaleza": 17,
+          "Plan Estratégico de Gobierno 2025-2029": 10,
+          "PENCYT (Science & Innovation Plan)": 8,
+          "Plan Nacional de Seguridad Hídrica": 3
+        },
+        "lines": [
+          "Regional Administrations",
+          "Administrative Services",
+          "Personnel Administration",
+          "Technical Cooperation",
+          "Legal Advisory",
+          "Senior Management and Coordination",
+          "General Secretariat",
+          "Planning",
+          "Development of the Panama Country Action Plan with Euroclima",
+          "Strengthening Prepar. of the Implem. of the National REDD Strategy",
+          "Strengthening Preparation for the Implementation of the National REDD Strategy",
+          "Geomatics",
+          "Environmental Planning and Policy",
+          "Indigenous Peoples",
+          "United Nations Environment Programme - PNUMA",
+          "Environmental Assessment and Planning",
+          "Development of the National Platform for Climate Transfer in Panama",
+          "Strengthening and Modernization of the Institutional Structure",
+          "Environmental Affairs",
+          "Strengthening Logistic Support",
+          "Strengthening Third Communication on Climate Change",
+          "Climate Change and Desertification",
+          "Strengthening and Modernization of Environmental Management of Panama",
+          "Development of the Agroecological Zoning Program",
+          "Strengthening International Event OUR OCEANS 2021",
+          "National Enablement of Data, Voice and Video",
+          "Environmental Economics",
+          "Enforcement Court",
+          "Contribution for the Protection and Obtaining of Plants",
+          "Development of the Fourth National Communication on Climate Change",
+          "Environmental Policy and Strategy",
+          "Strengthening Climate Change in Panama",
+          "Development and Updating of the National Atlas",
+          "Environmental Economics and Statistics",
+          "Institutional Development"
+        ],
+        "areas": [
+          {
+            "id": "globe_5",
+            "name": "Biodiversity planning and finance",
+            "targetShare": 0.3838383838383838,
+            "spendShare": 0.14287135913569116
+          },
+          {
+            "id": "globe_9",
+            "name": "Sustainable use",
+            "targetShare": 0.1919191919191919,
+            "spendShare": 0.25509804021510335
+          },
+          {
+            "id": "globe_4",
+            "name": "Green economy",
+            "targetShare": 0.16161616161616163,
+            "spendShare": 0.03717490655614994
+          },
+          {
+            "id": "globe_6",
+            "name": "Pollution management",
+            "targetShare": 0.08080808080808081,
+            "spendShare": 0.043436538282902684
+          },
+          {
+            "id": "globe_2",
+            "name": "Biodiversity awareness and knowledge",
+            "targetShare": 0.06060606060606061,
+            "spendShare": 0.04844183091926746
+          },
+          {
+            "id": "globe_8",
+            "name": "Restoration",
+            "targetShare": 0.050505050505050504,
+            "spendShare": 0.08603189737910973
+          },
+          {
+            "id": "globe_7",
+            "name": "Protected areas and other conservation measures",
+            "targetShare": 0.04040404040404041,
+            "spendShare": 0.11769168164161181
+          },
+          {
+            "id": "globe_3",
+            "name": "Biosafety",
+            "targetShare": 0.020202020202020204,
+            "spendShare": 0.15100951694305828
+          },
+          {
+            "id": "globe_1",
+            "name": "Access and benefit sharing",
+            "targetShare": 0.010101010101010102,
+            "spendShare": 0.0
+          }
+        ]
+      }
     }
   ],
   "rejected": [],
@@ -393,5 +539,24 @@
     "retry": 1,
     "check": 9,
     "topUp": 0
-  }
+  },
+  "additions": [
+    {
+      "promptVersion": 6,
+      "builtAt": "2026-12-02T15:45:53Z",
+      "blocks": [
+        "spend:globe_5"
+      ],
+      "model": "claude-opus-5-5",
+      "servedBy": [
+        "claude-opus-5-5"
+      ],
+      "calls": {
+        "add": 1,
+        "retry": 0,
+        "check": 1
+      },
+      "rejected": []
+    }
+  ]
 }
