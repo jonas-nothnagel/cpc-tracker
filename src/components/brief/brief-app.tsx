@@ -77,7 +77,7 @@ function replaceQuery(params: URLSearchParams) {
 
 /** Sections the coherence overview shows on screen, each while the brief
  *  keeps it; they print as sections. */
-const OVERVIEW_SECTIONS: SectionId[] = ["overall", "together", "aligned", "apart", "commitments", "options", "documents"];
+const OVERVIEW_SECTIONS: SectionId[] = ["overall", "together", "aligned", "apart", "commitments", "documents"];
 
 /**
  * The coherence brief. On screen it is one flowing page; the A4 sheets are
@@ -270,7 +270,7 @@ export function BriefApp({
     title?.focus({ preventScroll: true });
   };
   const preview = mode === "preview";
-  const hubKept = selection.sections.some((id) => id !== "options" && OVERVIEW_SECTIONS.includes(id));
+  const hubKept = selection.sections.some((id) => OVERVIEW_SECTIONS.includes(id));
   const optionsKept = reach !== null && selection.sections.includes("options");
   const top = panels[panels.length - 1];
   const back = panels.length > 1 ? () => setPanels((stack) => stack.slice(0, -1)) : undefined;
@@ -315,23 +315,17 @@ export function BriefApp({
           <Flow
             hidden={preview}
             overview={
-              hubKept || optionsKept ? (
-                <>
-                  {hubKept && (
-                    <Hub
-                      data={data}
-                      sections={selection.sections}
-                      onOpenTheme={handlers.onOpenTheme}
-                      onOpenCommitment={handlers.onOpenCommitment}
-                      onOpenDocPair={handlers.onOpenDocPair}
-                      compare={compare}
-                      onCompare={setCompare}
-                      onExplore={explore ? exploreTarget : undefined}
-                    />
-                  )}
-                  {/* The options close the overview at full width, after the dot field's steps. */}
-                  {optionsKept && <OptionsStep />}
-                </>
+              hubKept ? (
+                <Hub
+                  data={data}
+                  sections={selection.sections}
+                  onOpenTheme={handlers.onOpenTheme}
+                  onOpenCommitment={handlers.onOpenCommitment}
+                  onOpenDocPair={handlers.onOpenDocPair}
+                  compare={compare}
+                  onCompare={setCompare}
+                  onExplore={explore ? exploreTarget : undefined}
+                />
               ) : undefined
             }
             sections={selection.sections.filter(
@@ -339,10 +333,13 @@ export function BriefApp({
                 !OVERVIEW_SECTIONS.includes(id) &&
                 (id !== "contracts" || contracts !== undefined) &&
                 (id !== "spending" || spending !== undefined) &&
-                (id !== "nr7" || nr7 !== undefined),
+                (id !== "nr7" || nr7 !== undefined) &&
+                (id !== "options" || optionsKept),
             )}
             renderSection={(id) =>
-              id === "spending" && spending ? (
+              id === "options" ? (
+                <OptionsStep />
+              ) : id === "spending" && spending ? (
                 <SpendingSection
                   setup={spending}
                   source={source}

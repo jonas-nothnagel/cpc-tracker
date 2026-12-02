@@ -1,7 +1,6 @@
 # Disclaimers: policy intervention options (experimental)
 
-The options close the brief's overview, shown to readers as "Recommendations", at full width
-after the dot field's steps. The step carries one AI line ("Options drafted by AI for expert review" and the date)
+The recommendations close the brief, at full width after its last section; a reader can move them among the sections below the overview. The step carries one AI line ("Options drafted by AI for expert review" and the date)
 and no fine print. In the panel no label leads the AI's text; one note closes
 it ("Suggested by AI, with medium confidence, from the evidence above", how the
 second AI reading found it, "For expert review"), at the project lead's request

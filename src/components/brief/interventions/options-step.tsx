@@ -16,7 +16,7 @@ const LAYERS = ["action", "budget"] as const;
 const LAYER_COLOUR = "#a9b3a4";
 
 /**
- * The overview's closing part, at full width: one figure (how much of the
+ * The brief's closing section, at full width: one figure (how much of the
  * brief's potential misalignment the options' targets carry), then the
  * options by kind, largest reach first, as a table whose columns are the
  * documents they rest on, a dot where an option rests on one. Pointing at a
