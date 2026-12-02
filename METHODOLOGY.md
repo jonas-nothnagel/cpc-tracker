@@ -406,9 +406,10 @@ The two dominant costs are classification (targets × taxonomy breadth) and alig
 
 ## Data Sovereignty and AI Governance
 
-- The pipeline is designed for deployment on UNDP's private Azure OpenAI environment, ensuring government data does not leave UNDP-controlled infrastructure.
-- OpenRouter is used for development only.
-- All results are presented as AI-assisted assessments — human validation by national experts is required before use in policy processes.
+- Documents a user uploads, and the main analysis of every country, are currently read by GPT-5.4 on Azure OpenAI in UNDP's Azure subscription. This is a default setting, and the model can be changed freely in the environment settings. Uploaded documents are sent nowhere else.
+- Two preparation steps for the published pilot countries currently use Anthropic's API, outside UNDP's Azure, for the prototype: placing budget lines in thematic areas (`python/src/ber_areas.py`) and drafting the recommendations (`python/src/synthesize_interventions.py`). This will be changed so that the model for each step can be chosen in the settings, open-source models included; today it is set in the code. The project team runs them, on documents that are public or that country offices shared for this purpose, never on uploads.
+- OpenRouter was used for development before June 2026 and is the default only on a developer's machine.
+- All results are presented as AI-assisted assessments. Validation by national experts is required before use in policy processes.
 - The tool does not generate or hallucinate policy content. It classifies and compares targets as provided by users.
 
 ---
