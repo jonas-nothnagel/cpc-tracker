@@ -87,7 +87,7 @@ describe("an option resting on an evidence block", () => {
   it("keeps the block's figures and its evidence ids", () => {
     const [, spend] = parse({ evidence: [{ type: "areaSpending", ids: ["spend:globe_9"] }], basis: spending });
     // What the pack alone needs (line names, counts by document, every area) stays behind.
-    const { lines: _lines, byDocument: _byDocument, areas: _areas, ...core } = spending;
+    const core = Object.fromEntries(Object.entries(spending).filter(([key]) => !["lines", "byDocument", "areas"].includes(key)));
     expect(spend.basis).toEqual(core);
     expect(spend.evidence).toEqual([{ type: "areaSpending", ids: ["spend:globe_9"] }]);
     const [, cover] = parse({ evidence: [{ type: "lensCoverage", ids: ["coverage:hr"] }], basis: coverage });

@@ -3205,6 +3205,7 @@
       "tag": "Generado por IA, para revisión experta",
       "step": {
         "headline": "{options, plural, one {# recomendación} other {# recomendaciones}} para {targets, plural, one {la meta que participa} other {las # metas que participan}} en el {pct} {total, plural, one {de la # posible desalineación} other {de las # posibles desalineaciones}}.",
+        "headlineMore": "{options, plural, one {# recomendación} other {# recomendaciones}} para {targets, plural, one {la meta que participa} other {las # metas que participan}} en el {pct} {total, plural, one {de la # posible desalineación} other {de las # posibles desalineaciones}}, y {others} más a partir {from, select, spending {del gasto revisado} themes {de los temas de derechos humanos} other {del gasto revisado y de los temas de derechos humanos}}.",
         "listTitle": "Recomendaciones redactadas por IA para revisión experta, {date}",
         "none": "Ninguna recomendación se basa solo en los documentos mostrados.",
         "number": "Número",
@@ -3299,6 +3300,11 @@
         "budget": "Partidas presupuestarias",
         "action": "Acciones notificadas",
         "between": "{a} ↔ {b}"
+      },
+      "basis": {
+        "spendingTitle": "Metas y gasto revisado, {years}",
+        "themesTitle": "Metas que abordan cada tema de derechos humanos",
+        "themesCol": "Metas, de {total}"
       }
     },
     "contracts": {

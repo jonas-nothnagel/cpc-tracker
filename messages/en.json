@@ -3205,6 +3205,7 @@
       "tag": "AI-generated, for expert review",
       "step": {
         "headline": "{options, plural, one {# recommendation} other {# recommendations}} for the {targets, plural, one {target that takes} other {# targets that take}} part in {pct} of {total, plural, one {the # potential misalignment} other {the # potential misalignments}}.",
+        "headlineMore": "{options, plural, one {# recommendation} other {# recommendations}} for the {targets, plural, one {target that takes} other {# targets that take}} part in {pct} of {total, plural, one {the # potential misalignment} other {the # potential misalignments}}, and {others} more from {from, select, spending {the reviewed spending} themes {the human rights themes} other {the reviewed spending and the human rights themes}}.",
         "listTitle": "Recommendations drafted by AI for expert review, {date}",
         "none": "No recommendation rests only on the documents shown.",
         "number": "Number",
@@ -3299,6 +3300,11 @@
         "budget": "Budget lines",
         "action": "Reported actions",
         "between": "{a} ↔ {b}"
+      },
+      "basis": {
+        "spendingTitle": "Targets and reviewed spending, {years}",
+        "themesTitle": "Targets engaging each human rights theme",
+        "themesCol": "Targets, of {total}"
       }
     },
     "contracts": {

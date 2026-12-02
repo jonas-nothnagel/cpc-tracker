@@ -52,6 +52,8 @@ export function OptionsStep() {
   const restsOn = new Map(
     listed.map((o) => {
       const docs = new Set<string>(clash(o)?.sides.flat().map((g) => g.doc) ?? []);
+      // The spending table's recommendation rests on the budget lines.
+      if (o.basis?.type === "spending") docs.add("budget");
       for (const id of reach.byOption[o.id]?.targets ?? []) {
         const doc = commitments.get(id)?.doc;
         if (doc) docs.add(doc);
@@ -63,6 +65,9 @@ export function OptionsStep() {
   // The documents in the brief's own order, then the layers.
   const columns: string[] = [...[...documents.keys()].filter((d) => used.has(d)), ...LAYERS.filter((l) => used.has(l))];
   const pointedDocs = pointed ? restsOn.get(pointed) : undefined;
+  // The recommendations resting on evidence blocks, named after the others.
+  const blocks = new Set(listed.flatMap((o) => (o.basis ? [o.basis.type] : [])));
+  const from = blocks.size > 1 ? "both" : blocks.has("spending") ? "spending" : "themes";
 
   const columnName = (c: string) =>
     c === "action" || c === "budget" ? t(`clash.${c}`) : (documents.get(c)?.name ?? c);
@@ -86,11 +91,13 @@ export function OptionsStep() {
       </h2>
       {total.options > 0 && total.scopeMisalignments > 0 && (
         <h3 className="brief-hub-sub iv-step-headline" data-testid="hub-options-headline">
-          {t("step.headline", {
+          {t(total.others > 0 ? "step.headlineMore" : "step.headline", {
             options: total.options,
             targets: total.targets,
             pct: pct(total.misalignments / total.scopeMisalignments),
             total: total.scopeMisalignments,
+            others: total.others,
+            from,
           })}
         </h3>
       )}
@@ -187,7 +194,8 @@ export function OptionsStep() {
                         )}
                       </td>
                     ))}
-                    <td className="iv-count">{n(r?.misalignments ?? 0)}</td>
+                    {/* A block's recommendation acts on no target pair: no count. */}
+                    <td className="iv-count">{option.basis ? null : n(r?.misalignments ?? 0)}</td>
                   </tr>
                 );
               })}

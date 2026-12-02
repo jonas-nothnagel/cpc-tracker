@@ -371,3 +371,115 @@ describe("policy intervention options in the brief", () => {
     expect(document.querySelector(".iv-sheet")).toBeNull();
   });
 });
+
+// Two recommendations resting on evidence blocks (prompt version 6): the
+// spending table and the human rights themes, with their figures as `basis`.
+const SPEND_BASIS = {
+  type: "spending", lens: "globe", area: "g9", areaName: "Sustainable use", targets: 93, placed: 250,
+  targetShare: 0.372, spendShare: 0.0212, years: [2020, 2021],
+};
+const COVER_BASIS = {
+  type: "coverage", lens: "hr", engaged: 51, total: 250,
+  themes: [
+    { id: "hr_a", name: "Access to justice", targets: 0 },
+    { id: "hr_b", name: "Gender equality", targets: 10 },
+    { id: "hr_c", name: "Environmental Human Rights Defenders", targets: 0 },
+  ],
+};
+const WITH_BLOCKS = parseInterventionsFile({
+  schema: 1,
+  status: "ok",
+  builtAt: "2026-11-20T12:00:00Z",
+  options: [
+    ...FILE.options,
+    optionFixture({
+      id: "spend0000001", contentHash: "c0ffee000011", kind: "funding_pathway", area: "finance",
+      title: "Review how sustainable use targets are financed",
+      evidence: [{ type: "areaSpending", ids: ["spend:g9"] }], basis: SPEND_BASIS,
+    }),
+    optionFixture({
+      id: "cover0000001", contentHash: "c0ffee000012", horizon: "next_revision",
+      title: "Consider access to justice at the next revisions",
+      evidence: [{ type: "lensCoverage", ids: ["coverage:hr"] }], basis: COVER_BASIS,
+    }),
+  ],
+})!;
+
+function renderBlocks() {
+  return render(
+    <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
+      <BriefApp
+        source={SOURCE}
+        initialSelection={defaultSelection(SOURCE)}
+        preparedOn="2026-11-20T10:00:00.000Z"
+        interventions={{ file: WITH_BLOCKS, names: NAMES }}
+      />
+    </NextIntlClientProvider>,
+  );
+}
+
+describe("recommendations resting on the spending table and the human rights themes", () => {
+  it("are listed under their kinds with no count of potential misalignments", () => {
+    renderBlocks();
+    const spend = row(/sustainable use targets are financed/);
+    const cover = row(/access to justice/);
+    expect(spend.closest("tbody")?.querySelector(".iv-group")?.textContent).toBe("Funding");
+    expect(cover.closest("tbody")?.querySelector(".iv-group")?.textContent).toBe("Rules and criteria");
+    expect(spend.querySelector(".iv-count")?.textContent).toBe("");
+    expect(cover.querySelector(".iv-count")?.textContent).toBe("");
+  });
+
+  it("marks the spending one under budget lines and the other under no document", () => {
+    renderBlocks();
+    const dots = (r: HTMLElement) => [...r.querySelectorAll(".iv-dot")].map((d) => d.textContent);
+    expect(dots(row(/sustainable use targets are financed/))).toEqual(["Budget lines"]);
+    expect(dots(row(/access to justice/))).toEqual([]);
+  });
+
+  it("are named in the headline after the others", () => {
+    renderBlocks();
+    expect(within(optionsStep()).getByTestId("hub-options-headline")).toHaveTextContent(
+      "3 recommendations for the 5 targets that take part in 100% of the 4 potential misalignments, and 2 more from the reviewed spending and the human rights themes.",
+    );
+  });
+
+  it("leave with a document switched off, the headline's clause with them", () => {
+    window.history.replaceState(null, "", "/testland/brief?docs=A,C");
+    renderBlocks();
+    expect(within(optionsStep()).queryAllByTestId("hub-option-row").some((r) => /access to justice/.test(r.textContent ?? ""))).toBe(false);
+    expect(within(optionsStep()).getByTestId("hub-options-headline").textContent).not.toMatch(/more from/);
+  });
+
+  it("open on the area's two shares, as the spending section draws them", () => {
+    renderBlocks();
+    openOption(/sustainable use targets are financed/);
+    const block = within(dialog()).getByTestId("option-basis");
+    expect(within(block).getByText("Sustainable use")).toBeInTheDocument();
+    expect(within(block).getByText("37%")).toBeInTheDocument();
+    expect(within(block).getByText("2%")).toBeInTheDocument();
+    expect(within(block).getByText("Share of the reviewed biodiversity spending")).toBeInTheDocument();
+    // No figures line: it acts on no target pair, so never "0 potential misalignments".
+    expect(dialog().querySelector(".brief-panel-sub")).toBeNull();
+    expect(dialog().textContent).not.toMatch(/\b0 potential misalignments/);
+  });
+
+  it("open on every theme with its count of targets", () => {
+    renderBlocks();
+    openOption(/access to justice/);
+    const block = within(dialog()).getByTestId("option-basis");
+    const themes = [...block.querySelectorAll(".sp-area")].map((li) => li.textContent);
+    expect(themes).toEqual(["Access to justice0", "Gender equality10", "Environmental Human Rights Defenders0"]);
+    expect(dialog().querySelector(".brief-panel-sub")).toBeNull();
+  });
+
+  it("can be shortlisted and printed like the others, without a count of potential misalignments", () => {
+    renderBlocks();
+    openOption(/sustainable use targets are financed/);
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Add to shortlist" }));
+    const sheet = document.querySelector(".iv-sheet") as HTMLElement;
+    expect(within(sheet).getByText("Priority 1 · Funding")).toBeInTheDocument();
+    expect(within(sheet).getByText("Review how sustainable use targets are financed")).toBeInTheDocument();
+    expect(sheet.querySelector(".iv-sheet-figures")).toBeNull();
+    expect(sheet.textContent).not.toMatch(/\b0 potential misalignments/);
+  });
+});
