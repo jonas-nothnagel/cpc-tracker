@@ -153,7 +153,7 @@ async def run_country(
 
     first = await place_with_pipeline_model(descriptions, categories, lens_name, guidance=guidance)
     second: dict[str, dict[str, Any]] = {}
-    usage = {"calls": 0, "cached": 0, "input_tokens": 0, "output_tokens": 0, "cache_read_tokens": 0}
+    usage = {"calls": 0, "cached": 0, "input_tokens": 0, "output_tokens": 0, "cache_read_tokens": 0, "cache_write_tokens": 0}
     if not args.no_second:
         if not claude_ready():
             raise SystemExit("ANTHROPIC_API_KEY is not set; pass --no-second to run the pipeline's model only")

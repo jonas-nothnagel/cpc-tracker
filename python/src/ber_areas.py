@@ -191,6 +191,8 @@ def system_prompt(lens_name: str, categories: Sequence[dict[str, Any]], guidance
     if not guidance:
         return prompt
     head, marker, tail = prompt.partition("\n\n# CATEGORIES\n")
+    if not marker:
+        raise ValueError("SYSTEM_TEMPLATE has no '# CATEGORIES' heading to place the lens's guidance before")
     return f"{head}\n\n{guidance}{marker}{tail}"
 
 
