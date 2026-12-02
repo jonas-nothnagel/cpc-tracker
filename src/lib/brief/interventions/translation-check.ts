@@ -39,7 +39,8 @@ function canonical(value: unknown): string {
 function kept(option: Json, key: string): string {
   if (key === "check") return canonical({ ...object(option.check), unsupportedClaims: claimsOf(option).length });
   if (key === "quote" && option.quote) {
-    const { translation: _translation, ...quote } = object(option.quote);
+    const quote = { ...object(option.quote) };
+    delete quote.translation;
     return canonical(quote);
   }
   return canonical(option[key]);

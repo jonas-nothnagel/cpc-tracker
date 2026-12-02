@@ -44,7 +44,7 @@ interface ReportRow {
 type SourceParts = {
   commitments: Pick<BriefSource["commitments"][number], "id">[];
   documents: Pick<BriefSource["documents"][number], "id">[];
-  lenses: Pick<BriefSource["lenses"][number], "id" | "taxonomyType" | "categories">[];
+  lenses: (Pick<BriefSource["lenses"][number], "taxonomyType" | "categories"> & { id: string })[];
 };
 
 function rowsOf(data: Json, key: string): Json[] {
