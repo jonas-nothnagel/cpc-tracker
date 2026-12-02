@@ -161,6 +161,18 @@ def test_the_other_lenses_send_the_prompt_their_files_record(lens, country):
     assert "# HOW TO SCORE THIS TAXONOMY" not in prompt
 
 
+def test_the_approved_human_rights_text_stays_word_for_word():
+    # The lens name and HR_LINE_GUIDANCE as the project lead approved them on
+    # 2 December 2026, and as the run of that day sent them (every country's
+    # ber_areas_hr.json records the prompt).
+    spec = BER_LENSES["hr"]
+    assert hashlib.sha256(spec["guidance"].encode()).hexdigest() == "77a0e9e404397441b4574dfef04325c40019ec235e4b00b1e8e75478e6ca1ff2"
+    assert hashlib.sha256(spec["name"].encode()).hexdigest() == "d81bef4c171dda152f112861c2dbea8c1f369f9820490748289f676625cca0af"
+    for country in spec["countries"]:
+        stored = json.loads((OUTPUT_DIR / country / "ber_areas_hr.json").read_text())["system"]
+        assert stored == system_prompt(spec["name"], lens_categories("hr", country), spec["guidance"])
+
+
 def test_human_rights_serves_every_review_with_its_nine_themes():
     assert BER_LENSES["hr"]["countries"] == ("mongolia", "panama", "sri-lanka")
     for country in BER_LENSES["hr"]["countries"]:

@@ -89,7 +89,8 @@ Order the array from highest score to lowest.
 # the brief would set budget lines placed by topic beside targets scored by
 # engagement in the same lens. Added between the response format and the
 # categories, so every other lens's prompt, and its cached answers, stay as
-# they were.
+# they were. Approved by the project lead on 2 December 2026, with the lens's
+# name below; a test holds both word for word.
 HR_LINE_GUIDANCE = """# HOW TO SCORE THIS TAXONOMY
 These categories are human rights themes. Score whether the line ENGAGES the right, not whether it shares a topic, sector or actor with the theme.
 
