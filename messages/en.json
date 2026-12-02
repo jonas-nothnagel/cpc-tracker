@@ -3290,6 +3290,7 @@
         "rating": "Progress as the report rates it",
         "challenges": "Key challenges as the report states them",
         "original": "The report's own wording",
+        "translation": "Translation",
         "loading": "Loading the report's entry",
         "failed": "The report's entry could not be loaded."
       },

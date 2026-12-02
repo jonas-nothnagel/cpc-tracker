@@ -3290,6 +3290,7 @@
         "rating": "Progreso según lo califica el informe",
         "challenges": "Principales desafíos según los expone el informe",
         "original": "La redacción propia del informe",
+        "translation": "Traducción",
         "loading": "Cargando la entrada del informe",
         "failed": "No se pudo cargar la entrada del informe."
       },

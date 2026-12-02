@@ -94,6 +94,9 @@ export function OptionClash({ option, contracts }: { option: InterventionOption;
   const row = option.quote ? names.rows[option.quote.row] : undefined;
   const english = locale === "en" ? option.quote?.textEn : undefined;
   const quote = row && option.quote ? (english ?? option.quote.text) : null;
+  // A report written in English, quoted on a page in another language: its
+  // words lead, the matching words of its translation follow.
+  const translation = locale !== "en" ? option.quote?.translation : undefined;
   if (!clash && !quote) return null;
   return (
     <section className="iv-clash" data-testid="option-clash">
@@ -112,6 +115,11 @@ export function OptionClash({ option, contracts }: { option: InterventionOption;
           {english && (
             <p className="iv-quote-original">
               {t("row.original")}: {option.quote!.text}
+            </p>
+          )}
+          {translation && (
+            <p className="iv-quote-translation">
+              {t("row.translation")}: {translation}
             </p>
           )}
           <figcaption>
