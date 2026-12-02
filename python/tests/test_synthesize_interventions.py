@@ -687,7 +687,8 @@ async def test_a_second_add_replaces_the_earlier_additions(corpus, cleared_add):
     assert len(second["additions"]) == 2
 
 
-async def test_additions_wait_for_a_country_to_be_cleared(corpus):  # noqa: F811
+async def test_additions_wait_for_a_country_to_be_cleared(corpus, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(ip, "ADD_CLEARED_FOR", ("countryx",))
     with pytest.raises(RuntimeError, match="ADD_CLEARED_FOR"):
         await add(corpus, [[spend_option()]])
 

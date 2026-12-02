@@ -104,13 +104,13 @@ def test_provenance_names_a_source_for_every_block_and_the_review_state():
     assert "project lead's words" in rows[3]["source"] and "2026-11-20" in rows[3]["source"]
     # Version 5 rewords the four kinds' meanings at the project lead's request;
     # he cleared them on 2026-12-01. Versions 3 and 4 stay cleared. Version 6's
-    # lines (2026-12-02) are unread.
+    # lines were cleared on 2026-12-02 with Country X's result.
     assert ip.PROMPT_VERSION == 6
-    assert ip.PROMPTS_REVIEWED is False and ip.TOP_UP_REVIEWED is False
+    assert ip.PROMPTS_REVIEWED is True and ip.TOP_UP_REVIEWED is False
     unread = [row["block"] for row in rows if "NOT YET REVIEWED" in row["source"]]
-    assert unread[-1] == "Top-up message (top_up_user)"
-    assert [row for row in unread[:-1] if not ("Version 6" in row or "add_user" in row or "Evidence blocks" in row)] == []
-    assert len(unread) == 5
+    assert unread == ["Top-up message (top_up_user)"]
+    v6 = [row["block"] for row in rows if "(version 6)" in row["source"]]
+    assert len(v6) == 4 and all("cleared by the project lead on 2026-12-02" in row["source"] for row in rows if "(version 6)" in row["source"])
     kinds = next(row for row in rows if row["block"].startswith("How readers see each kind"))
     assert "cleared by the project lead on 2026-12-01" in kinds["source"]
     cleared = [row["block"] for row in rows if "cleared by the project lead on 2026-11-30" in row["source"]]
@@ -232,9 +232,9 @@ def test_version_6_carries_the_proposed_lines_word_for_word():
     assert "or a national report row that states a funding constraint.\n" not in ip.DRAFT_SYSTEM
 
 
-def test_version_6_is_unread_and_the_add_call_is_cleared_for_country_x_only():
-    assert ip.PROMPTS_REVIEWED is False
-    assert ip.ADD_CLEARED_FOR == ("countryx",)
+def test_version_6_is_cleared_and_the_add_call_runs_for_the_five_countries():
+    assert ip.PROMPTS_REVIEWED is True
+    assert ip.ADD_CLEARED_FOR == ("countryx", "mongolia", "panama", "sri-lanka", "cote-divoire")
 
 
 def test_add_user_asks_one_option_per_block_and_carries_the_whole_pack():

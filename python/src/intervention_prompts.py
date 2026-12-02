@@ -43,13 +43,13 @@ CACHE_NAMESPACE = f"intervention_options_v{PROMPT_VERSION}"
 # (intervention_blocks.py), and a sixth check question. They are the plan's
 # proposed wording, NOT YET READ by the project lead: no full list may be
 # drafted on them. His order for this piece is to run Country X's add call
-# first and read the lines with its result, so the add call alone runs, and
-# only for the countries in ADD_CLEARED_FOR.
-PROMPTS_REVIEWED = False
+# first and read the lines with its result, so the add call alone ran, for
+# Country X only. The lines were put to him verbatim with Country X's two
+# recommendations on 2026-12-02 and he cleared them ("Yes, run the four").
+PROMPTS_REVIEWED = True
 # The countries the add call (synthesize_interventions.generate_additions) may
-# run for. Widened only after the project lead has read version 6's lines with
-# Country X's result.
-ADD_CLEARED_FOR: tuple[str, ...] = ("countryx",)
+# run for: Country X first; the other four once version 6 was cleared.
+ADD_CLEARED_FOR: tuple[str, ...] = ("countryx", "mongolia", "panama", "sri-lanka", "cote-divoire")
 # The top-up message (top_up_user) is still unread.
 TOP_UP_REVIEWED = False
 
@@ -269,7 +269,7 @@ def provenance() -> list[dict[str, str]]:
     # New in version 6 (piece 2 of the plan of 2 December 2026).
     v6 = (
         "Project-defined, drafted with AI assistance on 2026-12-02 (version 6), the plan's proposed wording; "
-        + ("cleared by the project lead." if PROMPTS_REVIEWED else unread)
+        + ("cleared by the project lead on 2026-12-02." if PROMPTS_REVIEWED else unread)
     )
     # Word for word as in version 2.
     earlier = (
