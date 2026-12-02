@@ -16,7 +16,11 @@ THEMATIC AREA SPENDING. The brief's "Targets and reviewed spending by
     equal to the page's.
 HUMAN RIGHTS THEMES. The targets that engage each of the nine themes (the
     breadth tag, isRelevant: a score of RELEVANCE_THRESHOLD or more), shown
-    only where at least one theme has none.
+    only where at least one theme has none. Where the country's review was read
+    under the same themes (ber_areas_hr.json, piece 3), the block states how
+    many budget lines engage a theme: the brief shows no human rights lens on
+    the spending table (the project lead's decision, 2 December 2026), so the
+    count is stated as a fact here instead.
 
 The reviews count biodiversity-relevant budget lines only, so the block says
 where the reviewed spending sits, never whether an area is funded; and a theme
@@ -247,14 +251,34 @@ def spending_basis(
 # ---------------------------------------------------------------------------
 
 
+def budget_lines_engaging(
+    stem: str, *, data_dir: Path | None = None, ber_out_dir: Path | None = None
+) -> dict[str, int] | None:
+    """How many of the review's lines a theme takes, from the reading of
+    piece 3 (a person's call first, as for every lens); None where the
+    review was not read under the themes."""
+    ber_out = Path(ber_out_dir) if ber_out_dir else OUTPUT_DIR / stem
+    readings_file = _load(ber_out / f"ber_areas_{COVERAGE_LENS}.json")
+    if not isinstance(readings_file, dict) or not readings_file.get("lines"):
+        return None
+    lines = [r for r in readings_file["lines"] if isinstance(r.get("code"), str)]
+    readings = {r["code"]: r for r in lines}
+    calls = ((_load(Path(data_dir or DATA_DIR) / f"{stem}-ber-areas.json") or {}).get(COVERAGE_LENS)) or {}
+    engaging = sum(1 for r in lines if line_area(r["code"], readings, calls, {}) is not None)
+    return {"engaging": engaging, "read": len(lines)}
+
+
 def coverage_basis(
     index: dict[str, Any],
     classifications: list[dict[str, Any]],
     categories: dict[str, Any],
     docs: list[str] | None = None,
+    *,
+    budget_lines: dict[str, int] | None = None,
 ) -> dict[str, Any] | None:
     """Targets engaging each theme (isRelevant), over the default documents;
-    None where every theme has a target."""
+    None where every theme has a target. `budget_lines`, where the review was
+    read under the themes, travels with it."""
     themes = [(str(c["id"]), str(c["name"])) for c in categories.get("hr_categories") or []]
     if not themes:
         return None
@@ -273,6 +297,7 @@ def coverage_basis(
         "themes": [{"id": tid, "name": name, "targets": len(engaging[tid])} for tid, name in themes],
         "engaged": len(set().union(*engaging.values())),
         "total": len(in_scope),
+        **({"budgetLines": budget_lines} if budget_lines else {}),
     }
 
 
@@ -333,6 +358,10 @@ def block_from_basis(basis: dict[str, Any], index: dict[str, Any]) -> dict[str, 
             f"A target engages a theme where its relevance score is {RELEVANCE_THRESHOLD} or more. "
             f"Targets engaging at least one theme: {basis['engaged']} of {basis['total']}.",
             f"Targets per theme: {per_theme}.",
+            *(
+                [f"{basis['budgetLines']['engaging']} of the {basis['budgetLines']['read']} reviewed budget lines engage a theme."]
+                if basis.get("budgetLines") else []
+            ),
             f"Themes with no target: {none}.",
         ])
     cites: dict[str, list[str]] = {t: [] for t in ID_TYPES}
@@ -355,7 +384,8 @@ def evidence_blocks(
     out = Path(out_dir) if out_dir else resolve_out_dir(index["country"])
     classifications = (_load(out / "classifications.json") if out else None) or []
     categories = _load(Path(data_dir or DATA_DIR) / "categories.json") or {}
-    coverage = coverage_basis(index, classifications, categories)
+    lines = budget_lines_engaging(index["country"], data_dir=data_dir, ber_out_dir=ber_out_dir)
+    coverage = coverage_basis(index, classifications, categories, budget_lines=lines)
     if coverage:
         blocks.append(block_from_basis(coverage, index))
     return blocks
