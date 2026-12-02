@@ -667,8 +667,9 @@
       });
       cl.forEach(function (c, gi) {
         labs.push(label(c.x, c.y - 8, '<span class="nm"><span class="n">' + c.n + "</span> " + c.name + "</span>", "sl-cluster sl-up", c.w));
-        // One real target of the group, its number and date marked.
-        if (k === 5) labs.push(label(c.x, c.y + c.h + 16, '<div class="qcard qcard-small">' + quote(MEASURE_EX[gi], marked(MEASURE_EX[gi])) + "</div>", "sl-cards", c.w));
+        // One real target of the group, its number and date marked, where
+        // its column is wide enough to read it.
+        if (k === 5 && c.w >= 120) labs.push(label(c.x, c.y + c.h + 16, '<div class="qcard qcard-small">' + quote(MEASURE_EX[gi], marked(MEASURE_EX[gi])) + "</div>", "sl-cards", c.w));
       });
     } else if (k <= 9) {
       // The comparison triangle: each target on the diagonal, its pairs to
