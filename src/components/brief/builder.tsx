@@ -5,8 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { TOUR_STEPS } from "@/components/dashboard/coherence-briefing/tour/steps";
 import { TourOverlay } from "@/components/dashboard/coherence-briefing/tour/tour-overlay";
 import { useTour } from "@/components/dashboard/coherence-briefing/tour/use-tour";
-import { isStandaloneCountry } from "@/config/countries";
 import { routing } from "@/i18n/routing";
+import { howItWorksPath } from "@/lib/how-it-works";
 import { SECTION_UNITS } from "@/lib/brief/sections";
 import { allowedSections, SECTION_IDS, type BriefSelection, type SectionId } from "@/lib/brief/selection";
 import type { BriefSource } from "@/lib/brief/source";
@@ -43,11 +43,10 @@ export function Builder({
   const tour = useTour();
   const [copied, setCopied] = useState(false);
   // A plain link keeps the builder free of router context; the locale
-  // prefix follows the app's "as-needed" routing.
-  const methodologyHref = locale === routing.defaultLocale ? "/methodology" : `/${locale}/methodology`;
-  // How it works is told on the pilot countries' data: a country shared on
-  // its own does not link it.
-  const standalone = isStandaloneCountry(source.countryId);
+  // prefix follows the app's "as-needed" routing. A country shared on its
+  // own leads to its own walkthrough, told on its own data.
+  const methodologyPath = howItWorksPath(source.countryId);
+  const methodologyHref = locale === routing.defaultLocale ? methodologyPath : `/${locale}${methodologyPath}`;
 
   const selectedDocs = new Set(selection.docs);
   const atMinimum = selection.docs.length <= 2;
@@ -128,11 +127,9 @@ export function Builder({
           >
             {t("tour")}
           </button>
-          {!standalone && (
-            <a className="brief-button-quiet" href={methodologyHref}>
-              {t("method")}
-            </a>
-          )}
+          <a className="brief-button-quiet" href={methodologyHref}>
+            {t("method")}
+          </a>
         </p>
 
         <fieldset className="brief-builder-group">
