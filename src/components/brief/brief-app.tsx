@@ -41,9 +41,11 @@ import { Hub } from "./hub/hub";
 import { BriefPanels } from "./panels";
 import { clip } from "./ink";
 import { optionsReach } from "@/lib/brief/interventions/reach";
+import { isOwnId } from "@/lib/brief/interventions/state";
 import { OptionPanel } from "./interventions/option-panel";
 import { OptionsProvider, type BriefInterventions } from "./interventions/options-model";
 import { OptionsStep } from "./interventions/options-step";
+import { OwnPanel } from "./interventions/own-panel";
 import { isBriefPanel, type Opened } from "./interventions/ref-text";
 import { RowPanel } from "./interventions/row-panel";
 import { SelectionSheet } from "./interventions/selection-sheet";
@@ -437,7 +439,9 @@ export function BriefApp({
         </section>
       )}
       <div data-screen-only>
-        {top?.kind === "option" ? (
+        {top?.kind === "option" && isOwnId(top.id) ? (
+          <OwnPanel key={top.id} id={top.id} onBack={back} onClose={close} />
+        ) : top?.kind === "option" ? (
           <OptionPanel key={top.id} id={top.id} onBack={back} onClose={close} />
         ) : top?.kind === "row" ? (
           <RowPanel key={top.id} countryId={source.countryId} id={top.id} onBack={back} onClose={close} />

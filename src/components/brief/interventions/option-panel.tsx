@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { DrawerHeader, DrawerShell } from "@/components/ui/drawer-shell";
+import { NOTE_MAX } from "@/lib/brief/interventions/state";
 import { firstSentence } from "@/lib/brief/text";
 import { useEvidenceLines } from "./evidence-lines";
 import { useOptions } from "./options-model";
@@ -9,9 +10,6 @@ import { RefText, usePlainText, useRefName, useRefs } from "./ref-text";
 import { useFigures } from "./figures";
 import { OptionBasis } from "./option-basis";
 import { OptionClash } from "./option-clash";
-
-/** The longest analysis the field takes. */
-const NOTE_MAX = 4000;
 
 /**
  * One policy option in the brief's panel: what it is and where it acts in the

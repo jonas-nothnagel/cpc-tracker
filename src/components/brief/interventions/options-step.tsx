@@ -2,11 +2,12 @@
 
 import { useState, type CSSProperties } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { isOwnId } from "@/lib/brief/interventions/state";
 import { OPTION_KINDS } from "@/lib/brief/interventions/types";
 import { briefDate } from "@/lib/brief/sheet";
 import { useNumbers } from "../ink";
 import { useClash, useClashLine } from "./option-clash";
-import { useOptions } from "./options-model";
+import { useOptions, useOwnTitle } from "./options-model";
 import { RefText, useRefs } from "./ref-text";
 import { printSelection } from "./selection-sheet";
 
@@ -23,13 +24,16 @@ const LAYER_COLOUR = "#a9b3a4";
  * column fades the options that do not; opening an option shows it in the
  * brief's panel, where the reader selects and ranks it. An option is listed
  * while every document it rests on is shown (lib/brief/interventions/reach.ts).
+ * The reader's own priorities close the table, in their shortlist order: they
+ * rest on no document and carry no count.
  */
 export function OptionsStep() {
   const t = useTranslations("brief.interventions");
   const ts = useTranslations("brief.sections");
   const locale = useLocale();
   const { n, pct } = useNumbers();
-  const { options, reach, state, open, file, discardOrphan, status } = useOptions();
+  const { options, reach, state, open, file, discardOrphan, status, own, addOwn } = useOptions();
+  const ownTitle = useOwnTitle();
   const { documents, commitments } = useRefs();
   const clash = useClash();
   const clashLine = useClashLine();
@@ -45,6 +49,8 @@ export function OptionsStep() {
     (g) => g.rows.length > 0,
   );
   const listed = groups.flatMap((g) => g.rows);
+  // The reader's own priorities, in their shortlist order.
+  const mine = state.selected.flatMap((id) => (isOwnId(id) ? own.filter((o) => o.id === id) : []));
   // Numbered on through the groups, in the order the table lists them.
   const numberOf = new Map(listed.map((o, i) => [o.id, i + 1]));
   // The documents (and layers) each option rests on: the two sides of its
@@ -102,9 +108,8 @@ export function OptionsStep() {
         </h3>
       )}
       <p className="brief-themes-title iv-step-title">{t("step.listTitle", { date: briefDate(file.builtAt, locale) })}</p>
-      {listed.length === 0 ? (
-        <p className="brief-hub-none">{t("step.none")}</p>
-      ) : (
+      {listed.length === 0 && <p className="brief-hub-none">{t("step.none")}</p>}
+      {(listed.length > 0 || mine.length > 0) && (
         <table className="iv-table" style={{ "--iv-columns": columns.length } as CSSProperties}>
           <thead>
             <tr>
@@ -201,16 +206,66 @@ export function OptionsStep() {
               })}
             </tbody>
           ))}
+          {mine.length > 0 && (
+            <tbody>
+              <tr className="iv-group">
+                <th scope="rowgroup" colSpan={columns.length + 3}>
+                  {t("own.added")}
+                </th>
+              </tr>
+              {mine.map((priority) => (
+                <tr
+                  key={priority.id}
+                  className="iv-row"
+                  data-testid="hub-own-row"
+                  data-faded={column !== null ? "true" : undefined}
+                  onClick={() => open(priority.id)}
+                >
+                  <td className="iv-n" />
+                  <td className="iv-title">
+                    <button
+                      type="button"
+                      className="iv-title-button"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        open(priority.id);
+                      }}
+                    >
+                      {ownTitle(priority)}
+                    </button>
+                    <span className="iv-row-state iv-priority">
+                      {t("step.selected", { rank: state.selected.indexOf(priority.id) + 1 })}
+                    </span>
+                  </td>
+                  {columns.map((c) => (
+                    <td key={c} className="iv-cell" />
+                  ))}
+                  <td className="iv-count" />
+                </tr>
+              ))}
+            </tbody>
+          )}
         </table>
       )}
-      {state.selected.length > 0 && (
-        <div className="iv-selection-bar" data-screen-only>
-          <p>{t("step.selection", { count: state.selected.length })}</p>
-          <button type="button" className="brief-button-quiet" onClick={printSelection}>
-            {t("step.print")}
-          </button>
-        </div>
-      )}
+      {/* Under the table from the start: the shortlist, once there is one, and
+          the reader's own priority, added at its end. */}
+      <div className="iv-selection-bar" data-screen-only>
+        {state.selected.length > 0 && (
+          <>
+            <p>
+              {mine.length > 0
+                ? t("own.selection", { count: state.selected.length })
+                : t("step.selection", { count: state.selected.length })}
+            </p>
+            <button type="button" className="brief-button-quiet" onClick={printSelection}>
+              {t("step.print")}
+            </button>
+          </>
+        )}
+        <button type="button" className="brief-button-quiet" onClick={addOwn}>
+          {t("own.add")}
+        </button>
+      </div>
       {state.orphans.length > 0 && (
         <div className="iv-orphans" data-screen-only>
           <p className="brief-themes-title">{t("orphans.title")}</p>

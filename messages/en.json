@@ -3305,6 +3305,17 @@
         "spendingTitle": "Targets and reviewed spending, {years}",
         "themesTitle": "Targets engaging each human rights theme",
         "themesCol": "Targets, of {total}"
+      },
+      "own": {
+        "add": "Add a priority",
+        "added": "Added by the reader",
+        "title": "Title",
+        "text": "Description",
+        "untitled": "Untitled priority",
+        "delete": "Delete",
+        "dialog": "Added by the reader: {title}",
+        "deleted": "Deleted from your shortlist: {title}",
+        "selection": "{count, plural, one {Your shortlist: # priority} other {Your shortlist: # priorities}}"
       }
     },
     "contracts": {
