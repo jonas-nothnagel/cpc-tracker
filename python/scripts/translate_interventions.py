@@ -29,8 +29,11 @@ fails is asked for once more with what failed; if it fails again, nothing is
 written. The prompt is that of scripts/translate_snapshots.py, plus, for an
 option resting on an evidence block, the name the brief uses in that language
 (src/data/category-translations.ts) for each of the block's thematic areas or
-human rights themes the text names, so the text and its panel agree. That line, the retry's
-line and the quote's prompt are project-defined (2 December 2026) and recorded
+human rights themes the text names, so the text and its panel agree; and, for
+each of the country's documents a text names, the name the brief shows for it
+in that language (the country config's display labels). Those two lines, one on
+the names of units, the context given with an unsupported claim (a fragment of
+the option's text), the retry's line and the quote's prompt are project-defined (2 December 2026) and recorded
 in the sidecar `intervention_translation_meta.{locale}.json`.
 
 Runs on the pipeline's model (LLM_MODEL in the project .env) and appends the
@@ -66,7 +69,10 @@ CATEGORY_TS = REPO / "src" / "data" / "category-translations.ts"
 REPORTS = PYTHON / "data" / "external"
 
 # Project-defined prompt lines (2 December 2026), beside translate_snapshots' prompt.
+UNITS_RULE = "- Write the names of units, such as hectares or tonnes, in {language}; only the numbers stay exactly as written."
 GLOSSARY_RULE = "- Where the text names one of these, use the name given, capitalised only where it begins a sentence: {pairs}."
+DOCUMENT_RULE = "- Where the text names one of these documents, use the name given: {pairs}."
+CLAIM_CONTEXT = "- The text is a note on this recommendation, given for context only; return the translation of the note alone: {option}"
 RETRY_NOTE = "\n\nAn earlier translation of it broke these rules: {issues}. Follow every rule."
 QUOTE_SYSTEM = (
     "You are given a passage of a country's 7th National Report to the Convention on Biological Diversity "
@@ -83,6 +89,9 @@ BANNED = {
 }
 CYRILLIC = re.compile("[Ѐ-ӿ]")
 EM_DASH = "—"
+SENTENCE_START = re.compile(r"(?:^|(?<!\.)[.!?]\s+)([^\W\d_])")
+LATIN_WORD = re.compile(r"(?<![\w-])[a-z]{3,}(?![\w-])")
+MIXED_SCRIPT = re.compile(r"\b(?=\w*[Ѐ-ӿ])(?=\w*[A-Za-z])\w+\b")
 REF_ID = re.compile(r"(?<![\w-])[A-Za-z][A-Za-z0-9]*_[A-Za-z0-9_]+(?![\w-])")
 
 Ask = Callable[[list[dict[str, Any]], str], Awaitable[list[str]]]
@@ -139,13 +148,41 @@ def block_names(option: dict, names: dict[str, tuple[str, str]]) -> list[tuple[s
     return [names[i] for i in dict.fromkeys(ids) if i in names]
 
 
-def system_for(text: str, locale: str, names: list[tuple[str, str]]) -> str:
-    """translate_snapshots' prompt, with the block's names this text uses."""
+def document_names(stem: str, locale: str) -> list[tuple[str, str]]:
+    """The country's documents as the brief names them in `locale` (the country
+    config's display labels), keyed by the English names a text may use: the
+    full name without its note in brackets, and the medium name. Acronyms are
+    left out; the prompt keeps them as they are."""
+    path = PYTHON / "data" / f"{stem}-country-config.json"
+    if not path.exists():
+        return []
+    bare = lambda name: re.sub(r"\s*\([^)]*\)\s*$", "", name or "").strip()  # noqa: E731
+    out: dict[str, str] = {}
+    for doc in json.loads(path.read_text(encoding="utf-8")).get("documentTypes") or []:
+        labels = (doc.get("labels") or {}).get(locale) or {}
+        name = labels.get("mediumLabel") or bare(labels.get("fullLabel"))
+        for form in (bare(doc.get("fullLabel")), doc.get("mediumLabel")):
+            if name and form and not form.isupper() and form != name:
+                out.setdefault(form, name)
+    return sorted(out.items(), key=lambda pair: -len(pair[0]))
+
+
+def system_for(
+    text: str, locale: str, names: list[tuple[str, str]], documents: list[tuple[str, str]] = (), context: str = ""
+) -> str:
+    """translate_snapshots' prompt, with the block's names and the documents' names this text uses."""
     named = [(en, loc) for en, loc in names if en.lower() in text.lower()]
-    system = build_system_prompt(locale)
+    docs = [(en, loc) for en, loc in documents if en in text]
+    # translate_snapshots' rule keeps "units exactly as written", read by the
+    # model as keeping "hectares" in English.
+    system = build_system_prompt(locale) + "\n" + UNITS_RULE.format(language=LOCALES[locale]["name"])
     if named:
         # Given as it stands inside a sentence: the model copies a capital it is given.
         system += "\n" + GLOSSARY_RULE.format(pairs="; ".join(f"{en} = {loc[:1].lower()}{loc[1:]}" for en, loc in named))
+    if docs:
+        system += "\n" + DOCUMENT_RULE.format(pairs="; ".join(f"{en} = {loc}" for en, loc in docs))
+    if context:
+        system += "\n" + CLAIM_CONTEXT.format(option=context)
     return system
 
 
@@ -156,15 +193,28 @@ def violations(source: str, translated: str, locale: str) -> list[str]:
     issues = list(diff_numbers(source, translated))
     # An id the page turns into a link (a target, a pair) stays as it is.
     issues += [f"the id '{i}' missing" for i in sorted(set(REF_ID.findall(source)) - set(REF_ID.findall(translated)))]
+    if "\n" in translated.strip() and "\n" not in source:
+        issues.append("more than the text: a line break the text does not have")
     if EM_DASH in translated:
         issues.append("an em dash")
     banned = BANNED[locale].search(translated)
     if banned:
         issues.append(f"the word '{banned.group(0)}'")
+    lower = lambda text: sum(letter.islower() for letter in SENTENCE_START.findall(text))  # noqa: E731
+    if lower(translated) > lower(source):
+        issues.append("a sentence begins in lower case")
     if translated.strip() == source.strip():
         issues.append("returned unchanged")
     elif locale == "mn" and not CYRILLIC.search(translated):
         issues.append("not in Mongolian script")
+    elif locale == "mn":
+        issues += [f"the word '{w}' mixes Latin and Cyrillic letters (write it in Cyrillic letters only)" for w in dict.fromkeys(MIXED_SCRIPT.findall(translated))]
+        # A common English word left in Mongolian text ("thousand", "hectares");
+        # names and acronyms are capitalised and stay.
+        issues += [
+            f"the English word '{w}' left in the text (translate every word; only numbers stay as written)"
+            for w in dict.fromkeys(LATIN_WORD.findall(translated))
+        ]
     return issues
 
 
@@ -173,20 +223,29 @@ def _norm(text: str) -> str:
 
 
 async def translate_list(
-    english: dict, locale: str, *, ask: Ask, overlay: dict[str, str] | None = None
+    english: dict,
+    locale: str,
+    *,
+    ask: Ask,
+    overlay: dict[str, str] | None = None,
+    documents: list[tuple[str, str]] = (),
 ) -> tuple[dict, dict]:
     """The list in `locale` and a report of the run. Raises TranslationRefused,
     writing nothing, when a text breaks the rules twice."""
     out = copy.deepcopy(english)
     names = glossary(locale)
     target = LOCALES[locale]["name"]
-    refs = [(c, k, f"{o['id']}.{loc}", block_names(o, names)) for o in out["options"] for c, k, loc in prose_refs(o)]
-    sources = [c[k] for c, k, _loc, _named in refs]
+    refs = [(c, k, f"{o['id']}.{loc}", block_names(o, names), o) for o in out["options"] for c, k, loc in prose_refs(o)]
+    sources = [c[k] for c, k, *_rest in refs]
+    # A claim the second reading found unsupported is a fragment of the
+    # option's text; read alone it can be misread ("each plant").
+    english_text = {o["id"]: f"{o['title']}. {o['intervention']}" for o in english["options"]}
 
     def call(i: int, note: str = "") -> dict[str, Any]:
-        text = sources[i]
+        text, (container, _key, _loc, block, option) = sources[i], refs[i]
+        context = english_text[option["id"]] if isinstance(container, list) else ""
         return {
-            "system": system_for(text, locale, refs[i][3]),
+            "system": system_for(text, locale, block, documents, context),
             "user": USER_TEMPLATE.format(target=target, text=text) + note,
             "temperature": TEMPERATURE,
         }
@@ -201,7 +260,7 @@ async def translate_list(
     still = [f"{refs[i][2]}: {'; '.join(violations(sources[i], results[i], locale))}" for i in bad if violations(sources[i], results[i], locale)]
     if still:
         raise TranslationRefused("\n".join(still))
-    for (container, key, _loc, _named), text in zip(refs, results):
+    for (container, key, *_rest), text in zip(refs, results):
         container[key] = text
 
     # A quote from a report in English, where the report has a translation
@@ -296,6 +355,8 @@ def main() -> int:
     target = LOCALES[args.locale]["name"]
     texts = [c[k] for o in english["options"] for c, k, _loc in prose_refs(o)]
     names = glossary(args.locale)
+    documents = document_names(args.country, args.locale)
+    used = [(en, loc) for en, loc in documents if any(en in t for t in texts)]
     named = sorted(
         {
             (en, loc)
@@ -308,13 +369,17 @@ def main() -> int:
     prompts = {
         "system": build_system_prompt(args.locale),
         "user": USER_TEMPLATE,
+        "unitsRule": UNITS_RULE.format(language=target),
         "glossaryRule": GLOSSARY_RULE,
+        "documentRule": DOCUMENT_RULE,
+        "claimContext": CLAIM_CONTEXT,
         "retryNote": RETRY_NOTE,
         "quoteSystem": QUOTE_SYSTEM.format(language=target),
         "quoteUser": QUOTE_USER,
     }
     print(f"{args.country} to {target}: {len(english['options'])} options, {len(texts)} texts, model {LLM_MODEL}")
     print(f"block names the texts use: {'; '.join(f'{en} = {loc}' for en, loc in named) or 'none'}")
+    print(f"document names the texts use: {'; '.join(f'{en} = {loc}' for en, loc in used) or 'none'}")
     print(f"report translation for quotes: {'yes' if overlay else 'none'}")
     if args.dry_run:
         for key, value in prompts.items():
@@ -328,7 +393,9 @@ def main() -> int:
 
     run_id = f"interventions-translation:{args.country}:{args.locale}"
     try:
-        translated, report = asyncio.run(translate_list(english, args.locale, ask=ask, overlay=overlay))
+        translated, report = asyncio.run(
+            translate_list(english, args.locale, ask=ask, overlay=overlay, documents=documents)
+        )
     except TranslationRefused as refused:
         booked = book_run(get_footprint_tracker().snapshot(), run_id, args.country)
         print(f"Nothing written; these texts broke the rules twice:\n{refused}\n{booked} ledger rows booked as {run_id}")
@@ -345,8 +412,9 @@ def main() -> int:
         "temperature": TEMPERATURE,
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "prompts": prompts,
-        "promptsProvenance": "translate_snapshots' prompt; the glossary rule, the retry note and the quote prompt are project-defined, drafted with AI assistance on 2 December 2026.",
+        "promptsProvenance": "translate_snapshots' prompt; the units, glossary and document rules, the claim context, the retry note and the quote prompt are project-defined, drafted with AI assistance on 2 December 2026. The names come from src/data/category-translations.ts and the country config's display labels.",
         "names": dict(named),
+        "documentNames": dict(used),
         **report,
     }
     (out_dir / f"intervention_translation_meta.{args.locale}.json").write_text(

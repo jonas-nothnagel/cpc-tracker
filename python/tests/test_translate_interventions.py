@@ -6,6 +6,7 @@ from __future__ import annotations
 import asyncio
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -15,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from translate_interventions import (  # noqa: E402
     TranslationRefused,
+    document_names,
     glossary,
     prose_refs,
     skeleton,
@@ -67,17 +69,23 @@ def fake(answer):
     return ask
 
 
+def source_of(call):
+    """The text a call asks to translate, without its context or retry note."""
+    return call["user"].split("\n\n")[1]
+
+
 def spanish(call):
-    text = call["user"].split("\n\n", 1)[1].split("\n\nAn earlier translation", 1)[0]
-    return "ES " + text
+    return "ES " + source_of(call)
 
 
 def mongolian(call):
-    return "МН " + spanish(call)[3:]
+    """Cyrillic, with the source's figures and ids."""
+    source = spanish(call)[3:]
+    return " ".join(["Монгол", *re.findall(r"\d[\d.,%-]*\d%?|\d%?|\w+_\w+", source)]) + "."
 
 
-def run(english, locale, ask, overlay=None):
-    return asyncio.run(translate_list(english, locale, ask=ask, overlay=overlay))
+def run(english, locale, ask, overlay=None, documents=()):
+    return asyncio.run(translate_list(english, locale, ask=ask, overlay=overlay, documents=documents))
 
 
 def test_prose_refs_cover_the_four_fields_and_each_unsupported_claim():
@@ -116,12 +124,45 @@ def test_only_the_block_names_a_text_uses_go_into_its_prompt():
     plain = {**QUOTED, "id": "plain0000001", "intervention": "Map restoration areas before works."}
     ask = fake(spanish)
     run({**FILE, "options": [SPENDING, plain]}, "es", ask)
-    systems = {c["user"].split("\n\n", 1)[1]: c["system"] for _ns, c in ask.seen}
+    systems = {source_of(c): c["system"] for _ns, c in ask.seen}
     named = systems[SPENDING["reasoning"]]
     assert named.endswith("use the name given, capitalised only where it begins a sentence: Sustainable use = uso sostenible.")
     assert "use the name given" not in systems[SPENDING["checkFirst"]]
+    assert "- Write the names of units, such as hectares or tonnes, in Spanish;" in systems[SPENDING["checkFirst"]]
     # An option resting on no block gets no names, whatever its words.
     assert "use the name given" not in systems["Map restoration areas before works."]
+
+
+def test_documents_are_named_as_the_brief_names_them_in_that_language():
+    names = dict(document_names("mongolia", "mn"))
+    assert names["Vision 2050"] == "Алсын хараа 2050"
+    assert names["Nationally Determined Contribution"] == "Үндэсний хэмжээнд тодорхойлсон хувь нэмэр"
+    assert names["Food Supply and Security Measures"] == "Хүнсний хангамж, аюулгүй байдлыг хангах арга хэмжээ"
+    assert names["LDN Targets"] == "Газрын доройтлын саармагжуулалтын зорилтууд"
+    # Acronyms stay as they are (the prompt keeps them verbatim).
+    assert "NDC" not in names and "NBSAP" not in names
+    assert document_names("nowhere", "mn") == []
+
+
+def test_only_the_documents_a_text_names_go_into_its_prompt():
+    option = {**QUOTED, "reasoning": "Vision 2050 aims to protect source areas."}
+    ask = fake(mongolian)
+    run({**FILE, "options": [option]}, "mn", ask, documents=document_names("mongolia", "mn"))
+    systems = {source_of(c): c["system"] for _ns, c in ask.seen}
+    assert systems[option["reasoning"]].endswith("use the name given: Vision 2050 = Алсын хараа 2050.")
+    assert "use the name given" not in systems[option["title"]]
+
+
+def test_a_claim_is_translated_with_its_recommendation_as_context():
+    ask = fake(spanish)
+    run({**FILE, "options": [SPENDING]}, "es", ask)
+    systems = {source_of(c): c["system"] for _ns, c in ask.seen}
+    assert systems["Five of 35 lines"].endswith(
+        "return the translation of the note alone: Map how sustainable use targets are paid for. "
+        "Map which budgets pay for the sustainable use targets."
+    )
+    assert "for context only" not in systems[SPENDING["reasoning"]]
+    assert all(source_of(c) == c["user"].split("\n\n", 1)[1] for _ns, c in ask.seen)
 
 
 def test_violations():
@@ -133,6 +174,18 @@ def test_violations():
     assert violations("A step.", "A step in English.", "mn")
     assert violations("A step.", "", "es")
     assert violations("NP_10 and NP_9 meet.", "NP_10 y NP 9 coinciden.", "es") == ["the id 'NP_9' missing"]
+    assert violations("Use rises. Sustainable use holds.", "Ашиглалт өсдөг. тогтвортой ашиглалт.", "mn") == [
+        "a sentence begins in lower case"
+    ]
+    assert violations("Aims at 50.0 thousand head on 200 hectares.", "50.0 thousand толгой, 200 hectares.", "mn") == [
+        "the English word 'thousand' left in the text (translate every word; only numbers stay as written)",
+        "the English word 'hectares' left in the text (translate every word; only numbers stay as written)",
+    ]
+    # An ellipsis inside a sentence, as in the English, starts no sentence.
+    assert violations("Aims to expand ... land ... in all.", "Busca ampliar ... la tierra ... en todas.", "es") == []
+    assert violations("Vision 2050 and the NDC aim.", "Vision 2050 болон NDC зорьдог.", "mn") == []
+    assert violations("Rice and beet.", "Будаa, манжин.", "mn") == ["the word 'Будаa' mixes Latin and Cyrillic letters (write it in Cyrillic letters only)"]
+    assert violations("A note.", "Una nota.\n\nEl contexto.", "es") == ["more than the text: a line break the text does not have"]
     assert violations("Holds 38% of the targets in 2016-2024.", "Tiene el 38% de las metas en 2016-2024.", "es") == []
     assert violations("A possible misalignment.", "Болзошгүй үл нийцэл.", "mn") == []
 
