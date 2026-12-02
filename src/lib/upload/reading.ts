@@ -1,6 +1,7 @@
 import { spawn } from "child_process";
 import { existsSync, readdirSync, rmSync } from "fs";
 import { join } from "path";
+import { uploadRunId } from "@/lib/footprint/run-id";
 import { isGenericLabel } from "@/lib/upload-helpers";
 import { BOOT_ID, jobGone, processAlive } from "./boot";
 import { promptLabel } from "./documents";
@@ -154,7 +155,7 @@ function spawnReading(id: string, doc: DraftDocument): boolean {
     ],
     {
       cwd: join(process.cwd(), "python"),
-      env: { ...process.env, CPC_RUN_ID: id, CPC_BOOT_ID: BOOT_ID },
+      env: { ...process.env, CPC_RUN_ID: uploadRunId(id), CPC_BOOT_ID: BOOT_ID },
       stdio: "ignore",
       detached: true,
     },

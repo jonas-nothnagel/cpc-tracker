@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from "os";
 import { join } from "path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { uploadRunId } from "@/lib/footprint/run-id";
 
 const { spawnMock } = vi.hoisted(() => ({ spawnMock: vi.fn() }));
 vi.mock("child_process", async (importOriginal) => {
@@ -56,7 +57,7 @@ describe("the queue", () => {
     expect(runState(B)).toEqual({ state: "queued", ahead: 1 });
     expect(queueLength()).toBe(2);
     const env = spawnMock.mock.calls[0][2].env;
-    expect(env).toMatchObject({ CPC_RUN_ID: A, CPC_RUN_SOURCE: "user_pipeline" });
+    expect(env).toMatchObject({ CPC_RUN_ID: uploadRunId(A), CPC_RUN_SOURCE: "user_pipeline" });
     expect(env.CPC_CACHE_MANIFEST).toBe(join(root, "python", "analyses", A, "output", "cache-manifest.txt"));
   });
 
@@ -144,7 +145,7 @@ describe("recover", () => {
     recover(new Date(Date.now() + 480_000));
     const rows = readFileSync(join(root, "ledger", "footprint-ledger.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
     expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({ component: "user_pipeline", run_id: A, model: "gpt-5.4", call_count: 30, cached_call_count: 4, co2_geq: 5.25, region: "USA", country: null });
+    expect(rows[0]).toMatchObject({ component: "user_pipeline", run_id: uploadRunId(A), model: "gpt-5.4", call_count: 30, cached_call_count: 4, co2_geq: 5.25, region: "USA", country: null });
     vi.unstubAllEnvs();
   });
 

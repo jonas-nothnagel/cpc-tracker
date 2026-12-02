@@ -11,6 +11,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { gzipSync } from "node:zlib";
 
 import { readLedger } from "@/lib/footprint/ledger";
+import { publicEvent } from "@/lib/footprint/run-id";
 import { rollUp } from "@/lib/footprint/rollup";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +20,8 @@ export async function GET(request: NextRequest) {
   const acceptsGzip = (request.headers.get("accept-encoding") ?? "").includes(
     "gzip",
   );
-  const rollup = rollUp(readLedger());
+  // Rows written before uploads were coded are served under their code.
+  const rollup = rollUp(readLedger().map(publicEvent));
   const json = JSON.stringify(rollup);
 
   const headers: Record<string, string> = {

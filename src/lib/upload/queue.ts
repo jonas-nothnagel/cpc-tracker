@@ -2,6 +2,7 @@ import { spawn } from "child_process";
 import { closeSync, existsSync, mkdirSync, openSync, readdirSync, renameSync, rmSync, writeFileSync, writeSync } from "fs";
 import { join } from "path";
 import { appendEvent } from "@/lib/footprint/ledger";
+import { uploadRunId } from "@/lib/footprint/run-id";
 import type { FootprintSource } from "@/lib/footprint/types";
 import { BOOT_ID, jobGone } from "./boot";
 import { analysesDir, pruneDrafts } from "./draft";
@@ -109,7 +110,7 @@ function bookStopped(id: string, status: RunStatus): boolean {
       provider: "openai",
       model: row.model || process.env.LLM_MODEL || "unknown",
       region: process.env.CPC_ELECTRICITY_ZONE || "USA",
-      run_id: id,
+      run_id: uploadRunId(id),
       country: null,
       input_tokens: null,
       output_tokens: null,
@@ -156,9 +157,10 @@ function spawnRun(id: string, resume: boolean): number | undefined {
         ...process.env,
         CPC_DATA_DIR: input,
         CPC_OUTPUT_DIR: output,
-        // A user upload in the footprint ledger, tied to its analysis id.
+        // A user upload in the footprint ledger, under a one-way code of its
+        // analysis id (the ledger is public; the id opens the analysis).
         CPC_RUN_SOURCE: "user_pipeline",
-        CPC_RUN_ID: id,
+        CPC_RUN_ID: uploadRunId(id),
         CPC_BOOT_ID: BOOT_ID,
         CPC_CACHE_MANIFEST: join(output, "cache-manifest.txt"),
       },
