@@ -577,9 +577,10 @@ describe("BriefApp walkthrough", () => {
     expect(link.getAttribute("href")).toBe("/methodology");
   });
 
-  it("links no methodology page from a country shared on its own, and still walks the reader through", () => {
+  it("links a country shared on its own to its own walkthrough, and still walks the reader through", () => {
     renderApp({ ...SOURCE, countryId: "countryx", countryName: "Country X" });
-    expect(screen.queryByRole("link", { name: "How the analysis works" })).toBeNull();
+    const link = screen.getByRole("link", { name: "How the analysis works" });
+    expect(link.getAttribute("href")).toBe("/countryx/how-it-works");
     expect(screen.getByRole("button", { name: "How to read this brief" })).toBeTruthy();
   });
 

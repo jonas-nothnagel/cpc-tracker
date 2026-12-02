@@ -4,11 +4,11 @@
  * step to step the way the brief's dots settle. The page's own script calls
  * MethodScene.go(step) with the step's position in the walkthrough.
  *
- * Every number is Mongolia's analysis as the brief shows it (gpt-5-4 run,
- * 8 documents, read 23 September 2026 from the dashboard payload). Each
+ * Every number is one country's analysis as the brief shows it: Mongolia's
+ * by default, or the example the page names on <html> (see EXAMPLES). Each
  * target dot carries its own target's flags, category and links (per-target
- * strings below, in document order), so a dot moves where its target goes.
- * Target pairs are counted, not individually traced.
+ * strings, in document order), so a dot moves where its target goes. Target
+ * pairs are counted, not individually traced.
  */
 (function () {
   "use strict";
@@ -55,10 +55,10 @@
         ["Audience", "Authorities and planners responsible for spatial planning, land-use plans, soum territorial development…", "Local governments; the private sector; the mining industry; light and heavy industry; households; wildlife…"],
         ["Outcome", "Biodiversity loss is reduced, ecological integrity is maintained, the proportion of natural ecosystems is…", "Improved resilience of the water sector; enhanced conservation, restoration, and sustainable use of water…"],
       ],
-      nbsap: { label: "1 Spatial planning", text: "By 2030, reduce biodiversity loss and maintain ecological integrity by including all territory in spatial planning and ensuring effective management.", date: ["By 2030"] },
-      ndc: { label: "Water resources 2", text: "Enhance the resilience of the water sector through the utilization of advanced technologies for conservation, restoration, sustainable use and secure water availability." },
-      restore: { label: "2 Land restoration", text: "By 2030, restore at least 30 percent of degraded ecosystems and improve ecological integrity and connectivity.", num: ["30 percent"], date: ["By 2030"] },
-      wheat: { label: "3.11 Strategic wheat reserve: 100,000 tonnes", text: "Build strategic reserves of at least 100,000 tonnes of food and seed red wheat from each year's autumn harvest", num: ["at least 100,000 tonnes"] },
+      exA: { label: "1 Spatial planning", text: "By 2030, reduce biodiversity loss and maintain ecological integrity by including all territory in spatial planning and ensuring effective management.", date: ["By 2030"] },
+      exB: { label: "Water resources 2", text: "Enhance the resilience of the water sector through the utilization of advanced technologies for conservation, restoration, sustainable use and secure water availability." },
+      numDate: { label: "2 Land restoration", text: "By 2030, restore at least 30 percent of degraded ecosystems and improve ecological integrity and connectivity.", num: ["30 percent"], date: ["By 2030"] },
+      num: { label: "3.11 Strategic wheat reserve: 100,000 tonnes", text: "Build strategic reserves of at least 100,000 tonnes of food and seed red wheat from each year's autumn harvest", num: ["at least 100,000 tonnes"] },
       captions: [
         ["Extraction · Mongolia", "Mongolia: 8 policy documents, read in full."],
         ["Extraction · Mongolia", "Page by page; forewords and annexes set aside."],
@@ -105,10 +105,10 @@
         ["Destinatarios", "Autoridades y planificadores de la planificación espacial y territorial…", "Gobiernos locales; sector privado; minería; industria; hogares; fauna silvestre…"],
         ["Resultado", "Se reduce la pérdida de biodiversidad y se mantiene la integridad ecológica…", "Mayor resiliencia del sector hídrico; mejor conservación y uso sostenible del agua…"],
       ],
-      nbsap: { label: "1 Planificación espacial", text: "Para 2030, reducir la pérdida de biodiversidad y mantener la integridad ecológica incluyendo todo el territorio en la planificación espacial y garantizando una gestión eficaz.", date: ["Para 2030"] },
-      ndc: { label: "Recursos hídricos 2", text: "Mejorar la resiliencia del sector hídrico mediante el uso de tecnologías avanzadas para la conservación, la restauración, el uso sostenible y la disponibilidad segura de agua." },
-      restore: { label: "2 Restauración de tierras", text: "Para 2030, restaurar al menos el 30 por ciento de los ecosistemas degradados y mejorar la integridad y la conectividad ecológicas.", num: ["30 por ciento"], date: ["Para 2030"] },
-      wheat: { label: "3.11 Reserva estratégica de trigo: 100.000 toneladas", text: "Constituir reservas estratégicas de al menos 100.000 toneladas de trigo rojo para alimento y semilla a partir de la cosecha de otoño de cada año", num: ["al menos 100.000 toneladas"] },
+      exA: { label: "1 Planificación espacial", text: "Para 2030, reducir la pérdida de biodiversidad y mantener la integridad ecológica incluyendo todo el territorio en la planificación espacial y garantizando una gestión eficaz.", date: ["Para 2030"] },
+      exB: { label: "Recursos hídricos 2", text: "Mejorar la resiliencia del sector hídrico mediante el uso de tecnologías avanzadas para la conservación, la restauración, el uso sostenible y la disponibilidad segura de agua." },
+      numDate: { label: "2 Restauración de tierras", text: "Para 2030, restaurar al menos el 30 por ciento de los ecosistemas degradados y mejorar la integridad y la conectividad ecológicas.", num: ["30 por ciento"], date: ["Para 2030"] },
+      num: { label: "3.11 Reserva estratégica de trigo: 100.000 toneladas", text: "Constituir reservas estratégicas de al menos 100.000 toneladas de trigo rojo para alimento y semilla a partir de la cosecha de otoño de cada año", num: ["al menos 100.000 toneladas"] },
       captions: [
         ["Extracción · Mongolia", "Mongolia: 8 documentos de política, leídos en su totalidad."],
         ["Extracción · Mongolia", "Página por página; prólogos y anexos se dejan de lado."],
@@ -157,10 +157,10 @@
         ["Хамрах бүлэг", "Орон зайн болон сумын нутаг дэвсгэрийн төлөвлөлтийг хариуцагчид…", "Орон нутгийн засаг захиргаа; хувийн хэвшил; уул уурхай; үйлдвэр; өрх…"],
         ["Үр дүн", "Биологийн олон янз байдлын алдагдал буурч, экологийн бүрэн бүтэн байдал хадгалагдана…", "Усны салбарын тэсвэрлэх чадвар сайжирч, усны тогтвортой ашиглалт нэмэгдэнэ…"],
       ],
-      nbsap: { label: "1 Орон зайн төлөвлөлт", text: "2030 он гэхэд бүх нутаг дэвсгэрийг орон зайн төлөвлөлтөд хамруулж, үр дүнтэй менежментийг хангах замаар биологийн олон янз байдлын алдагдлыг бууруулж, экологийн бүрэн бүтэн байдлыг хадгална.", date: ["2030 он гэхэд"] },
-      ndc: { label: "Усны нөөц 2", text: "Усны салбарын тэсвэрлэх чадварыг хамгаалах, нөхөн сэргээх, тогтвортой ашиглах болон усны найдвартай хүртээмжийг хангах зорилгоор дэвшилтэт технологийг ашиглах замаар бэхжүүлэх." },
-      restore: { label: "2 Газрын нөхөн сэргээлт", text: "2030 он гэхэд доройтсон экосистемийн дор хаяж 30 хувийг сэргээн, экологийн бүрэн бүтэн байдал болон холбоос чанарыг сайжруулна.", num: ["дор хаяж 30 хувийг"], date: ["2030 он гэхэд"] },
-      wheat: { label: "3.11", text: "Жил бүрийн намрын ургацаас стратегийн нөөц бүрдүүлэх зорилгоор 100.0 мянгаас доошгүй тонн хүнсний болон үрийн улаан буудайн нөөц бүрдүүлэх", num: ["100.0 мянгаас доошгүй тонн"] },
+      exA: { label: "1 Орон зайн төлөвлөлт", text: "2030 он гэхэд бүх нутаг дэвсгэрийг орон зайн төлөвлөлтөд хамруулж, үр дүнтэй менежментийг хангах замаар биологийн олон янз байдлын алдагдлыг бууруулж, экологийн бүрэн бүтэн байдлыг хадгална.", date: ["2030 он гэхэд"] },
+      exB: { label: "Усны нөөц 2", text: "Усны салбарын тэсвэрлэх чадварыг хамгаалах, нөхөн сэргээх, тогтвортой ашиглах болон усны найдвартай хүртээмжийг хангах зорилгоор дэвшилтэт технологийг ашиглах замаар бэхжүүлэх." },
+      numDate: { label: "2 Газрын нөхөн сэргээлт", text: "2030 он гэхэд доройтсон экосистемийн дор хаяж 30 хувийг сэргээн, экологийн бүрэн бүтэн байдал болон холбоос чанарыг сайжруулна.", num: ["дор хаяж 30 хувийг"], date: ["2030 он гэхэд"] },
+      num: { label: "3.11", text: "Жил бүрийн намрын ургацаас стратегийн нөөц бүрдүүлэх зорилгоор 100.0 мянгаас доошгүй тонн хүнсний болон үрийн улаан буудайн нөөц бүрдүүлэх", num: ["100.0 мянгаас доошгүй тонн"] },
       captions: [
         ["Зорилт гаргах · Монгол Улс", "Монгол Улс: бодлогын 8 баримт бичгийг бүрэн уншина."],
         ["Зорилт гаргах · Монгол Улс", "Хуудас бүрийг уншиж, оршил болон хавсралтыг хасна."],
@@ -193,7 +193,101 @@
       other: "Бусад",
     },
   };
-  var TXT = WORDS[LANG] || WORDS.en;
+  // ── Examples ───────────────────────────────────────────────────────
+  // One data set per example. The page names its example on <html>
+  // (data-example="countryx"); without one it is Mongolia's, as on the
+  // English, Spanish and Mongolian pages. A data set holds the example's
+  // figures and, where it has its own, the words only it uses (`words`,
+  // laid over WORDS in the page's language):
+  //   docCounts   targets per document, in the brief's order (names: docs)
+  //   perTarget   per target, in document order: its measurable group (0 a
+  //               number and a date, 1 a number, 2 a date, 3 neither), its
+  //               primary GLOBE group (index into globe), and whether it
+  //               aligns with at least one reviewed budget programme (fin) or
+  //               reported measure (imp), 1 or 0
+  //   measure     targets per measurable group (names: measure)
+  //   globe       targets per GLOBE group shown (names: globe)
+  //   tones       target pairs aligned, partially aligned, with potential
+  //               misalignment, with no clear relationship
+  //   themesAligned, themesApart
+  //               target pairs per recurring theme, as the brief counts them:
+  //               a theme counts its tone's pairs between the documents it
+  //               cites, so two aligned themes may count the same pair; a
+  //               fourth entry counts the pairs outside every theme
+  //   ratings     every target pair's rating, in the order of the comparison
+  //               triangle: for each pair of documents (first before second),
+  //               the first document's targets as rows and the second's as
+  //               columns; h strong, m moderate, l partial, n no clear
+  //               relationship, f potential misalignment
+  //   exA, exB    the worked example's two targets: [document, place in it]
+  //   measureEx   one real target per measurable group: [document, words key]
+  //   budget, measures  reviewed budget programmes and reported measures
+  var EXAMPLES = {
+    // Mongolia's analysis as the brief showed it (gpt-5-4 run, 8 documents),
+    // read 23 and 24 September 2026 from the dashboard payload.
+    mongolia: {
+      docCounts: [15, 36, 16, 20, 15, 41, 27, 8],
+      perTarget: {
+        measure: ["333333333013333", "000033333333333333333333333333333333", "0000000000013333", "20022222222222223322", "333333333333333", "03333333333333133113313113313333333333333", "033333313333333303333303333", "33333333"],
+        globe: ["000000000602511", "202016601000513130000000000934411111", "2222223302201114", "15667220138113711441", "141500033000041", "19111240340439000000000000000000090939003", "050031013005010000201166011", "00615151"],
+        fin: ["111111111111111", "111111111111111111111111111111111111", "1111111111111111", "11111111111111111111", "111111111111111", "10011111011011111011101101000100000000000", "111111111111111111111111111", "11111111"],
+        imp: ["111111111111111", "111111111111111111111111111111111111", "1111111111111111", "11111111111111011111", "111111111111111", "11111111111110111111111111111011101111111", "111111111111111111111011111", "11111111"],
+      },
+      measure: [22, 10, 16, 130],
+      globe: [75, 38, 15, 15, 10, 8, 8, 2, 1, 6],
+      tones: [8862, 3861, 671, 10],
+      themesAligned: [2636, 2527, 2115, 1584],
+      themesApart: [295, 150, 71, 155],
+      ratings: "mmhhhhhmmmmmmmmmmhhfhhmmlmmlmmmmhmmmmmmmmmmmhmmmmmmmmhhhhhhmmhhmmmmmmmhhmlmmmmmmmmmmmmhhmhmhhhhmmhmmhmlmmmhhmmmhmmmmmmmmmmmmlhhhhhmmmmmlmmmmmmhmmmmhmfmmmmmmmmmmmhhhhhhmmmmmmmmmmmmmmffmmffmmmmmmmmmmhhhhhmmmmmmmmmmmmmmmlmmlfffmfmlflmmmmmmmfhhhhhlmmlmlmmmffffffffffffffflffmflffmhhhlllflllmmmmmmmmmmmmmmmmmmmhhhhhhmmmhmmmmmhmmhmhhmhhhhmfhhhhhmmfmfmmmmfmmmmmmmmmmmhhhmhmhmmmhhhhmmmmmlmmmmmmmmmmlmmmhmmmhhhhhhhmhhhmhmmhmmhhhhmhhmmmmmmmmmmmmmhmmmmmmmhmmmmmmmmhhmmmmmmmmmmmmmmmmmhmhmmmhmmhmmmmmmmmmmmmmmmhmmmmhhmhhhhhhmhfhhmhmmmmmmmhmmmmmmmmmmmmhmmfllllllfllhmmmmmhmmmmmmhlmmhmmmmmllllllmllmhhmmmmllllllmllhmmmmmflllmllhmlhmmmmmhlmlmmlhllmmmmmlmllllllmlllmmlmlfllllflmlllmmllmmmmllllmlmmhmmmffmmlmfmfllmmmmmmmmmmmmmmmmmhhmmmmmmmmllflmhmmmmmmmmmmlmmmmmmmmmmmmmmmmmmmmmhmmmmmmmmmlmfmmmhmmmhhmmmmmhmlmhmmlmmmmmmmfmmmmhmmmhmmmmmmmmmmmmmmhhmmmmmmmmmmmmhhmmmmmhmlmhmmlmmmmmmfffmmmhmlmmmmlmmmmmfmfmmmmmmmmmmmlfmmmmfffflmlmflmmmlmflmmlfffflffffllflflfflllmmmmmmmhmlmhmmlmmmmmhhhhmhhfhmmhmmmhhhhmhhhmhmhmhmmhmmlmhhmmhhhmmhhhhmmhmmmmmhmmhhmmmhmhmmmhmmlmmmmmhmmmmmmmhhmhhhmhhhhmhhhhmhhhhmmhhmmhhhhmmmhhmmmmmhhmmmmmhmmmmmmmhhhhmmhhmmmmmhhhmmmmhmmmhmmmmmhhmmlmmmfmmmmmmhhmhmmmmfmmmmmmhhmmmmmmfmmfmmmlmhhllflffffffmflhfllmhmmmmmmmhhmmmmhmhhmfhmmfmfmmmhmmmmmhmmffmmmmhmhhmmhmmmmhhmmmmmhmmhmmmmmhmmhmmmmmmmlmmmmmmhmhhmmmmmmmmmmmflmmmmmhmmfmfffmmflffmmmmhfffmffflflmmlllmmmmmmhhmmmmhmmhhmmmfmmhmhhmmmhhmlmmmmmmmhlmmmmmmmmmmmmmmmmmmmmmmmhhmmmmmmlmmmmmmlmlmmmlmmmllmfmfmmmlmfmfmmhmffmmmlllmlllmlmlmmmmmhmmfmfmfmmhmmfmmmmhfffmmhmlmmmmmmmmlmmmmmmmmmmmmfmmmmmfmfmmhhhmmmmmmmmmmmmlhmmmmmhmmmmmmhhhhmmhhhmmmmmmlmmmmlmmmhmhmmlmmmmhmmmmlmmhmfmmhhmhfmflllllmmlmmmmmmlmmmmmmmhmmmmmmmmhmmmmmmmmhhmmmmhmlmmmmmmlflllllmmmlflflfmfflfflfmffffflmffllllllllmllmlllmllflflfmmfllflmhlfllfmlllllllllllmlmmmmmmmmmmfmfmhfmmfmmhmhmffmmmmlmlmlmllmllmmmmmmmfmmlfmhmmffmmhmmmffmmmmlmlmlmllmlmmmmmmmmmmmlmmmllmlmmmlmmmlmlmlllmmlmmmfmmmmmfmmmfmfmfmffmffmfmlmlffmmfflfllllmmmmmmlmmmlhhhhhhhfmmmmmmmmmmmmmmmmlmmmhmhmhhhhmhmhmmmmmmmmllmlmlmmmmmmmmmmmmmmmmmmmmmmlmlmlhhhhhhhmmmmmmmmmmmmmmllmmmlhhhhhhhmmmmmmmfmmmmmmmmmlmmmhmmmmmmmmmmmfmmmmfllllllllmflmfmlhmmmmmfmlmlfllllllllffffflfhmffmffffflmmmllmmmlhhmhmhhmmmmmmmmmmmhhhmmmmhmmmmfmmmfmmmmmhhmhmhhhhmhhhmmfmmmmmfhmmmmmhmmmhhhmmmmhmhhhmhhhmhhhhhmhmmmmhmmmmmmhhmmmmmmmhmhhmmmmmmmmmmmmmmhmmmmhmmmmmmmmmhmhhhmmmmmmmmmmmmmhmmmmmmhhhmhmhmmhhmmhmmmmmmmmmmmmmmmmmmmhmmmhmmfhmmmmmmmmmmmmlmfmmmmmffffllffmmmmmmmmmhhmhmmmmhmmmmhmhhhhhmhhhhmhhmhhmhhmmmmmhhhhhhmmhhhhhhhhhhhmhhmmmfmmmmmmlmmmmhmmhhhhhhhhhhhmhhmmhmhhmmmhmmmmhhmmmmmmmmfmmmmmhhmmffmmllflfllmmmmmmfmmllflfmlmmmmmmlmmmlfmmllmhmmmmmmmmmflmmmmhmmmflllllfllllmmmlmmlmmmlllllllmmmmmfmmmlfmlllmmmmmmlmllllllmlmmmmmmlllmmlmlmllhmmmmmmmmmmmmmmmhhhhmmmmmmmmlmmmhmmmmlmmmlmlllllmmmmmmllllllmllmmmmmmhllllllhllmmmlllmllllllmllmmmmmmmllllllhllmmmmmmmllllllfllmmmmmmmllllllmllmmmmmmmllllllmllmmmmmmmllllllmlllmmlmlmllllllmlllmmmmmmmlllllmlllmmmmmlmmmmlmlmmlhmmhmmmmmmmmmlllmhhmmmmmmmmmmmmlhhhhllllllllllllmmmmmmmmmmmmmmmlhhhmmmmmmmmmmlmmhhhmmlmmmmlmmmllhmhmhmhhhmmhmhmmhhhhmmhmmmmmmmmmhhhhmmmmmmmhmmmmmmlmmmmmhhhmmmhmmmmmmmlmmmmmmhhmmmhhmmmmmmlhmmmmhhhmmmhhmmmmmmlmmmmmhhhhhmhmhmmhmmmmmhmmhhhhhmhmhmmhmmmmhhhmhhhhhhhhhmhhmmmmhhhmmhmmmmhmhmmmmmlmmmmmmmmmmmmhhmmhmmmmmmmmffffmmfffmmfmmlffmmmhhhhhmhhmmmhmmmmmmmmhhhhhmhhhmmhmmlmhhmmmhmmmmhmmmhhmmmmmhmmhhhhhmhhhmmhhmmmhhmmmhmmmmhmmmmmmmlmmmmmmmmmmmhmmmlmmlmmmmmmmmmmmmhmmmlmlmlmmmmmhmmmmmmhmlmhmmlmmmmmmmmlmmlmmlmmmmmmmmmmffffmlmmmlmmlmlmmmmmmmmmmmmhmlmmmmlmmmmmhhmmmmmhmlmhmmlmmmmmmmmmmhmhmmmhmmmmmmmmmmmmmfmhmlmmmmmmmmmmffmfmfmmmlmmmmmmmmmmmmmmmmmhmlhmmmmmmmmmmmmmmhmhmmmhmmmhmmmmmmmmmmmmmmlhmmlmmmmmmmmmmmmmmmmmmmlmmmmmmmmmmmmmmmmhmhmmmhhhmlmmmlmmmmmmlmllmmmmmmmmmmmmmmmhmmmmmmhhmmmmmmmmmmmhmmmmmhhhmmlmllmmmmmmmmlmmmmhmmmmmmmmmmmhmhmmhhhmmmhmhmhhhhmhmmmhhhhhmmmmmlmmmmmmmmmmmmmmmhmmlmmmmmmmmhlmhmmmmmmmmmmmhmmmmmhmmmmmhmhhmmhmmmmmmmmhmhhmfhmmfmfmmmhmhhmfhmmffmmmmhhmhhhmmmmmmmmmhmmmhmhhmhmhmmmhmffhhmmmhmhmmmmmhmmmhmmmmmmmmhmhhmmhmmmmmmmmmmmmmmhmmfmmmmmhmhmmmhmmmmmmmmhhmmmmmhhmmmmhhhhmmmmmhhmmmmmhhhmmmmmhhmmmmmhmmmhmhmmmhhmmmmmmmmmmmmmhhmmlmmmfmmhmmmhhhmlmmhmmmmmmmhhmmmmhmmhmmmmmhhmmmmmmmhmmmmmmmhhmmmmmmmmmmmmfhhmlmmffmmmmmfmhmmmmhmmmmmmmlmhhmmmmmmmmmmmmmhhmmmhmmmmlhhlmllhmhhmmmmmhhmmmmhhhhmmmmmmmmmmmhmmmmmlllmmmlllmmhhmmmmmmmmmmmmhhhmmlmmmmhhmmmhhhmlllmmmmlmmmhhhmmmmmhmmmmmmmhhhmmmhhhhmhmhhmlmmllmmmmfmlllmmffffmmmlmlffmmmllllmllllmllllllllmllflflmllllllhlmllfmlllllllllllmllmllmmmmfllmfmmflfflmhlmlfflmflllllllllmlllllmmmmlmflfmmfllflmmlhmffmmmllllmllllmlllllmmlmfmllfmmllfflfmlmllfmmmlllllllllmllmllmmlmflflfmfflfflfmfffffmmfllllllfllmllmllmmmmfmflfmfflfflfmlmfffmmllllllllmlmlllmmmmmmmlllfmmlmmfmhmmmlfflmlllllmllllmlmmmmmmmmmmmmfmmmmmfmhmmmmmmmmmmlmmmmmmlmllmmmmmmmflflfmffmffmhmmfmffmmmmllmmlmllmllllllmllflflfmmlllfllmlmlllmlllllllllllmllllllmllllflfmmfllflmmlmlllmlllllllllllmlllllmllmllllfmmfllflmhlflllmllllllmllllmlmmmlmmmmfmflfmmlllllmmlmmllmmmlllllllllmmmmmlmmlmmmllmmmlmllmmmmmmmllmmlllmmllllmlmlmmmmmmmlmllllllllmmmlmllllmllllmmllllmlllmlmlllmllllmmlmllmmmmmlllllllllmmllllmmmmmmmmmmmmfmfmmfmmfmmmmhhffmhmmlmmmmmmmmmmhmmmhmmmmmmmmmhmmlmmmmhhhhmhhmmmmmmmmmmlmmmmmmmmmmmmfmmhmmfmmmmhhmmmhmmlmmmmlmlmlmmmmhmmmmmhmmmmmlmlmmmmhhhmmhhmlmmmmmmlmlmmmmmhmmlmfmfmmfmmfmfmmhhffmmfmllmllmllmmmmmmhhmmmmmmmhhmhhmmmhmmmmmmmmmlmmmmmmmmlmmmmmmmmmmmmmhhmmhmmmmhmfmlmmmmlmmmmmmlmlmmmmhmmmmmmmmhhmhmfmhhmfmllmmmmlmmmmmmlmmmmmmhhmmmmmmmhhmmmmmmmhmmmlmmmmlmmmmmmmmmmmmhhhmmmmmmmhhmhmhmhhmmmmmmmmmlmmmmmmmlmmlmmmmmmlllllllllllllllmllllmmlmlllllmmmmlmmlmmmmmmmmmmmlmmmmmmmmmlmmmmmmmlmmlmmmmllmlmmmhlmmmmmmlmllmmmlmmllmlmmmllmmlmhlllllllllllhlllllllllllllmlllllllllllllllmmmmmmmmmmmmmllmmlmllmmmmmmllmmlmmlllllmmmllmllmmmmlmmmmmmlmlllmmlhhmmmmmmmllmlllmlllllllllmllllllmlllllmmlmlllllllllllllllmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmhmmmmmmmmmmmmmmmmhmhmmmmmmmmmmmmmmmhmmmmmlmmmmmmmmmlmmmmmmmmmlhhhhmhmhmmllmllmlhlmmlmmlmlhhhmmmlhmhmmmmmmmmlmmmmmmmmmmmllmlmlhhhhmhmlmlmmlmmlmmhhhmmmmhmhmmmmmmmmmmmmhhmmlhmmmmmmmmmmmfmmmlmmmmmmhmmlhhmmlmhhmhmmmmmmfmmmmmhhmmmmmmmmmlmmmmmlmlmmmmmmmmmmmlmmmmmmlmlmmmmmhmmmmmmmmmmmlmmmmlmlmlmmmmmmmfmmmmmffmmlhhhhlhmhlmmmmlmmlmmmmmmhmmlhhhhlmmhmmlmmmlmlmmmmlmhlmmhhhhmhhhmmmmmmlmlhlmmlmmlmlhhhhlhmhlmmmmmmmlmlmmmmhmhhmmmmmmlmmmmmmmmmmmlmmlmmmmlmmmlmmlmmmmmmmmllmlmmmmmmmlmmmlmlllmllllllllmlmmlmmmmlmmlllllmlhhhhhhhmmmmmmmmmmlmmlmlllmlhhmmmhmmmlmmmmllllfllllllllmhmmmmmmmlmmlfflllmmlllllllhhhhhhhmmmmmlmllmmmmmllmlmlhhhhhhhmmmmmmmmmmmmmlllllmlmmmmmmmhhhhhhmlmmlmllllllllmfmmmmlhmfhhmmllllmmmmlmlmlmlmmmmmhhmmmmflfmlmmllllmllmllmmlmhhmhhmmllllmmlllllmlmmmmmmmhmhhhhmllmmmlmlmlllmlllllllllmlmlmllllmmmllllmmmmlmmmmmmlmmlmlmmlmmmmmmlmmmmlmmmmmmlmmlmmmmmmlllllllmmmllmlmlllllllmlllmmmmmmlmmmmmlmmmmmlmmmmmmmmmmmmmmlmmmmmmmmmmmmmmmmmmmlmmmlmmllmllllllmlmlllmllmmlmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmhmmmmhmmhmmhmmmmmhhhhhmmhhmhmmmmhhmhmmmmhhhhmhhmmmmmmmmmmmmmmmmmmfmfmmmlhmmmmhmlhmmhmhmmhmmmmmmlhhmhhmmmmmmmmmmmmmmmmmmlmmmmmmmmmmmmmmmmmmmmmmmfmfmmmmmmmmmmmmmhmmhhmhmmmmhhmhmlmmmmmmmlmfmmmmmlmlmmmmmlmmmmmmmlllmmmmlmmmmmmmmlmmmmmmmlmmllmmlmmmmmhmmmmmmmmmmlmmmmmmmmmmmmhmmmhmmhhmmfmfflmmmmmlmmmlmmmmmfffflmmmflmmmflfmmmlmmmmlmmmmllmmmlmmmmlmmmmlmmlmmlmmmlmmmmlmmmllmmlmmlmmmlmmmmlmmmmmhmmmmlmmhlmmmmlffffffflfllflllffmmlmlmllmmmmmlmmmlmmmmlffffllmmmlmmmmlmlmllmllllmmlmllmmmlmmmllmmlllhmmmmlmmhlmmmmlmmmmlmmmmllmlllmmmmlmmmmmmmmmmmhmmmmmhmmmmmmmmhmmmmmmmmmhmmmmmmmmmmmmmmmmmlmmmmhmmmmmmmmmmmhmmmmmhhmmmmmmmmmmmlmlmmmmffmmmmmfhmmllmmlllllmmllllmlmmmmllmmlllllmlmmmllllmmllllmmmmmmlllmlllllmlmlflmflllllllllmmllllmmmllllmlmmfflmfmmmhmmlmmllllllllllllllmmlllllllllllmlmmmmlmmmmmmmmllhhmmmmmhmmmmmhmhmmmmmmmmmmmmmmhhlmlmmmmllmmmhhhmmmmmhhmmmmhmmlllllmmllmllllmmlmllmmmlmmllllmmlmllmlllmlmmmmmmmmmmfmfmmflllllmmmhfflmhmlmmmmlmllllllllllmlllllllllllllllllllllllllllmlllllllllllllllllllmllllllllllllllllllmllllllmlllllllmflllllllmllllllllllllllmllllllllllllllmllllllllmllllllllmllllllmlllmmlllllllllllllmlllllllllllmllllllllllllllllllllllllllllmlllllllmllllmllllllllmllllllllmlmmlmmmmmmmmmlmmmlmlllmmhhhmmmmmlmmmmmmllllllllllllllllllllllllllllllllllllllmllllllllllmlllllllllllllllmlllllllllllmmllllllllllmlllllflflmfllfllmlmfffllllllllllllmmmmmmmmmmmlllmmmlmlmlmmlmmlllmmllmmmllmmmlllmlmmmmmmlmlmmlmmlmmmmmlmlmmmmlllmlllllmlllllllmllmlllmllllllllmmllllllmlllllllmllmmlmmlmllllmmmlmlllmmlmlllllllllllllllmmmlmllmmmllmmlllllllllllllfmlllllmlfmmmmmmmmlmlmlllllmllllllmlllllllllllllllllllmmllllllmllllllllllllllllllmlllmlllmllllllllllllllllllmmlllllmllllllllllllllmllllflllllllllllllllllllllflfllmmllmlllmlllllllllllllllllllllllllllfmmmmmmmmlmlmllllllllllllllllllllllllllllllllmlllmlnlmllllllllllllllllllmmlllllllmmmmmmmlmlmmllmlllmmmmmmlhmmmmmmmmmmmmmmmmmmmmmmmmmlmmmmmmmmmmmlmmlmmmmmmmllmmlmmmlllmmmlmllmmmmmmlmmmllmlmmmmlmmmmlmlmmmmmmmmmmlmmmmmlffmmmmllmlmmmmmlmmlmmmlllllmmmllmlmmmmmlffllmlllmllmmlllmfmmmmmlmllmmmlllllmmmlmmmmmmmmmmmmmhmmmmmmhhmmlmmmmmmmlmmmmmmmhmhhmfhmmmmfmmmhmhhmmhmmmmmmmmhmhhmfhmmfffmmmhmhmmmhmmmmmmmmmmhmmmmmmmmmmmlhmhmmmmmlmmmhhmhhhhmmhhhmmmmmmmmmhmmhmmhhhhmmhmhhmmhmmmmmmmmhmmmmmhmmllllmmmmmlllmmlmmmmllhhhhmmhmmmmmhhmmmhmmmmmmmmmmlmmhmmmmmmmmmmmmmmmmllllllllmmllhmhmmmmmmmmmmmmhmhmmmhmmmmmmmmhhhmmmmmmmmmmmmhhhmmmmmmmmmmmmhhhmmmmmmmmmmmmmlmmmmmmmmfmfmfmmffffmfmmmmffmmmmlfmmmmllmllmmmmmllflflfmmflfflfmlmfffmmflllllllllmllmllfmmmflfffffffffffmfffffmmfflllllfllmlmmlmmmmmflflfmmflfflfmlmlffmmmllllmllllmmmmllmmmmlllllmmllllllmlmllllmllllllllmlmmmmmhmhhmfmlmfmhlmffmmmmmmmfmmmmmmmmmmmmmmlmmmmmmmflflfmmlllfmmhmmlffmmmlllllmlllmmmmmmmhmmfmfmfhhfmffmmhmhmffmmmmmmmmmmmmmmmmmmmmmmfmlmfmmlmfflmmmmmllmmmmmlmmlmmmllllllllllllllllllllllmmlllflllllllllllllmmmmmmhmmmmmmmmhmlmmmmmmmhmhmlmmmlmlmmmmlmmhmmmmhmhmmmmfhhmmmmmmhmhmmmmmmmmmmmmmmmmmmmlmmmmmmmmmlmmlmmfmlmlmmmmmmmmlmmmmmmlmmmmmmmmmmlmmmlmmlmllmmmmmmllmlmmmmmmmlmhmmmmmmmmhmmmlmlmmllllllmmlllllmmlllmlllhlmmmmmmmmmmfmflfmmfmffmmmmmmffmmmmmmmmmmmmmllmmmmmmmlmlmfmmlllllmmlmmllmmmmllmmlmlmmlmmmmmmmmmmlmlhmlmmllmmlmmmlmmmllllmlmmmmmmmmmmmmmlmllmmmmllllmmlmmmlmmmmlllmlmmmmlmmmlmmmmlmmmlmmllllllmlmlllmlmllllllllmhhhmmmmhhhhmmhmmfmmmmmhhmmmhhhhmmlhmhhhmmmmfhmmmmhhhhmhhmmmmmhmhmmfmmmfmmmmmhhmmlmmmmmmmmmmmmmmmmfmmmmmmhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlmmmmmmlmmmmmmmmmmmhmmhhmmmlhhhmmmmhmmmmmmmmlhmmmmmmmmmhmmmmmmhlhhmhmhhmhhhhhmmmmmmmmmmmlmhmmmmmmmmmmmmmhmmhmmmmmhmlmhllllmlllmmmmlmmmmlmlllllhllmmlmmmmmmmlmmmmmllhmmmmmmhhhmmmhmmmmhmmhhhmmmmmmmmmlmmmmlmmmlmmmmmmmmmmmmmmlmllmmmmlllmmmmmmmmmmmmlllllllllllllllllllmlmmlllllmmmmmmlmmmmmmmmmmmmmmhmmmmmmmmmmmmmmmmmmmmmlmmmmmmhmhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlmmmmmmmmmmmmmmlmmmmmhhhhhmhhhhhhhmhhmhhhhhhmmhhmmmmmmmmmmmmmmmmmmmmmmhhmhmhmmhmhhmmmmhhmhmhmlmmmmmmmlmmmmmlmhhhhhmhhmmmmmmmmmmmmmmmmllllllllmhmmmmmmmhhmhhmmmhhmhhmmmmhmmmmhmmmmmmmmmmmmmmmmmmmmmmmmmmmmfmmmmmmmlmmmmmmmmmmmmmmmlmlmmmmmmmmmmmlmmmmmmmmmllmmmmllmmllmmfllllllmllflflfmmflfflfmlmlffmmllllllllllmllmmlmmmllmflfmmflmfmmhmhmfflmmlllllllllmlmlmmmmmmllllmmmlmmflmmmmlmlllmmllllllmlmlmllmmmmlmmmmmmmmmmfmhmmhmmfmmmmlmlmllllmlllllmlllflflfmmlmlfllhlmllfmlllllllllllmllmmlmmmlmllllmmlmllmmmmmlllllmllmmmllllmlllmmmlmmmlmlmmmlmlmmmmmmmmmlmmllmmmmlllmlmmmmmmmmlmmmmmmmlmflmmmhmmfmmmmllmlmlllmmmhmmmhmmmmmhmmmmmmfmmmmhhmmmhhmlmmmmmmmmmmmmmhmmmmmmmhhhhmhfmhhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmhhmmmfmmmmmlllmmmmlmmmmmmmlmmllmmlmlllllllmllllllmllllllmllmlllllmmmlllmlmmlmmlmllmmlllmllmmmmllmmllmlmmlllmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlmmlmmmmmmmmmmmmmmmmmmmmhmhmmmmmmhmmfmmmfmmmmmhhmmmmhmmmmlmlhmmmmmmmhmmhmmmmmlmmllmllmmmlllmllmmmmmmmmmmlmmlllllmlmmmmmmmmmmmmmfmmmlhhhhhhhhhmlmmmlmmhmmmlmmmmlmmmlmmlmmmmmmmlmmmlmmlmmmmlmmmlmmllmmmmlmmlmllmmlmmmllfflllllllhhhhhhhmmlmmlmfmmlmmlllllmlhhmhmhhmmmmmmmmmmlmmlmlmlmlmmmmmmmhhmhhmfffmlmmlllllmlmmmmmmmhhhhhmmllllmmmlmllmmllllllllmmlmmmlmmlmmmlmllmmmmllllmmmlmllmlmmlmhhmhhmmmmmmmmmmmhhhhmmmmhhhhmhhlmmmmmmmmmmmmmmmmhmhhhhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmhmmmmmmmmmmmmllmlmmmllmmmmmmmmmlllllmlmmlmmmmmmmmmmmmlmlllnnllnlllllllllllmlmmlllllllllllllllllllmlmmmmmhlllllllllllllllmlmlmlmmmmmmmlllllllllllllmmlllmlmmllmmlllllllllllnlllllllllmmmlmhllllllllllllllmmmmlmmhmmmmmlllmlmllllmlllmmlmlmmmmhmmhmlmlllllllllllmmlmlmlmmmmmhmllllmllllllmllmlmlllmmmmmmlllllfllllllllllllfllmmlmmmffflllllllllllmmlmlmmmllllllllllfflllllflfmfmlmmmmlmmmfflllllllllnlllmlmlmlmlmmmmlllllfflllllflfffffffhmmmmmfffllmmlllmmllmmmmmmmhmmmmmmmlllmmlllllmlmmmmmmmhmmhhhmmmmlfllllllllfmmmfmlmmlmmmfflllllllllllllllllllmmmmmmllllllllllllllmllllllhmlmmmfflllfflllllflffflfllmfmffmfffflllllllllllllllllmmlmmmllllllmlllllmlfllllmlhmmmmmfllflhmmmmmmmmmmfmmmmmhmhhmmmlmmllllllllllllllllmmlmmmlllllmmlmlllmlhhhhhhhmmmmmlmmmmmlllllllllmmmmmmmmmlllllllllfflllllllfflmfffmllmllfflllfflllllflfffmfflllllllfffllmmlllllmlmllmllmmmmmmmlllmllllllllllmmmmmmmmlllmmllllllllllllllmmlmmmmmmlmmmlflmlllllllllllllllllmlllmmllllllnllllnllllllllllllllllllllllllllnlllllllllmllllllllllllllllllllllllllmlllmllllllllllllllllllllllmllllmlllllllllllnlllllllllmllllllllllllllllllllllllllmmmlmmlllllllllllllllllllllmlmllmlllllllllllllllllllllllmllmlllllmmmmmmmmllllllllllllllllllmmmmlmllmllmlllllllllllllmmmmmmlmmmlmmlllllllmlmlmlllmllflllllllmllmllllffllllllmmlllllfffflfflmmmmmmmmmmmmmmmllfllllllllllmlmflfmlmlmllfffllllllmlmlmlmfmmmmmmmmmmmmmllllmlllmmmmmmmhmlfmlllllffllmllflfflllllmmllmlllmmlmmllmlmmlmmmlllllmlllllllllllllllmllllllllllllllllllllllllllllllllllllllllllllllllllmhmmhmmhmhhmhmhhlhmmmmmmlhmmmmmmlllmmmmmlhmmmmmmlmmlllmllhmhhmmhlmlmmmmmhmhhhmhhhmmmmmmmmmmmmmhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmllfmmmmmlmmmmmmhlmmmmlmmmmmmmmmmmmmhmmhmllmmmmmmmmmmmmmhmhhmmmmmlmmmmmmmlmmmmmmmlmmmmmml",
+      // NBSAP Target 1 and NDC "Water resources 2".
+      exA: [3, 0],
+      exB: [1, 9],
+      measureEx: [[3, "numDate"], [5, "num"], [3, "exA"], [1, "exB"]],
+      budget: 28,
+      measures: 39,
+    },
+    // BEGIN countryx: written by scripts/methodology-i18n/build_countryx.py from Country X's results; do not edit by hand.
+    countryx: {
+      docCounts: [106, 36, 29, 22, 16, 41],
+      perTarget: {
+        measure: ["3333333333333333333333333333333333333333333333333333333333333333333333333333303333333333333333333333333333", "333333333333333333333333333333333333", "13131311333013333333131011331", "2002222222222222222020", "3333333333333333", "03333333333333133113313113313333333333333"],
+        globe: ["4160000000000000222020300004400645151161222121101211122222521122221132211622322232122233333231125151101122", "000000000000000000000005202102001002", "40000064012122031511021322222", "1464060742155308211211", "1141141111451111", "00010310150001000000000000000000012202002"],
+        fin: ["1111111111111111111111111111111111111111111111111111111111111110111111111111111111111111111111111111111111", "111111111111111111111111111111111111", "11110111111111111111111111111", "1111111111111111111111", "1111111111111111", "00001000001000011001001101000100000000000"],
+        imp: ["1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111001111110110", "111111111111111111111111111111111111", "11111111111111111111111111111", "1111111111111110111111", "1111111111111111", "11111111101010111111111111111111111111111"],
+      },
+      measure: [8, 18, 18, 206],
+      globe: [93, 57, 54, 14, 12, 11, 7, 1, 1],
+      tones: [12522, 10337, 273, 221],
+      themesAligned: [7581, 5539, 2989],
+      themesApart: [219, 48, 6],
+      ratings: "hmmmlmlmmlmmmlmmmlmlmhmmmhmmhhmmmmmmhlllnlllllllllllllllmlllllllmmlhmllmhmllllllllllllllmlllmmlmmmmmhmlmmmmmmhhhmhmhhhhmhhhhhhhhhmhmmmlmmmmmmhmlmmhhmhmmmhhmhmhhmmhmmmmmlmllmmmlmmmllmmmmmmmmmhmmmhhmlmmmmmllmllmmllmmmlmhhhmhmmmmhmhmhhmmmmmmmmlmlmmmmlmhmmmmmmmmhmmmmmmmmmmlmmmmmllllmmmmllmmllmmmmmhmmmmmhmmmmlmmhmllllllmmmllmmllhhhhhmhhhhhhhhhhmhhhmmmmmlmmmmmmmmlmhhhhhmhhhhhhmhhhhhhhmhmmmmmmmmmmhmllhhhhhmmhhhhhmhhhmhhmmmmmmlmmmmlmmmllmmmmmhmmmmmhmmmhlmmhmlmllllmmhmmmlllmhmmmhmmmmmhmhhhlmmmmmmlmllmmmlmmmlmhhmmmmmmhhhhhhhhmhmhmmmmmmmmmmmmmmlfhhmhmmmmhhmhmhhhhhhmmhmmfmmmmmmmhfllmmmmmlmmmmmmhmmmmmmmmmllllllmmmlmllmmmmmlmmmmmmmlmmmmmmmhmhhmhhmhmmmmhmmmllmlllmlmmmlmmlmlmmhmmmmhhmhmlmmmmmmmmmmmmmmmmmmmmmmmfmhmhhhhhmhmmmmhmmmmmmmmmmmmmmmmmmmmmmhhmhhmmmmmmmmhmmmmmmllmmlmmmlmmmlmmmhmmhmmmmhmmmmmmmmlllllllllllllllllllmlmmmhhmhllmmmmmmmmmmmmmmmmmmmmmmmmmhhmmhhmmmmmmmhmmmmmmmmmmmmmmmhmmmmmhhhhhhmmmhmmmmhmllllllllllllllllllllllllllllmlllllllmmmmfmllmmmlmmmmmlmlmmmmmmlmhmllmmmmlmfmlmllllfllllmmllllmllmmmlmmllmmmmmmlmlmllmlmlmlmmmmmlmmmlmmmlhmllmmmmlmlmlmlmmlmlmlmmmlllmmmlmmlmhmllmmmmmmlmlmlmmlmlmlmmmlmlmmmlmmllhmllmmmmmmmmlmlmmmmmmlmmmmmfmmlmmmlmhhllmmmmlllllllllllllllllllllmlllmllhmllmmmmmmmmlmmmmmmlmmmmmlmlmmmmlmllmmllmmmmlmmmmmmmmmmlmmmmmlmmmmmmmmlmmmllmmmmmmmmlmmmmmmmmmmmmlmlmmmmmmmmhmmmmmmmhmmmlmmlmlmmmmmmmlmlmmmllmmmhmmmmmmmmmmmlmmlllmlmmmmmlmlmmmllmmlhmlmmmmmmmmmlmmlmlmlmlmmllllmmmmmmmmhmlmmmmmmmlllmllllmlllmmllllmmmlmmllmmllmmmmmmlllllmllmlllmlllllmmlmmllmmmlmmmmhlllllllllllllllllllllmlmmmhmmmllmmmlmmlllllmmlllllmmmlllmmmmmmhmmhllmmmmmmmmmmmmmmmmmmmmmmmmmmmmmhhmmhmmmhmmllllllllllmllllllllllmlmlmmmlhllmmlmlmlllllmlllmllmllllllmlmmmmhmmllmmmmmmmmmmmhhmmmmmhhmmmmmhmhhhhhmhmmhmhhlmmmmmhmmmmmmmhhhlmmhmmhmmmmmmhmmmmlmmmmmmmhhmmmmmhhmmmmhhmhhhmhmhhmmmhhlmlllllmmlmmllmlllllmmlhhmmhmhllmmlmlmmmmmmmhmmmmlhhmmmmmhmhhhhhmhmmmmhmmmmmmmmhmmmhmmhhmmmmmhmhhhhhmhmmhmhmlmmmllmhmmmmllhmmlmlhmmhhhmhmhmmmmmmlmlllllmmlmmllmmllllmmlhmmmhlhmlmlmmmmmmmmmmmmmmmlmmmmmmmmmmmmhmmhmmmmmmlmllllllllmlllmlllllmmmmmmmhmhmlmmmmlmllllllllllllmllllllmlmmhhmmhllmmmmlmmmmmmmmmmmmmmmmmmmlmmmmmmmmmmlmmmmmmlmlmmmmlmlmlmmmllmmmlmlmlmhhlmmmmmmlllllllllllllmllllllmlmmmmmmhllmmmhlmmmmmmmmmmmmmmmmmmmmmmmmmmhmhmmmmmmmmmmlmmmmmmmmmmmmmmmmmmmmmmhmhmmmmmmmmmmlmmmmmmmmmmmmlmmmmmmmmmhmhmmmmmmlmllllllllmllllllllllmlmmmmmlhllmlmllmlllnlllllllllllnlllmlmmmmhlhlnmllmlmmmlmmmmmmlmmmmmmmlmmlmmlmmmmllmmmmmmmmmmmmmmmmmmhmmmmmmmmhmmmmmhmmhmmhlmmllllmmlllmlmmmlllmmlmmllmmmllmmmmmllllllllllnlllllllllmlmmmmmlmllmlmllmlmlllmmmmlmmmmmlllmmmmmmmmlmllmmmmlllllllllllllllllllllmlmmmmmlmllmlmlmmmmmmmmmmmmmmhmhmmlhmmhmmmhmhmmmmmmlmmmlllmmlmlmlmmmlllmmlmmmmmmhmmmmmmmmmmlmmmllllmlmmmlllmmmmmmmmhmmmmmmmmmlmlllmmlmmmlmmmllllmlmmmmhmhmlmmmmlmllllllllllllmllllllmmmmmmmlmllmmmmlllllllllllllllllllllmlmmmmhlhllmlmllmmllllllmmlllmmmllllmlllmmmmmllmlmmmmlllllllllllllllmlllmllllmmmmlllllmlllllllllllnlllllllllmllllhmlmllmllmlllllnlllllnlllllnlllllllllmlllllllllllllllllllnllllllllllllllmllmlllllmmmmmlmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlllllllllllllllllllllllllmlmllllmllmfllllllllllllllllllllmllmmmlllllmlmllmllllllllmllllllllmlmlmmmmmmmllmmmmmlllnlllnllllmlllllllllllllmlllnlllmlmlllmlllmmllmllllmllllllllllmllllllmllllllnnllnlllllllllmllmmmlllllllmllllllllllllnlllllllllllllllmlllllllllllllllllllllllllllllllllllmlmlllmlllllllllllllllllllllllmlllmmmlmllmlmlmllllllllllllmlllllllmllmmmmmmlmlllmlmmlllmmmlmmmlmmmlmlmmlhmmmhmhmlmmmmllllllllllllllmllllllllllllmlmllmllmllllllmlllmlmlmmllmlmmmmlmlmmmlmmmlmlmmmlmmmmlmmmlhmllmlmllmllllmmllmmlllmllllmmmlmlmlmmmlmlmmmmmmmmmmmmhmmmllllllllllmlllmmllmlllllllllmmlllmlmllllllllllllllmmlllllmlmlllmlmllmmlmlmllllllllmlllmmllllmmmmmmmhmhmlmmmmmmmhmhmmmhhmmmhhmhhmmmmllmllmmmllmmllmmmlmmmmmmlmmmmmlmlmllmllllllllmmllmlllllllmlllllmlmlllmmlmmmllmmlmmmmlmmmmlmmmmmmmmmmmmlmlmllllllmmmlmlmmlllllllllllllllllllllllllllllmmllmmlhhhmmlmmhmhhmmmmmmmmmlmmmmlmlmhhllnllllmmmlmllmlmmlmmllnlllhhlllmmllmmmmmllmmmmlmmmmllllmmhhhmmmmmlmmmmlmmmmmmmhmlmllllhhmmmmmmlmmmmlmlmmmlmmlllllllhhmmmmhllmllmlmlmmmlmmlllllmmhhmmmhhllmmmmlmmmmmlmmllmllllmmmmmmmllmllmmmlmmmllmmmmllllmmmmllmllmllmlllmlhllllllllllhhhmmlmmlmmmhlmlmmmlmmlllllllhhhmmmmmlmmmhmmmmmmmmmmmmllllhhhmmlmmlmmmmlmlmmmmmmlllllllmmlllllllmlmmlmlmmhlmllllllllhhmmmmmllmllmlmlmmhlmmlllllmmhhhmmmmmmmmmmmmlmmmmmmmmmmmllhhmfmmmmmmmmhlmmmmmmmmmmmllllmmhllllllmllmmmlmmlllmlllllmmmmlhmllhmhmhmmmmhhmhhmlmmlhmmmmlhhllmmhmmmmmmmmlmmmmmmmhmmmmmhhmmhmhhhmmhmmmmhhmmmmmhmmmmmhhmmmmhhmmmmmhhmhhmmmmmmmmmmlmmllmmmmhmlmmmmmmmlllllmmmlllmmllmmmmmmhhlmmlmmmlmmmmmmmmmhhmmmmhhmmlmmmmmmmlllllmmmmmmhhmlhmmhhmlmmmmmmhmllllmlllmlllmmlllllllllmlllllllllnmmmmmmhhhmmmmmmmmmmmmmmmmmmllmmlmlmmhhmmmmmmlmlmmlmmmllmllmmmmlmhhhmlmmmmmmmmmmmmhmmmmlmmmmlmmhhmlmmmmlmmmmmmmhmmmllmmmmlmmhhmmmmmmlmmmmmmmmmlmllmmmmmmhhhmlmmmmlmmmmmmmmmmmllmmlmlmmhhmmmmlllmmmmlllmlllllmmmmmmmhhmmmmmmlmmhmmmmmmlmllmmmmlmmhhmmmmmmlmmhhmmmmmmmllmmmmlmmmmmmhmmmlmmmmmmmlmlmlmmmmmlmmmmmmmmmmmmmmmmmmmmllllmmmmlmmmmmmmmmmmmmmmmmmllllmlhhmmlmhmmmmmmmmlmmmmmmhmmlmlmmmlmlmmmmmmmlmmlmlmmmlmmlllllmmlmlmmmhmmmlmmlmlmmmlmllllllmmlllmmllmmmmmlmmmmmlmmmlmmmmmmlmlmmlmhmhmhmhmmhhlhhmmmmhmmmmmmmmmmhmhmhmmmmhhmhhmmmmhmlmlllllllmmmmhmlmlmmlmmmmmmmmlllllllllmmhmhllmmhmlmmlllllmmhmmmmmmmhmhhhmmmhhhmhhmmmmmhllmmlmmllmlmmhmlmmmmhmmlllllmmmmmmmmmlhmhmhmlmmhmmmhmllmlmmmlllmmllhmhmhllmlmmlhhllllmmmmmmmmmllhmhmhmlmmmmmmhlllmlmmhmmmmmmmhmhmhmmmmmmmhhmmlmmhmmlmlmmllhmhmhmlmmmmmmhmllllmmmlllmlllmmmmhmlmmmmmmmlllllmmmmmmmmmlhhhhhmmmmmmmhmmmmmmmmmlmlmmllmmhmmmmmmhmlmmmmmmmhmmlllmmllhhhmmmmmmhmlhhmlmmmmmlmmmmmllmmhmmmlmlmmmhmllllmmhmmmlmmhhmmmmmmlhmmmmmmmllmllmmlllmmmmmhmmmmlmmmmmmmmllmllmmmmmmmmmmmhmhmmmmmmmmmmmmmmmmmmmmmmmmmmhmhmmhmmhmmmmlmmlmmmmmmmlmmmmmmmmmhmmhmmmmmmmmmlmlllllllmmmmmllmlmmlmmmlmlmmlllllllllmlmmhllmmmmlmmlllllhmlmmmmmmmmmmmmmmmhhmmmmmmmmmmmmmmmmmmmhmhmmhmhmhhmhhhmmmmmlmmmlllllhlhlmllhmhmlmhmllllmmmlllmmllmlmmmlmllmmnmmmllllmmmlmmmmmmmmhmmmlmlmmmhmmlmlmmlllllmlllmmmmmmlmhmmlhmlllmmmmmmmmmmmmmmmmmmmmmhmmmhmmmmmmmmmmlmmlmmmmmhmmhhhmmmmmllmmmhmmmlmmmmmmmmmmlmmmmmmmmmlmmmmmmmlmmlmmmmmhmlmmmmmmmmlllmhmmmllmmflmmhmmmlmlmmlhhmmllmmlllllmmllmlmmmmmmmhmlmmmlllmmmlmmmmmmmmmmmmhmmmmmlmmhhhhmmmmmllmmmmlmmllmmmmmhlmmhhmhmmlllllmlllmmmlmmmmmmhlmmhmmmhmllllllllllmmlllmmmmmlmlhmmmhlllllllllllmmllmmmmmhlmlhhmhhmmmmmmmmmmmmhmmmmmmhhmmmhmmmmmlllllllllmmmllmlllmmlhlhmmmhllmlllmmllmmmmmllllmmlmmmllmmllmmlmmmllmmmmmmmmmmmlhmmhmmmmmlllmlllllmllllhlmmmlllmlmlllllmmmllllllmllmhllmmlllmmmmllmmlllmmlllllmllmllmmnllmlmlllllllllllllmllllmllmmlmlllllmllllllllmllmmllmmmmmmlmmmmmmhmmmlllmmmlmmmllmmmlmmlmmhmhmllmmllmmmlllmmmllhmmmmlmlmlmmmmmmlmlmlllmmhmhllhmhmmmmlllmmmlllllllllmlmlmllhmhmllmmllllllmmmlmlmmmmhlmmmhmhmlmmmmmmmlmmmmlmmmmllmlmmlmmmmmllllllllmmmmlmmmmmmhlmmmmmhhlmmmmmmmmlllmlllmllmmlmmmmhmmmmmmmmmmlllmmlllmmllhlmmmmhhmlmmmmmmmmlmlllmmmlmmhmhmlmmhhlmhmmlmmhmmhhmmmmmllmllmlllmmmlmmlllllllmmmllllllmlmmlllhmmlmmlllllmmlllmmmmmmmlmllmlmmlmmllllllllmmmlmmmllmllmmmmmmmllmlllllmmlllmlllmhmlllmmmmmlllmllmmlhhhhmhhhhmmhmhhmhhhmmmhhhmmmmmmlmmmmmlmmmlmmhhhhmmhhhmmhmhmmmmhmmmmmmhhmmmmmmmmhmmmhmmmmmmmmhmmmmlmmmmmlmmmlmmmmmmhmmmmlmmmmmlmmmmmmmmmhhmmmmmmmmmmmmmmmmmmmmmmmllmlmmmmllmmmmllmllmmlllllmmllllmmllllmmlmhmllmlmmmmmmmmmlmmmmmmhmmmmlmmmmmmmmmmmmmllmhmlmmlmmmmllmmmlmmlllmmmllmllmllllmlllllmmlmhmmmmlmmmmllmmmllmmmmmhmlmmlmmmmmlmmmmlmmmmmhmllmlmmmmllmmmmmmmmmmmmmlllmmlmmlmmlhllmmmmmllmmmmmmmllmlmmmmmmmmmlllmmmmmmllmlmmmmmmmmmmmmmmmmmmmlmmmmmmmmmmmmlmmmmmmmmlmmmmmmmlmmmlllmmmmmmllllllmmmmmmlllmmhmmmhllmmmmmmmmmhmmmmmmmmmmmmmmmmmmmmmmmllmmmmmmmllmlmlllmmlmmlmlmlmmmmmlmmllllhhhhhhhmhmhhmmhmhhhmmmmhhhmmmmhmmmmmmmmmmmmmhhhhmhmhhmhmmhmmmhmmmmhhhhhhhhhmhhmmmmmhmmmmhhhhhhhmhmhmmmhmmmmmmmhhhhhhmhhmhhmmhmhhhmmmmhhhmmmmmmmmmmmlmmmlmmhhhmmmmmmmmhhmmmmmmmmmhmhmmmmmmmhhmmmmmmmmmmhhhmmmmmhmhhhmmmmmhmmmhhhhhhhhhhhhhhhhhhhmmhhmmmmmmmhmhhhmmmhhhmmmhmhmmmmmhmmmmmmmmmmlmmhmhhmmmmmmhmmmmmmhhmmmmmhmmmmmmmmmmmhmmmmmmmmmmmlmlmmhmmmmllmmmmmmmmmmmmllmhhmmmllmmmmmmhmmhmmmmhhhmmmmlmmmmmmlllmllllmmmllllllllllllllmllllmlmlllllllllllmmmhmmmmhmmmmmmmmmmmmmmmlmmmmlmlmmmmllmlllllmmmmmmlmmmmmmmllmlmlmmmmmmllllmmmlllllllllmmmmmmmlllmmlmmlllllllmmmmmhmmmmhmmmmmmlmlmmmmmmmmmllmmmmmmlllllllmmllmmllllmmmmllllllllmmmmmmmmllmmmmmmllmlmlmlmlmmmlmlmmmmmmllmlmmmmmmlmllllmmmmmlllmlmlllmlmmmlllmlmmlmllllllllhhhhmmmmhmmhmmhhmmmlhmmmmmmmmmmmmmmmmlmmmmmmmmmmmlllmmmmllmllmlmmmmlmmmmllmmmmmlmllmllmmmmmmmmmlmmmmmlmmmmmmmmlllmllllmmmlllllllllmllllmlnnlllllllllllllllmmlmmmlmmmmmmmmmmmmmmmhmmmmmmmmmhmmmmmmmmmmmmlmmmlllmmmmmlllllllhhlllmllllmmmmmmllmlllllmmlmmlllmmmlllllmllllllllmllllmmmlllllllllllmmmmmmmmmmmhhmlmmmmmmmmlmmmlllmmmmmmmmmmlmmmhhhhmmmmhmmmmmmmmmmmmmmmmhmlmlmmmmmmlmmlllmmfllmllllmmmlmllllllllllllmllllmmllmmlllllllmmmmmmmmlmmmmmmmlmmmmlmlmmmlmllmlmmlmllmmmmllmmmmllllmhmmmmllmmmmmmlllmllllmmmllmllmmlmlllllmllllmmmmlmllmmlmllmmmmmmllmmmmmmmmmmhmmmmmlmllllmmmmlmllmmlmllffflllmfmmmmlmllmlllllmllmllllmmmmllllllmllllllmlllllmmllmllmllhllmmlmmlllmmmmlmllmmmhlllmmmllllmmmllhllmllmlllllllllllmlllmllmlllllmmmmmmllmmmmmmllmmmmllmmlmllllmmmmmmllhmmmlmmmmmmmmmmmmmmhllmmmhmlmlmmllllmmmmmlmlllmlmmllmlllllllmmlllmllllmhmmmmmlllmlmmmllmlmmmhhmmmmmmmmmlmhmlmhmmmlhmmmmmmllmmmmmmlmmmmmmmmllmmmlllmmmmmlmmmmmmmmllmmllllmmmmmllllmlmmmmlmmllmlmmmmmlmlmlllmmmmmmhmlmmlmmmhllmmmmlmllllmllllllmmlllllllllmmhmmmmmmlmmmmmlmmmlmmmmmmmmmmmmmmmmmlmmmhmmmmmmllmmmmmmmmmlmmmmmmmmhmmmmmmmmmmmmmllllllllllllllllmmmmmmmmmlmmmlmmmhhmhhmhhmhmmhmmmmmmmmmmmmmmmmmmmmhmmmmmmmmmmmmmmmhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlmmlmmmmmlmllmlmlmmmmmmmmmmmmmmmlmhmmmmmmmmmmmmmlmmmmmmmmmmmmmmmlmmlmmllmmlllmlmlmmmmmmmmmmmlmmmmmmmmmmmmmmmmmmmmmmmmfmmmmmmmmmmlmmllmlmmmlllmlllmmmmhmmmmmmmhmmlmmmmhmmmmmllhmmmmmmmhmmmmmlmhmmlmmmmmmmmlmlmmmmllmmmmllmmmllmlllmmmmmlmmmllmmmllmmmmhmmmmmlmmmmlmmmmmmmmlmmmmlmlmmllllmllmllllmmmhmmmmmmmmmmmmmmmhmmmmmmmmmmmmmmhhmmmmmmmhmmmmmmmhmmmmmmmmmmmmmmmhmmmmmmmmmmmmmmmhmhmmmmmhmmmmmlmmmmmmmmmmmmmmmmmmmmmmhmmmhmmmmmmmmmmmmhmmmmmmmmmmmmmmmmmmmmmmmhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlmmmmmmmmmmmmmmmmmmmlmmmmmmmmmmmlmmmlmmmmmmmmlmmlmlmlmmmmmmmmlmmlmmmmhmhhmmmmmmmmmmmllllmmlllllllmlllllmmmlllllllmllmmmmhhmmmmmmmmmmlmmmmmmmmmmmmmlllmmhmmmmmmmmmmmmlmmlmmlmlllllmlllmmmmhlmlmmllmlllmmmhhmmmmmmmmmmlmmmmhmmmmlmlmlllllmmmlllmllmmlllmmmmmmmmllllmlmlmlmmmllmlmllmmllllmmmmlmllllmlllmmlmmmllllllmlllmmmmmmmmmmmmmmmlmmmmmmmmmmmlmmmlmmmmhlmmmlmlmmlllmmmhlmlmmllmmllmmmmmlmmmllmmmlllllmmlllllllmllllllmmlllllllllllmmmmmmmmmmmmmmmmmmmhmmmmmmmmmmmlmmmmmllmhlllmmlllllmllllllllllllmmmmmllmlmllmllllllmmlllllllllllmmmmmmmmmmmmmmmlmmmmmmmmmmhlmmlmmmhhhmmmmmmmmmmllllmmlmlmlmlmlllllmmmlllllllmmlllllmmlmlmlmlmlllmmlmmlmmlmllmmmllmmmmllmlmllllmllllllllllllllmmllllllllllllllllllllllllllllllllmmmmmmmmmmmmmmmmlllllllllllllllllllllmlllllllllllllmmmlllllllllmllllllllllllllllllmllllmmlllmllmllllllllllllllllllllllllllllllllllmllllllllllllllmmlmmlmmlllllmmlmmllllmmllmlmmllllmhmlmmmmlmmllllllllllmhllmlmlllmmmmlmmhmmllmmlmmmmmlmmmmmmmlmlmmmmmmmmmmmmlmmllllmllmlmlhmlllllllmllmmllhmllllllmmmllmllllmmllmmmmmmmmmmmmmmmllllllllllllllllmmmmmmmmmlmlllmmlmmlmmlmmlmmlmlmllmlmllmmllmmllmllllllllllllllflllllflfmlllllmllllllllllllnllllnllllnlllnlnnlnnlnnllnlnnlnnnllnnlllnlllllllllllllllllllnlllllllllllnlllllllmlmmmmmhmmmmmmmhhmmmmmmhmmmllmmmmlmlmmmmlmlmmlmmhmmmlmlmmhllmmlmmlllllllmmlllllmmllllllllmmmllmllmmllmllmhlllllmllllllllmllmlmlmllmmmmlmlmmhllmllmhmmmllmlmmlllllmllmllmlmlmmmmlmlmmmmlmmlmmlhmmmlmmmlllllmmlmlmmlmmmmmmlhlmmmhlmllmmlhhhhlmhmlllmllllmlmmmmmmmmmmmmmhhmmmhmmmmmmllllmmlmlmmmmlmlmmmmmhmmmmmmmhhmmmhmhhmmlllmmmmlmlmmmmmmlmmmmmmmmmmmmmhhmmmmmhhmmmllmlmmlmmmmmmlmlmmlmmhlmmlmlllmmlllllllhmhmlmmlllllllllmlmllllmmmmlmlmmhhlmllmmlhmhmlmmmlllmllllmmmmhmhhmmhmmmmmmmhmmhmmhmhmmmmhhmhhhhmmmmlmmmlmmmmmlmlmmhmmmmmhmmmmmllmmmlmlmlmllmmmmmmmhmmmmlmmmmlmlmhllmmmmllmmmmmhhmmmhllllmllmllllllllllllllmmlmlllllllllllllllllllllllllmlllllllllllmllmllllmlllllllllllmmlmllmllmlllllmlllllmmlmllfllllmlllllllllllmllmllmlllmmllllllhmlmmllllllllllllllllmlllllllllllllllllllmlllllllllllllllllllmmllmlmmllllllllllllllllllllllllllllllmllllllllmllllllfmmlllllmmlmlllllllllllllllllllllllllmlllmmmlmlmlmmlmllllllllllllllllnllllllmllllllllllllnlmlllllllllnllllllllllmlllmllflflfmmfllfllhlmlffmlfflllllllllnllllllllflflfllfllflfhlmllfmllfllllllllllllllllllllflflllllflfhlmllfmlllllllllllllllllllllflflflmfllfllhlmflfmlllllllllllllllllllllllllflmlllfllmlmllfmllllllllllllllllllmllflflflmlllfllmlmllfmllflllllllllnllllnllllllllllllllllmlllllmllllllllllllllllllmmmllllllmllllllmlmlllmllllllllllllllllllmmmlllllmmfllfllmlmllfmlmlllllllllllmmmllmlllllllmmllllllmlmllllllllllllllllllllllmllflflfmmfllllfmlmllfmllllllllllllllmlllmllfllllmmllllllmlmllllllllllllllllllllllllllllllllllllllllmllllllllllllllllllllllllllllllllllllllllmlllllllnllllllllllllllllllllllllllllnlllllllmllllllllllllllllllllllllllllllllllmllllllllllllllllllllllllllllllllllllllllmlllllllllllllllllllllmllmllmlmlmmmlmllmmmlmlmllllllllllllllllnlllllllllnlllllllnlllllllnlllllllllnllllllllllllllllllnllnnllllllnllllllllnnllllllmllmlmmlmlmmmlmlmmmmlmmmllmllllmmllllmlmmmmlmmmmlmlllmmllllmllhmmmlhmllllllllllllmmllmllmlmllmmlllmlmlmmlmllmlmllmmlllllllllllllllllllllnlllllllllllllllllllllllllllmllmlllllllmllllmllllmlllllllllllllllllllmllmllmllllmmlllllmmmmllllmllmllmlllllllllllllllllnllllllllmlllllllllllllllnlllmllmllllllllllllnlllllllllllllllmlllllllllllllllllmlmlllllmllmmmllmmlmlmmlmmmmllllmmlllllllllllllllllllllllllllmlllllllllllllllllllllllllllllllmlllllllnllllllllllnllllmllmllmlmlmmllllmmmmmmmllmmmmlmmmlllllllllllllllmlllllllllllmlmllllllllllllllllnlllllllllllllllllnlnllllllllllllllllllllmllmlllllllmlllllllllmlmmllllmllmllllllllmllmllllllllllllllllllmmmlllllllmllllllllmllmllllmmllllllllllllllmlllllllmllllllllllnlllllllnllllllllnllllllllllllllnlnlllnmlnlllllllllnnnnnlnlnlllllnnnlnlllllnllllllllllmlmlmlllmmllllllmlmlllllmlmllllllmmlmmmlmmllmlmlmmmlmmmmmmmmmlllmmmllmmmllllllllllllllllllllllllllllmllllllllllllllllllllllllllllnlnlnlllnllnllllnllllllllllnllllllllllmlmlllllmllmllllmlllllllmhllllllmlnlnlllmlllnlllnlnnllllllnnnlllhlnlnnlllllllmmllllllllmllllllmllmllllmlllllllllmlmlllllllllllllllllllllllllllllllmllllllllllllllllllllllmmllllllmlmllllllllllllllllmlllmlllllllllllllllllllmllllmllmllllllmlnllllnllllllllllnlllllllllllllllllmllllnlllllllllllllllllnlllnlllllllnllllllllnllllllllllllmlllllllmlllllllllllllmllllllllllllllnlllfnlllllllllllllllllllllnlllllllllllllnllllllllnlnllnnlllnlllnnllllmllllllnllllnllllllllllllllllllllllllllllmlllllllllllnllllllllllllllllllllllllllllmllllnllllllllllmlllllllllllmmlmllllllllllllllllllllllllllllllllllllllllllllllllllhlllllllllllnllllllllllllllllllllllnlllllmlllllllllllnlllmnllllllmlllllllllllllllllllllllllllllmlllllllllllllllllllllllllmllmlllmllmllllmllllllllmlmmlllmllmmmllmllllmmllmlnllnllmmllllllllllmlnlnnlllllllmnmllmllnllllnlnllllnllnllnllnlllnlnlnnlllnlllnnlllllllllmmllllllllllfllllllllflllllllllllllllllllmmllllllllllmlllllnllllllmlmlmmllllllllmlmmlllllllllllllllllllllllllllmllmmlllllllllllllllllllllllllmllllmlllllllllllllllllllllllllllllllnlllllllllllllnlllllllllllllllllllllllllllllllllllllllllllllllllllllllllhlllmlllllllllmlllllllllnlllllllllmllmlllllllllllllllllmllllllllllllllllllllllmlmlmllllmlllllllllllllllllllllllmlllllllllmllllnllllllnlllllllllllmllllllmlmllllllllllllnllllllllllmllllmllllllllllmlmlmmmmmmmlmlmmhmmmmlmmmmmlmllmmlllllmlllllmlllmlllllllmmllllllllmlmlllmlnllllllllnllllnllllnlnlllllllnllnllllllnlnlnlnllnmmmmmmmmmmmmlllmmfmllmlmmmllfllmmmmlmlmmhlnllllnllllllllllllllnllnllllllllnlllllllhhfflhmmmmmmmmllmlmmlmmmllmllmmhhhmmmmmlmmmmmmmmmmmmmmmmlmmmhhmmmlmmlmmmmlmmmmmlmmllmllllhhmmmmmllmmmmlmmmmmlmmlllllllhhmmfflllmmmmlllmmmmmlllmlmlmhhhmmmmmlmmmmmmlmmmlmmllmlmllmmlmlllllmlmmlmmmmhlmllllllllmhmmlmlmlmmmmlmlmmmlmllllllmmhhmmmmmmlhmhmlmmmmmmhmllmlmllhhhmmmlmlmlmhlmlmmmlmmlmmllmmhhhmmmmmmmmmhmmmmmmmmmmmmlmlmhhmmmmmmlmmhmlmlmmmmmllmllmllhhhmmmmmlhmmhlmlmmhmmmmmmlmllmmhmlmlllmllmmllmmmllmlllllmmhhhmmmmmlhmhhlmmhmmmhmllmlmmmhhhmmmmmlhmhmlmmmmmmmmmmmlmmmhhmmmmmmmhmmmlmmmmmmhmmlmlmllhhmhmllmlmmmmlmlmmlmmmlllllllhhhmmmmmlmmmhlmmmmmmmmmlmllllhhmffmlllmmmmlllmmmmmllllllmmmmmmmlmmlmmmmlmmmmmmmmlllllmmmmmhhmmmmmhhmmmmmmmmmmmlmmmlmhhmhmmlmlmhmmlllmmmmmmlmmlmmmmmmmmllmmhmhmlmmmmmmhlllllmmmmmlmmmlmmmhhllllmmlmhlllllmmmmmlhhmmhmhhhmmmlmmmmhmmllmmmmlmlhmmlmmhhhlmmlmmlmmmlllmmmmlmlmmllmmhmhmmmmmmlmmmmmmmhhhmmmmmmmmmmmmmmmmmmhmmmmlmllhmmmmmmmmmmhmhmmhmhmhmhmmmmmmllmmlmmllmlmmmllllmmmlmllllnmmmlmlmmllmmmmmmlmlmmllmmlllllmmmmlmmllmmhmmmlmmhmmmmmllllmmmmmmmlmlmmmlmmlmmmmmlmmlllllmmfmmhhmmmmhhmmmmlmmmmhmmmmlmmmlllllllmhmlmllmmmmllmmlllllhhhhhhhhhmmmmhhlmhmmmmmmmmhmmmmmmmmmmlmmmmmmmmmmhmlmmlmmmmllmmllmmmmmmhmmmmlmmmhllmmmllmfffmmlllmlmmlmllllllllmmmmhmmmmlmmlmmlmmmllmmmmmhmmmmlmmlmllmmllllmmmmhmllmlmmmmmlmmllllmmmmhmlmmlmmmmmlmmmllmmmmmhmlmmlmmlfllmmllllmmmmhmmmmmmmmmmlmmmmmmmmmmhmmmmlmmlmllmmllllmmmmhmmmmlmmlmmmmmllllmmmmhmlmmlmmlmllmmmhllmmmhhmmmmmmmmmmmmmmlmmmmmhhmmmmlmmmmmlmmmlmmmmmmhmmmmlmmmmmlmmmllmmmmmhmllmlmllmllmmllllmmmmhmlmmlmmlmmmmmmllmfmfmmmllmlmllfllmlmlllmmmmhmmmmlmmmmmlmmmlmlmhmhmmmmmmmmmhmlmmmmmmmmmmhmmmmmmlmmllmmllllmmmmmlmmmmmmhmmlmlllllmmmhmmllmmmmmmllmlllllhhmhmmmmhmmmmhmlmmmlmlmmmhmllmmhmllmlnmlmlllmmmhmmmmmhmmmmmlmmlmlmhhhhhhhhhmhhmhhmhhhmmmmmmhmmmmhhmmmmmlmmmmmmmmmmhmmmmlmmlmllmmmlllmmmmhmmmmlmmmmmlmmmlmlmmmmmmmmmmmhmmmlmmmlmmmmmmhmmmmmmmmmmlmmmlmmmhhhmmmmhmmmmhmlmmmmmmmmmmmmmmmmmmmmmlmmmmmlmmmmmmmmmlmllmmmmmmmmhmmmmmmmhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlmmmmfmmmlmllmlmmhhmhhhhhhhmmhmmlmmmmmmmmmmmlmmmlmmmmmmmmlmlmmmmlmmmmmmmmmmmmhmmlmmmmmmmmmmllmmmmmhmmmmmmmmmmhmmlmmmmmmmmlmllmmmlmmmmmmmmmmmmhmmlmmlmmlmmmmmlmmmmmmmhhmmmmmmmhmmlmhmhhmhmmmhmhmmmmmmmmmmmmmmmmmmlmmmmmmmmlmmlmlmlmmmmmmmmmmmmmmmlmffmfmmmmmlmmlmlmmmmmmmmmmmmmmmmmmmmhmmmmmlmmmmlmmmmmmmmmmllmmmllmmmmmmmmmmlmmmlmmmmmmlmlmllmllmmmmhmmmmmmmmmmmlmmmmmmmmllllmmlllllmmlllllllmllmmhmhhmmmmmmmmmmmmmmhhmmmmmmhmmmlmmmmmlmlllllmmmlmmmmmlmmllllmmmlmmmmmmmmmmmmmmmlmmmmmmmmmmmmmmmmmhhmhmmmmmmmhmmllmlmmlllllmmlllmlmmlmlmmlflllflmlllllfmlmlllllllllllllllhmmmhmmhmmhmmmmhhmhmmmhhhhmmmmhmmmmmhmmmmmlmmmmmmmmmlmmmhhmmmmmmmmmlmlmlmmlmmmmmllmlmmmmmmmmmlmmmmhmmmmmmhmmmmlmlmmlmlmmmllmlllmllmllmlmlmmmmmmhmhmmmmmmlmmmlmlmlmllmlmmmmmhmmmmmmmhhmmhmmmhhmmmlmlmmmmmmmmmmmllmlllmmmmlmlmmmmlmlllmlhmmmlmmlllllllllmlmmmmmmlmmmmlmmmmmmmmmmmmmmllmmmlmmmlmmlmmmmmmmhmmhmmmhhhmmmmmhhhmmmmmmmmmmmmmmmmmmmmmmmhmmhmmmhhhhhhhmhmhmmmmmmhmmmmhmmmmmmmmhmmhmmhmhmmhhmmmmmhhhmmmmmmhmmmmhmhmmhmmmhmmhmmhmmmmhhmhmhmmmhmmmmmmmhmmmhmmmmmmmmhmmhmmhmmmmhhmmmhmmhhhmhmmhhhmmmmmmmmmmmmmmmhmmmmmlmmmmmmmhmmmmmmllmmmlmmhmmmmmmmmmmmhmmhmhmhhhmhmhmmhhhhmmmmhmmmmmmmmmmmmmhmmhmmhmmmmhhmmmmmhhhmmmmmmmmmmmmmmmmmmmmmmhhmmhmmmmhhmmmmmmmmhmmmmmmmmmmmmmmmmlmlmmmmmmmlmlmmmllmhlhmmmlllllmllmlmlmllmlmmmmmhmmhmmmhhhmmmhmmhmmmmlmmmhlmmmmmmlmlllmllmlmmlmlhmmmmmhmhmmmlmlllmmlmlmmmllmlmmmmmmmmmmmlmmmmmmmmmmmhmmmlmmmllmmlmmlllmllllmmlmlllfmmfflflmmlmllfmlmllllmllllmlllmllmlmmlmlmmmlmmmmhmmmlmlllmmlmlllmllllllmlmlllllllllllllllmllmllllmlllllllllllnlllllllllnlnllmlllllmllllllllllllllllllllllmllmmlmlllmlmlllmlmmlmlllllmlllllllllllllllllllllllllllllllmmllllllllllllllllllmmllmlmmllllllllllllllllmllllmllmlllllmlllllmllmllfmlllmmllllllmlmllfmllllllllmllllllmllmlmmmmllmmlmlmmmmmmmllmmmllllmllllmlmmmmlmmmmlmllllmlllllllhmmmlhmllllllmmllllllllmmllllllllllllllllllllllmlllllllllllllmlmlllllllllllllllmmlmllllmllllllllllllllmllmlmllmllmmlmlmlmmlmlllllmlllllllllmlllmllmllmlflfmmfflfmhmmmlffmlmflllmlmlllllllllllllllllnlnlnlllllllllllllllllllllhhhhmmmmhmhmmhmlmmmmmmhhhhmmmmhmhmmhmlmmmlmmmmmmhmmmmlmmmmmlmmmmlmmmmmhmmmmlmmmmmlmmmmmmmmlmhmmmmlmmlmllmmmhlmmhmmmmmmmmmmmmmlmmmmmmhhhhmmmmmmhmmhmlmmmlmmhhhhhhmmhmhmmmmlmhmmmmhhhhhmmmhmhmmmmlmhmmhmhhmhmlllmmmmmmllmmmlmlmmmhmmmmmmmmmmmlmmmmllhmhhmmmmhhhmmmmmmmmmmmmmmmmllmmmmmlmllmmmlllmmmhmmmmhmmmmmllmmmlmlmmmmhmmmmmmmlmllmmmmmmmmlmmlllmmmmlmllmmmhllmmhmmlmlmmmmmlmmmmmmhhmmmmmmmmmmmmmmllmmmmmmmmmmmmmmmmhhmmmmmmmmmmmmmmmmmmmmhmmmmlmmhmmlmmmhhmmmmlmmmmmlmmmlmmmmfmmllmmmmmmmllmmmlllmmmmmmmmmmmmmmmlmmmlmlmmmmmmmmhmmmlmmlmmmmmmmmmmmmllmmmmlmllmmmmllmmmmmlllmmmllmllmmlmllmmmmmmmlmmmmlmllmmmmlmmmmmllllmhmllmllmmlmllmlmhmlmlmmmllmlllllllllmmmmmlmmmlllmmmlmmmmmlmmmlmlmmmlmhmmmmmmmmllmmmlhhmmhmmmmmmmmmmlmmmmmmmmmlllmmmlmhmmhmmmmmmlmmmlmhmmhmmmlmmlmmllmhmmmmmmmmmlmmmlmhmmmmmmmmmlmmmlmmmmmlmmmlllmlllmmmmmlmmlllllmmlmmmhmmmmmmmlmmmlmmmmmmlmllllmmllmmmmhmmmmmmlmmllmmmmmmmmmmllmmmlmmlmmlmmlllllmlllmlmmlmmhlllmmmllmlmmmmmmlhmlmlmmmmmmmmhmmmmmmmmmmmmmmmmmmmmmhmlmhmmhmmmmhmmmmmlmmmmmllmllllmlllmmmmmmmmmmmlmmllmmmmmmmmmmlllmmllmmmmllmlllllmlllmlmmlllllmllmmlmmmmmmmmllllmmmlmmlmlllllllllmlllmlmmlllllllmmllnllllllllllllllllllllfllllllllllnllllllllnllllnlllllllflmlllflmmlllllllllnlllllllmlmlmmlmmmmlflmhhmmmmmhmmmmmlmlmmlmlmllllmlmlmmlmlmmlmlmhhmmmfmhhmmlmlmmmmlllmllllmlmmmmmhmmmmmmmmmlmmmhmmhmlllllmhlmhhhmmmlnlllllmllflflfmmfflflfmlmlfflllllllllllllnllllnmllllfnfmmlllflfmlmlffllllnlllllllflllllnlllflflflmfllfllmlmlffmlllnllllllllnllllllllllflfmmfllflfhlmlffmllflllllllllnllllnlllllllmlmlmlllmmlmlllllllnllllllllllllllllllllllllllllllmlllllllllnlllllllmlllmllmlmmlmlmmmlmlllmmmmmlllmmmlllmlllllnllllnlllllllflmlllmlmmlmlllllllnlllllllllllmllmllmlllllmllllmmmlmlllllllllllllllllllllllllmllllmmlmmllmmlmllllllllllllllllllllllmllmllllllllllllmlllllllllllllllllllllllllllllllllllllllmmlmllllllllllllllllllllllllmlllllllllllllmlllllllllmllllllmlllllllmlmmlllllmlmlllmmlmlllllllnlllllllmlllmllmlmmlllmmmlmlllmmlmllllmllllllllllllllmllmllllflflmmllflfmlhmfllmmlllllllllllllllllllmlllllllmllmmmlllllllllnlmlllllllllllllllmllllmmlllllmmllllllllllllllllllllllllmllflflflmfllflmmlmlfflllllllllllllnllllllnlmllllllllllllllllllllllnllllllllnlllllmllmlllllllmllllmllllllllmlmllmlllllllllllllmlllllllmlllmmlmlllllllllllllllllllllnlllmllllllllllllllllllllllllmlllllllllllllllmllllmlllllllllmllllmllllllllmlmhhhhmhhhhhmmmmmhhhhhhhhhmhmmmhmmmhmhhmhmhhmmmmmmhhhhhmhmmhmmhmmmhhmhhmhhmhmmhmmmmmmmmmmmmmmmmmmlmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmhhhhmmmmmmmmmmmmmmmmmmmmmmmmmmhhhmhmmhhhmmmmhmmmmmmmmmhmmmhmhhmmmmmmmmmmmhmmmmmmhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlllllllmmmlmllmlmmhmmmmmmmmmmmmmmmhmmmmmmmmmmmmmmmmmmmmmmmmmmmhhlmmmmmmmmmmmmmmmmmmmmmmhmhmmmmmmlmmmmmmmmhmmmmmmfllmlllmllflflfmmfffflfmlmfffmmfflflllllllllllllmllflflfmmflfflfmlmlffmllfllllllllfllllllmllflflfmmfllflfmlmfffmmlfllllllllllmlmmlmmlfmmlfmmlllllfhlhmlfmmmllllmllllmmmmmmmhhmmmhmfhhfmfmmmhmhmmfmmhmmmmmmmmmllmllllmmlflllfhmfllflfmmmmmlmmmlllllllllllmmmmlmmllmllfmlllllllmlmllfmmllllllllmllllllllmmllllllmmllllllmlmllfmmllllmlllmlllllmllmllflllfmmlllllfhlmlllmmlllllllllllllllllmllllllllllfllllmlllllllllllllllllmmmmmmlmmmfmmmfmmfmllmfmmmmmfmmmmlllmmmmlllllllmmmmlmlllmmlmllllmlmlmfmmlllllllllllllmlllllllllllllllllllllmlllllllllllllllflmmlhlhmlflflfmhfffflmmmmfffmmmflllllmmmllmmlllmmllmlllmlllllllmlmlllmmlllllllllllllllllllllmlllmlllllnlllllllllllnlllllllflmmmmlhmmfmlmfmmflffllmmmmmfmmmflmmmmmmmflmmlllmmlflllfmmflfflfmlmfffmmlflfllllllllllmlllllmllllmlllllllmlmlllllllllllllllllmmmllmmllmllllmllllllllmlllllmllllmlllhlllllllllllmlllllllllnlllmllllllllllllllllllllllmlllmlllllllllllmlmllllllllllllllllnlllllllllllllllllllllllllllllllllllllllmlllmllmllmlmlmmhmlmmlmmmmmmlmmmllllmlmllmlmmmmlmmllmflfmhflmfmmhmhfffmmmmlllmlmllllllmllmllflllfmmlllllmmmmlllmlllllllllllllllmllmlllllllmmlllllmmmmlmlmmmlllllllllmlllmllmllmlllfmmllmfmmmmmmlfmmmmlllmlllllllllllmllllllfmmlllflmmlhllfmllllllllllllllmmmlmmmllmlmmmlllmlmmlmllfmlmllllllllmlllmlllmmmlllllmhlllllmmlmllfmlmmlllllllllllllllmllllmllmmllllllmlmllllllllllllllllllllllllllllllmmlllfllmlhllllllllllllllllllllllllmllllllmllllllmlmllllllllllllllmllllllllllllllllmllllllmlmlllllllllllllllmmmmmmmmmmmmmlmmmlmmmmmmmmmllmmmmmlmmmmmmlllllllllllllllmmlllllmmlmllllllllllllllllllllllllllllllmmlllllmmlmlllllllllllllll",
+      exA: [3, 0],
+      exB: [0, 75],
+      measureEx: [[3, "numDate"], [2, "num"], [3, "exA"], [0, "exB"]],
+      budget: 13,
+      measures: 39,
+      words: {
+        docs: ["Nationally Determined Contribution", "National Adaptation Plan", "Climate Change Strategy", "National Biodiversity Strategy and Action Plan", "Land Degradation Neutrality National Strategy", "Food Security Programme"],
+        globe: ["Sustainable use", "Biodiversity planning and finance", "Green economy", "Pollution management", "Restoration", "Biodiversity awareness and knowledge", "Protected areas and other conservation measures", "Biosafety", "Access and benefit sharing"],
+        themesAligned: ["Climate and land resilience planning systems", "Governance, finance, and information delivery platforms", "Sustainable agriculture and ecosystem stewardship links"],
+        themesApart: ["Production expansion and biodiversity land claims", "Agricultural water demand and basin safeguards", "Infrastructure and transport siting overlaps"],
+        parts: [["Goal", "Ensure that all areas of high biodiversity importance are identified and brought under participatory, integrated and biodiversity-inclusive spatial planning and management processes by 2030.", "To ensure new national road construction can withstand the impacts of climate change"], ["Action", "Identify all areas of high biodiversity importance; bring these areas under participatory, integrated and biodiversity-inclusive spatial planning and management processes; ensure effective and equitable management; address key drivers of land-use and sea-use change; bring natural habitat loss close to zero.", "Construct new national roads using climate-resilient designs"], ["Ecosystem", "Areas of high biodiversity importance; land-use and sea-use areas; natural habitats.", "National road infrastructure"], ["Audience", "Not explicitly specified in the target.", "Not explicitly specified"], ["Outcome", "All areas of high biodiversity importance are under participatory, integrated and biodiversity-inclusive spatial planning and management processes, with effective and equitable management addressing key drivers of land-use and sea-use change, and natural habitat loss brought close to zero.", "New national roads are built with climate-resilient designs and are able to withstand the impacts of climate change"]],
+        exA: {"label": "Target 1", "text": "By 2030, ensure that all areas of high biodiversity importance are identified and brought under participatory, integrated and biodiversity-inclusive spatial planning and management processes, with effective and equitable management addressing key drivers of land-use and sea-use change, and with natural habitat loss brought close to zero.", "date": ["By 2030"]},
+        exB: {"label": "Infrastructure 7", "text": "New national road construction with climate-resilient designs to withstand the impacts of climate change"},
+        numDate: {"label": "Target 16", "text": "By 2030, reduce overconsumption and waste generation by at least 30% by promoting sustainable consumption choices.", "num": ["at least 30%"], "date": ["By 2030"]},
+        num: {"label": "Objective 2 (Adaptation)", "text": "Demarcate and protect 60% of major water sources in all major basins to strengthen water resilience", "num": ["60%"]},
+        captions: [["Extraction · Country X", "Country X: 6 policy documents, read in full."], ["Extraction · Country X", "Page by page; forewords and annexes set aside."], ["Extraction · Country X", "250 targets from Country X's documents, word for word."], ["Extraction · Country X", "Every figure, year and framework traced to its source."], ["Human step", "A reviewer keeps, edits or adds targets."], ["Analysis · Country X", "44 of Country X's 250 targets carry a number or a date."], ["Analysis · Country X", "Each target placed in a category of the selected lens."], ["Analysis · Country X", "23,353 target pairs: every target against every target in the other documents."], ["Analysis · Agent 1", "Each target broken into 5 parts before any comparison."], ["Analysis · Agent 2", "Each pair rated from the two targets' texts."], ["Synthesis · Country X", "Across Country X's policies, 54% of target pairs are aligned; 1% show potential misalignment."], ["Synthesis · Country X", "Aligned and potentially misaligned pairs grouped into recurring themes."], ["Human step", "Each AI explanation can be rated with a thumb and a note."], ["Level 2 · Finance · Country X", "216 of Country X's 250 targets align with at least one of 13 reviewed budget programmes."], ["Level 3 · Implementation · Country X", "242 of Country X's 250 targets align with at least one of 39 reported measures."]],
+        found: "“2030” found in the source text",
+        sourceCbd: "",
+        budgetFoot: "13 reviewed budget programmes (Biodiversity Expenditure Review)",
+        measuresFoot: "39 reported measures (Biennial Transparency Report)",
+        why: "Delivery & coordination",
+      },
+    },
+    // END countryx
+  };
+  var EXAMPLE = EXAMPLES[document.documentElement.getAttribute("data-example")] || EXAMPLES.mongolia;
+  var TXT = Object.assign({}, WORDS[LANG] || WORDS.en, EXAMPLE.words || {});
   function fmt(n) { return n.toLocaleString(LOCALE); }
   /** A share as the brief prints it: whole percent, "<1%" for a sliver. */
   function pctText(share) {
@@ -201,51 +295,33 @@
     return share > 0 && share < 0.005 ? "&lt;" + f(0.01) : f(share);
   }
 
-  // The documents, in the brief's order, with their target counts; the
-  // names come from WORDS.
-  var DOC_COUNTS = [15, 36, 16, 20, 15, 41, 27, 8];
+  var DOC_COUNTS = EXAMPLE.docCounts;
   var DOCS = DOC_COUNTS.map(function (n, i) { return [TXT.docs[i], n]; });
-  // Per target, in document order: measurable group (0 a number and a date,
-  // 1 a number, 2 a date, 3 neither), primary GLOBE category (index into
-  // GLOBE, 9 not classified), and whether it aligns with at least one
-  // reviewed budget programme / reported measure (1) or not (0).
-  var PER_TARGET = {
-    measure: ["333333333013333", "000033333333333333333333333333333333", "0000000000013333", "20022222222222223322", "333333333333333", "03333333333333133113313113313333333333333", "033333313333333303333303333", "33333333"],
-    globe: ["000000000602511", "202016601000513130000000000934411111", "2222223302201114", "15667220138113711441", "141500033000041", "19111240340439000000000000000000090939003", "050031013005010000201166011", "00615151"],
-    fin: ["111111111111111", "111111111111111111111111111111111111", "1111111111111111", "11111111111111111111", "111111111111111", "10011111011011111011101101000100000000000", "111111111111111111111111111", "11111111"],
-    imp: ["111111111111111", "111111111111111111111111111111111111", "1111111111111111", "11111111111111011111", "111111111111111", "11111111111110111111111111111011101111111", "111111111111111111111011111", "11111111"],
-  };
+  var PER_TARGET = EXAMPLE.perTarget;
   function countOnes(str) { return str.split("").filter(function (c) { return c === "1"; }).length; }
   var FINANCE = PER_TARGET.fin.map(countOnes);
   var IMPLEMENTATION = PER_TARGET.imp.map(countOnes);
-  var MEASURE = TXT.measure.map(function (name, i) { return [name, [22, 10, 16, 130][i]]; });
-  var GLOBE = TXT.globe.map(function (name, i) { return [name, [75, 38, 15, 15, 10, 8, 8, 2, 1, 6][i]]; });
+  var MEASURE = TXT.measure.map(function (name, i) { return [name, EXAMPLE.measure[i]]; });
+  var GLOBE = EXAMPLE.globe.map(function (n, i) { return [TXT.globe[i], n]; });
   var TONES = [
-    [TXT.tones[0], 8862, GREEN],
-    [TXT.tones[1], 3861, GREY],
-    [TXT.tones[2], 671, RED],
-    [TXT.tones[3], 10, NONE],
+    [TXT.tones[0], EXAMPLE.tones[0], GREEN],
+    [TXT.tones[1], EXAMPLE.tones[1], GREY],
+    [TXT.tones[2], EXAMPLE.tones[2], RED],
+    [TXT.tones[3], EXAMPLE.tones[3], NONE],
   ];
-  var THEMES_ALIGNED = TXT.themesAligned.map(function (name, i) { return [name, [2636, 2527, 2115, 1584][i]]; });
-  var THEMES_APART = TXT.themesApart.map(function (name, i) { return [name, [295, 150, 71, 155][i]]; });
-  // Every target pair's rating, in the order of the comparison triangle:
-  // for each pair of documents (first before second in DOCS), the first
-  // document's targets as rows and the second's as columns. h strong, m
-  // moderate, l partial, n no clear relationship, f potential misalignment.
-  // Read 24 September 2026 from Mongolia's gpt-5-4 run (13,404 pairs).
-  var RATINGS = "mmhhhhhmmmmmmmmmmhhfhhmmlmmlmmmmhmmmmmmmmmmmhmmmmmmmmhhhhhhmmhhmmmmmmmhhmlmmmmmmmmmmmmhhmhmhhhhmmhmmhmlmmmhhmmmhmmmmmmmmmmmmlhhhhhmmmmmlmmmmmmhmmmmhmfmmmmmmmmmmmhhhhhhmmmmmmmmmmmmmmffmmffmmmmmmmmmmhhhhhmmmmmmmmmmmmmmmlmmlfffmfmlflmmmmmmmfhhhhhlmmlmlmmmffffffffffffffflffmflffmhhhlllflllmmmmmmmmmmmmmmmmmmmhhhhhhmmmhmmmmmhmmhmhhmhhhhmfhhhhhmmfmfmmmmfmmmmmmmmmmmhhhmhmhmmmhhhhmmmmmlmmmmmmmmmmlmmmhmmmhhhhhhhmhhhmhmmhmmhhhhmhhmmmmmmmmmmmmmhmmmmmmmhmmmmmmmmhhmmmmmmmmmmmmmmmmmhmhmmmhmmhmmmmmmmmmmmmmmmhmmmmhhmhhhhhhmhfhhmhmmmmmmmhmmmmmmmmmmmmhmmfllllllfllhmmmmmhmmmmmmhlmmhmmmmmllllllmllmhhmmmmllllllmllhmmmmmflllmllhmlhmmmmmhlmlmmlhllmmmmmlmllllllmlllmmlmlfllllflmlllmmllmmmmllllmlmmhmmmffmmlmfmfllmmmmmmmmmmmmmmmmmhhmmmmmmmmllflmhmmmmmmmmmmlmmmmmmmmmmmmmmmmmmmmmhmmmmmmmmmlmfmmmhmmmhhmmmmmhmlmhmmlmmmmmmmfmmmmhmmmhmmmmmmmmmmmmmmhhmmmmmmmmmmmmhhmmmmmhmlmhmmlmmmmmmfffmmmhmlmmmmlmmmmmfmfmmmmmmmmmmmlfmmmmfffflmlmflmmmlmflmmlfffflffffllflflfflllmmmmmmmhmlmhmmlmmmmmhhhhmhhfhmmhmmmhhhhmhhhmhmhmhmmhmmlmhhmmhhhmmhhhhmmhmmmmmhmmhhmmmhmhmmmhmmlmmmmmhmmmmmmmhhmhhhmhhhhmhhhhmhhhhmmhhmmhhhhmmmhhmmmmmhhmmmmmhmmmmmmmhhhhmmhhmmmmmhhhmmmmhmmmhmmmmmhhmmlmmmfmmmmmmhhmhmmmmfmmmmmmhhmmmmmmfmmfmmmlmhhllflffffffmflhfllmhmmmmmmmhhmmmmhmhhmfhmmfmfmmmhmmmmmhmmffmmmmhmhhmmhmmmmhhmmmmmhmmhmmmmmhmmhmmmmmmmlmmmmmmhmhhmmmmmmmmmmmflmmmmmhmmfmfffmmflffmmmmhfffmffflflmmlllmmmmmmhhmmmmhmmhhmmmfmmhmhhmmmhhmlmmmmmmmhlmmmmmmmmmmmmmmmmmmmmmmmhhmmmmmmlmmmmmmlmlmmmlmmmllmfmfmmmlmfmfmmhmffmmmlllmlllmlmlmmmmmhmmfmfmfmmhmmfmmmmhfffmmhmlmmmmmmmmlmmmmmmmmmmmmfmmmmmfmfmmhhhmmmmmmmmmmmmlhmmmmmhmmmmmmhhhhmmhhhmmmmmmlmmmmlmmmhmhmmlmmmmhmmmmlmmhmfmmhhmhfmflllllmmlmmmmmmlmmmmmmmhmmmmmmmmhmmmmmmmmhhmmmmhmlmmmmmmlflllllmmmlflflfmfflfflfmffffflmffllllllllmllmlllmllflflfmmfllflmhlfllfmlllllllllllmlmmmmmmmmmmfmfmhfmmfmmhmhmffmmmmlmlmlmllmllmmmmmmmfmmlfmhmmffmmhmmmffmmmmlmlmlmllmlmmmmmmmmmmmlmmmllmlmmmlmmmlmlmlllmmlmmmfmmmmmfmmmfmfmfmffmffmfmlmlffmmfflfllllmmmmmmlmmmlhhhhhhhfmmmmmmmmmmmmmmmmlmmmhmhmhhhhmhmhmmmmmmmmllmlmlmmmmmmmmmmmmmmmmmmmmmmlmlmlhhhhhhhmmmmmmmmmmmmmmllmmmlhhhhhhhmmmmmmmfmmmmmmmmmlmmmhmmmmmmmmmmmfmmmmfllllllllmflmfmlhmmmmmfmlmlfllllllllffffflfhmffmffffflmmmllmmmlhhmhmhhmmmmmmmmmmmhhhmmmmhmmmmfmmmfmmmmmhhmhmhhhhmhhhmmfmmmmmfhmmmmmhmmmhhhmmmmhmhhhmhhhmhhhhhmhmmmmhmmmmmmhhmmmmmmmhmhhmmmmmmmmmmmmmmhmmmmhmmmmmmmmmhmhhhmmmmmmmmmmmmmhmmmmmmhhhmhmhmmhhmmhmmmmmmmmmmmmmmmmmmmhmmmhmmfhmmmmmmmmmmmmlmfmmmmmffffllffmmmmmmmmmhhmhmmmmhmmmmhmhhhhhmhhhhmhhmhhmhhmmmmmhhhhhhmmhhhhhhhhhhhmhhmmmfmmmmmmlmmmmhmmhhhhhhhhhhhmhhmmhmhhmmmhmmmmhhmmmmmmmmfmmmmmhhmmffmmllflfllmmmmmmfmmllflfmlmmmmmmlmmmlfmmllmhmmmmmmmmmflmmmmhmmmflllllfllllmmmlmmlmmmlllllllmmmmmfmmmlfmlllmmmmmmlmllllllmlmmmmmmlllmmlmlmllhmmmmmmmmmmmmmmmhhhhmmmmmmmmlmmmhmmmmlmmmlmlllllmmmmmmllllllmllmmmmmmhllllllhllmmmlllmllllllmllmmmmmmmllllllhllmmmmmmmllllllfllmmmmmmmllllllmllmmmmmmmllllllmllmmmmmmmllllllmlllmmlmlmllllllmlllmmmmmmmlllllmlllmmmmmlmmmmlmlmmlhmmhmmmmmmmmmlllmhhmmmmmmmmmmmmlhhhhllllllllllllmmmmmmmmmmmmmmmlhhhmmmmmmmmmmlmmhhhmmlmmmmlmmmllhmhmhmhhhmmhmhmmhhhhmmhmmmmmmmmmhhhhmmmmmmmhmmmmmmlmmmmmhhhmmmhmmmmmmmlmmmmmmhhmmmhhmmmmmmlhmmmmhhhmmmhhmmmmmmlmmmmmhhhhhmhmhmmhmmmmmhmmhhhhhmhmhmmhmmmmhhhmhhhhhhhhhmhhmmmmhhhmmhmmmmhmhmmmmmlmmmmmmmmmmmmhhmmhmmmmmmmmffffmmfffmmfmmlffmmmhhhhhmhhmmmhmmmmmmmmhhhhhmhhhmmhmmlmhhmmmhmmmmhmmmhhmmmmmhmmhhhhhmhhhmmhhmmmhhmmmhmmmmhmmmmmmmlmmmmmmmmmmmhmmmlmmlmmmmmmmmmmmmhmmmlmlmlmmmmmhmmmmmmhmlmhmmlmmmmmmmmlmmlmmlmmmmmmmmmmffffmlmmmlmmlmlmmmmmmmmmmmmhmlmmmmlmmmmmhhmmmmmhmlmhmmlmmmmmmmmmmhmhmmmhmmmmmmmmmmmmmfmhmlmmmmmmmmmmffmfmfmmmlmmmmmmmmmmmmmmmmmhmlhmmmmmmmmmmmmmmhmhmmmhmmmhmmmmmmmmmmmmmmlhmmlmmmmmmmmmmmmmmmmmmmlmmmmmmmmmmmmmmmmhmhmmmhhhmlmmmlmmmmmmlmllmmmmmmmmmmmmmmmhmmmmmmhhmmmmmmmmmmmhmmmmmhhhmmlmllmmmmmmmmlmmmmhmmmmmmmmmmmhmhmmhhhmmmhmhmhhhhmhmmmhhhhhmmmmmlmmmmmmmmmmmmmmmhmmlmmmmmmmmhlmhmmmmmmmmmmmhmmmmmhmmmmmhmhhmmhmmmmmmmmhmhhmfhmmfmfmmmhmhhmfhmmffmmmmhhmhhhmmmmmmmmmhmmmhmhhmhmhmmmhmffhhmmmhmhmmmmmhmmmhmmmmmmmmhmhhmmhmmmmmmmmmmmmmmhmmfmmmmmhmhmmmhmmmmmmmmhhmmmmmhhmmmmhhhhmmmmmhhmmmmmhhhmmmmmhhmmmmmhmmmhmhmmmhhmmmmmmmmmmmmmhhmmlmmmfmmhmmmhhhmlmmhmmmmmmmhhmmmmhmmhmmmmmhhmmmmmmmhmmmmmmmhhmmmmmmmmmmmmfhhmlmmffmmmmmfmhmmmmhmmmmmmmlmhhmmmmmmmmmmmmmhhmmmhmmmmlhhlmllhmhhmmmmmhhmmmmhhhhmmmmmmmmmmmhmmmmmlllmmmlllmmhhmmmmmmmmmmmmhhhmmlmmmmhhmmmhhhmlllmmmmlmmmhhhmmmmmhmmmmmmmhhhmmmhhhhmhmhhmlmmllmmmmfmlllmmffffmmmlmlffmmmllllmllllmllllllllmllflflmllllllhlmllfmlllllllllllmllmllmmmmfllmfmmflfflmhlmlfflmflllllllllmlllllmmmmlmflfmmfllflmmlhmffmmmllllmllllmlllllmmlmfmllfmmllfflfmlmllfmmmlllllllllmllmllmmlmflflfmfflfflfmfffffmmfllllllfllmllmllmmmmfmflfmfflfflfmlmfffmmllllllllmlmlllmmmmmmmlllfmmlmmfmhmmmlfflmlllllmllllmlmmmmmmmmmmmmfmmmmmfmhmmmmmmmmmmlmmmmmmlmllmmmmmmmflflfmffmffmhmmfmffmmmmllmmlmllmllllllmllflflfmmlllfllmlmlllmlllllllllllmllllllmllllflfmmfllflmmlmlllmlllllllllllmlllllmllmllllfmmfllflmhlflllmllllllmllllmlmmmlmmmmfmflfmmlllllmmlmmllmmmlllllllllmmmmmlmmlmmmllmmmlmllmmmmmmmllmmlllmmllllmlmlmmmmmmmlmllllllllmmmlmllllmllllmmllllmlllmlmlllmllllmmlmllmmmmmlllllllllmmllllmmmmmmmmmmmmfmfmmfmmfmmmmhhffmhmmlmmmmmmmmmmhmmmhmmmmmmmmmhmmlmmmmhhhhmhhmmmmmmmmmmlmmmmmmmmmmmmfmmhmmfmmmmhhmmmhmmlmmmmlmlmlmmmmhmmmmmhmmmmmlmlmmmmhhhmmhhmlmmmmmmlmlmmmmmhmmlmfmfmmfmmfmfmmhhffmmfmllmllmllmmmmmmhhmmmmmmmhhmhhmmmhmmmmmmmmmlmmmmmmmmlmmmmmmmmmmmmmhhmmhmmmmhmfmlmmmmlmmmmmmlmlmmmmhmmmmmmmmhhmhmfmhhmfmllmmmmlmmmmmmlmmmmmmhhmmmmmmmhhmmmmmmmhmmmlmmmmlmmmmmmmmmmmmhhhmmmmmmmhhmhmhmhhmmmmmmmmmlmmmmmmmlmmlmmmmmmlllllllllllllllmllllmmlmlllllmmmmlmmlmmmmmmmmmmmlmmmmmmmmmlmmmmmmmlmmlmmmmllmlmmmhlmmmmmmlmllmmmlmmllmlmmmllmmlmhlllllllllllhlllllllllllllmlllllllllllllllmmmmmmmmmmmmmllmmlmllmmmmmmllmmlmmlllllmmmllmllmmmmlmmmmmmlmlllmmlhhmmmmmmmllmlllmlllllllllmllllllmlllllmmlmlllllllllllllllmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmhmmmmmmmmmmmmmmmmhmhmmmmmmmmmmmmmmmhmmmmmlmmmmmmmmmlmmmmmmmmmlhhhhmhmhmmllmllmlhlmmlmmlmlhhhmmmlhmhmmmmmmmmlmmmmmmmmmmmllmlmlhhhhmhmlmlmmlmmlmmhhhmmmmhmhmmmmmmmmmmmmhhmmlhmmmmmmmmmmmfmmmlmmmmmmhmmlhhmmlmhhmhmmmmmmfmmmmmhhmmmmmmmmmlmmmmmlmlmmmmmmmmmmmlmmmmmmlmlmmmmmhmmmmmmmmmmmlmmmmlmlmlmmmmmmmfmmmmmffmmlhhhhlhmhlmmmmlmmlmmmmmmhmmlhhhhlmmhmmlmmmlmlmmmmlmhlmmhhhhmhhhmmmmmmlmlhlmmlmmlmlhhhhlhmhlmmmmmmmlmlmmmmhmhhmmmmmmlmmmmmmmmmmmlmmlmmmmlmmmlmmlmmmmmmmmllmlmmmmmmmlmmmlmlllmllllllllmlmmlmmmmlmmlllllmlhhhhhhhmmmmmmmmmmlmmlmlllmlhhmmmhmmmlmmmmllllfllllllllmhmmmmmmmlmmlfflllmmlllllllhhhhhhhmmmmmlmllmmmmmllmlmlhhhhhhhmmmmmmmmmmmmmlllllmlmmmmmmmhhhhhhmlmmlmllllllllmfmmmmlhmfhhmmllllmmmmlmlmlmlmmmmmhhmmmmflfmlmmllllmllmllmmlmhhmhhmmllllmmlllllmlmmmmmmmhmhhhhmllmmmlmlmlllmlllllllllmlmlmllllmmmllllmmmmlmmmmmmlmmlmlmmlmmmmmmlmmmmlmmmmmmlmmlmmmmmmlllllllmmmllmlmlllllllmlllmmmmmmlmmmmmlmmmmmlmmmmmmmmmmmmmmlmmmmmmmmmmmmmmmmmmmlmmmlmmllmllllllmlmlllmllmmlmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmhmmmmhmmhmmhmmmmmhhhhhmmhhmhmmmmhhmhmmmmhhhhmhhmmmmmmmmmmmmmmmmmmfmfmmmlhmmmmhmlhmmhmhmmhmmmmmmlhhmhhmmmmmmmmmmmmmmmmmmlmmmmmmmmmmmmmmmmmmmmmmmfmfmmmmmmmmmmmmmhmmhhmhmmmmhhmhmlmmmmmmmlmfmmmmmlmlmmmmmlmmmmmmmlllmmmmlmmmmmmmmlmmmmmmmlmmllmmlmmmmmhmmmmmmmmmmlmmmmmmmmmmmmhmmmhmmhhmmfmfflmmmmmlmmmlmmmmmfffflmmmflmmmflfmmmlmmmmlmmmmllmmmlmmmmlmmmmlmmlmmlmmmlmmmmlmmmllmmlmmlmmmlmmmmlmmmmmhmmmmlmmhlmmmmlffffffflfllflllffmmlmlmllmmmmmlmmmlmmmmlffffllmmmlmmmmlmlmllmllllmmlmllmmmlmmmllmmlllhmmmmlmmhlmmmmlmmmmlmmmmllmlllmmmmlmmmmmmmmmmmhmmmmmhmmmmmmmmhmmmmmmmmmhmmmmmmmmmmmmmmmmmlmmmmhmmmmmmmmmmmhmmmmmhhmmmmmmmmmmmlmlmmmmffmmmmmfhmmllmmlllllmmllllmlmmmmllmmlllllmlmmmllllmmllllmmmmmmlllmlllllmlmlflmflllllllllmmllllmmmllllmlmmfflmfmmmhmmlmmllllllllllllllmmlllllllllllmlmmmmlmmmmmmmmllhhmmmmmhmmmmmhmhmmmmmmmmmmmmmmhhlmlmmmmllmmmhhhmmmmmhhmmmmhmmlllllmmllmllllmmlmllmmmlmmllllmmlmllmlllmlmmmmmmmmmmfmfmmflllllmmmhfflmhmlmmmmlmllllllllllmlllllllllllllllllllllllllllmlllllllllllllllllllmllllllllllllllllllmllllllmlllllllmflllllllmllllllllllllllmllllllllllllllmllllllllmllllllllmllllllmlllmmlllllllllllllmlllllllllllmllllllllllllllllllllllllllllmlllllllmllllmllllllllmllllllllmlmmlmmmmmmmmmlmmmlmlllmmhhhmmmmmlmmmmmmllllllllllllllllllllllllllllllllllllllmllllllllllmlllllllllllllllmlllllllllllmmllllllllllmlllllflflmfllfllmlmfffllllllllllllmmmmmmmmmmmlllmmmlmlmlmmlmmlllmmllmmmllmmmlllmlmmmmmmlmlmmlmmlmmmmmlmlmmmmlllmlllllmlllllllmllmlllmllllllllmmllllllmlllllllmllmmlmmlmllllmmmlmlllmmlmlllllllllllllllmmmlmllmmmllmmlllllllllllllfmlllllmlfmmmmmmmmlmlmlllllmllllllmlllllllllllllllllllmmllllllmllllllllllllllllllmlllmlllmllllllllllllllllllmmlllllmllllllllllllllmllllflllllllllllllllllllllflfllmmllmlllmlllllllllllllllllllllllllllfmmmmmmmmlmlmllllllllllllllllllllllllllllllllmlllmlnlmllllllllllllllllllmmlllllllmmmmmmmlmlmmllmlllmmmmmmlhmmmmmmmmmmmmmmmmmmmmmmmmmlmmmmmmmmmmmlmmlmmmmmmmllmmlmmmlllmmmlmllmmmmmmlmmmllmlmmmmlmmmmlmlmmmmmmmmmmlmmmmmlffmmmmllmlmmmmmlmmlmmmlllllmmmllmlmmmmmlffllmlllmllmmlllmfmmmmmlmllmmmlllllmmmlmmmmmmmmmmmmmhmmmmmmhhmmlmmmmmmmlmmmmmmmhmhhmfhmmmmfmmmhmhhmmhmmmmmmmmhmhhmfhmmfffmmmhmhmmmhmmmmmmmmmmhmmmmmmmmmmmlhmhmmmmmlmmmhhmhhhhmmhhhmmmmmmmmmhmmhmmhhhhmmhmhhmmhmmmmmmmmhmmmmmhmmllllmmmmmlllmmlmmmmllhhhhmmhmmmmmhhmmmhmmmmmmmmmmlmmhmmmmmmmmmmmmmmmmllllllllmmllhmhmmmmmmmmmmmmhmhmmmhmmmmmmmmhhhmmmmmmmmmmmmhhhmmmmmmmmmmmmhhhmmmmmmmmmmmmmlmmmmmmmmfmfmfmmffffmfmmmmffmmmmlfmmmmllmllmmmmmllflflfmmflfflfmlmfffmmflllllllllmllmllfmmmflfffffffffffmfffffmmfflllllfllmlmmlmmmmmflflfmmflfflfmlmlffmmmllllmllllmmmmllmmmmlllllmmllllllmlmllllmllllllllmlmmmmmhmhhmfmlmfmhlmffmmmmmmmfmmmmmmmmmmmmmmlmmmmmmmflflfmmlllfmmhmmlffmmmlllllmlllmmmmmmmhmmfmfmfhhfmffmmhmhmffmmmmmmmmmmmmmmmmmmmmmmfmlmfmmlmfflmmmmmllmmmmmlmmlmmmllllllllllllllllllllllmmlllflllllllllllllmmmmmmhmmmmmmmmhmlmmmmmmmhmhmlmmmlmlmmmmlmmhmmmmhmhmmmmfhhmmmmmmhmhmmmmmmmmmmmmmmmmmmmlmmmmmmmmmlmmlmmfmlmlmmmmmmmmlmmmmmmlmmmmmmmmmmlmmmlmmlmllmmmmmmllmlmmmmmmmlmhmmmmmmmmhmmmlmlmmllllllmmlllllmmlllmlllhlmmmmmmmmmmfmflfmmfmffmmmmmmffmmmmmmmmmmmmmllmmmmmmmlmlmfmmlllllmmlmmllmmmmllmmlmlmmlmmmmmmmmmmlmlhmlmmllmmlmmmlmmmllllmlmmmmmmmmmmmmmlmllmmmmllllmmlmmmlmmmmlllmlmmmmlmmmlmmmmlmmmlmmllllllmlmlllmlmllllllllmhhhmmmmhhhhmmhmmfmmmmmhhmmmhhhhmmlhmhhhmmmmfhmmmmhhhhmhhmmmmmhmhmmfmmmfmmmmmhhmmlmmmmmmmmmmmmmmmmfmmmmmmhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlmmmmmmlmmmmmmmmmmmhmmhhmmmlhhhmmmmhmmmmmmmmlhmmmmmmmmmhmmmmmmhlhhmhmhhmhhhhhmmmmmmmmmmmlmhmmmmmmmmmmmmmhmmhmmmmmhmlmhllllmlllmmmmlmmmmlmlllllhllmmlmmmmmmmlmmmmmllhmmmmmmhhhmmmhmmmmhmmhhhmmmmmmmmmlmmmmlmmmlmmmmmmmmmmmmmmlmllmmmmlllmmmmmmmmmmmmlllllllllllllllllllmlmmlllllmmmmmmlmmmmmmmmmmmmmmhmmmmmmmmmmmmmmmmmmmmmlmmmmmmhmhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlmmmmmmmmmmmmmmlmmmmmhhhhhmhhhhhhhmhhmhhhhhhmmhhmmmmmmmmmmmmmmmmmmmmmmhhmhmhmmhmhhmmmmhhmhmhmlmmmmmmmlmmmmmlmhhhhhmhhmmmmmmmmmmmmmmmmllllllllmhmmmmmmmhhmhhmmmhhmhhmmmmhmmmmhmmmmmmmmmmmmmmmmmmmmmmmmmmmmfmmmmmmmlmmmmmmmmmmmmmmmlmlmmmmmmmmmmmlmmmmmmmmmllmmmmllmmllmmfllllllmllflflfmmflfflfmlmlffmmllllllllllmllmmlmmmllmflfmmflmfmmhmhmfflmmlllllllllmlmlmmmmmmllllmmmlmmflmmmmlmlllmmllllllmlmlmllmmmmlmmmmmmmmmmfmhmmhmmfmmmmlmlmllllmlllllmlllflflfmmlmlfllhlmllfmlllllllllllmllmmlmmmlmllllmmlmllmmmmmlllllmllmmmllllmlllmmmlmmmlmlmmmlmlmmmmmmmmmlmmllmmmmlllmlmmmmmmmmlmmmmmmmlmflmmmhmmfmmmmllmlmlllmmmhmmmhmmmmmhmmmmmmfmmmmhhmmmhhmlmmmmmmmmmmmmmhmmmmmmmhhhhmhfmhhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmhhmmmfmmmmmlllmmmmlmmmmmmmlmmllmmlmlllllllmllllllmllllllmllmlllllmmmlllmlmmlmmlmllmmlllmllmmmmllmmllmlmmlllmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmlmmlmmmmmmmmmmmmmmmmmmmmhmhmmmmmmhmmfmmmfmmmmmhhmmmmhmmmmlmlhmmmmmmmhmmhmmmmmlmmllmllmmmlllmllmmmmmmmmmmlmmlllllmlmmmmmmmmmmmmmfmmmlhhhhhhhhhmlmmmlmmhmmmlmmmmlmmmlmmlmmmmmmmlmmmlmmlmmmmlmmmlmmllmmmmlmmlmllmmlmmmllfflllllllhhhhhhhmmlmmlmfmmlmmlllllmlhhmhmhhmmmmmmmmmmlmmlmlmlmlmmmmmmmhhmhhmfffmlmmlllllmlmmmmmmmhhhhhmmllllmmmlmllmmllllllllmmlmmmlmmlmmmlmllmmmmllllmmmlmllmlmmlmhhmhhmmmmmmmmmmmhhhhmmmmhhhhmhhlmmmmmmmmmmmmmmmmhmhhhhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmhmmmmmmmmmmmmllmlmmmllmmmmmmmmmlllllmlmmlmmmmmmmmmmmmlmlllnnllnlllllllllllmlmmlllllllllllllllllllmlmmmmmhlllllllllllllllmlmlmlmmmmmmmlllllllllllllmmlllmlmmllmmlllllllllllnlllllllllmmmlmhllllllllllllllmmmmlmmhmmmmmlllmlmllllmlllmmlmlmmmmhmmhmlmlllllllllllmmlmlmlmmmmmhmllllmllllllmllmlmlllmmmmmmlllllfllllllllllllfllmmlmmmffflllllllllllmmlmlmmmllllllllllfflllllflfmfmlmmmmlmmmfflllllllllnlllmlmlmlmlmmmmlllllfflllllflfffffffhmmmmmfffllmmlllmmllmmmmmmmhmmmmmmmlllmmlllllmlmmmmmmmhmmhhhmmmmlfllllllllfmmmfmlmmlmmmfflllllllllllllllllllmmmmmmllllllllllllllmllllllhmlmmmfflllfflllllflffflfllmfmffmfffflllllllllllllllllmmlmmmllllllmlllllmlfllllmlhmmmmmfllflhmmmmmmmmmmfmmmmmhmhhmmmlmmllllllllllllllllmmlmmmlllllmmlmlllmlhhhhhhhmmmmmlmmmmmlllllllllmmmmmmmmmlllllllllfflllllllfflmfffmllmllfflllfflllllflfffmfflllllllfffllmmlllllmlmllmllmmmmmmmlllmllllllllllmmmmmmmmlllmmllllllllllllllmmlmmmmmmlmmmlflmlllllllllllllllllmlllmmllllllnllllnllllllllllllllllllllllllllnlllllllllmllllllllllllllllllllllllllmlllmllllllllllllllllllllllmllllmlllllllllllnlllllllllmllllllllllllllllllllllllllmmmlmmlllllllllllllllllllllmlmllmlllllllllllllllllllllllmllmlllllmmmmmmmmllllllllllllllllllmmmmlmllmllmlllllllllllllmmmmmmlmmmlmmlllllllmlmlmlllmllflllllllmllmllllffllllllmmlllllfffflfflmmmmmmmmmmmmmmmllfllllllllllmlmflfmlmlmllfffllllllmlmlmlmfmmmmmmmmmmmmmllllmlllmmmmmmmhmlfmlllllffllmllflfflllllmmllmlllmmlmmllmlmmlmmmlllllmlllllllllllllllmllllllllllllllllllllllllllllllllllllllllllllllllllmhmmhmmhmhhmhmhhlhmmmmmmlhmmmmmmlllmmmmmlhmmmmmmlmmlllmllhmhhmmhlmlmmmmmhmhhhmhhhmmmmmmmmmmmmmhmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmllfmmmmmlmmmmmmhlmmmmlmmmmmmmmmmmmmhmmhmllmmmmmmmmmmmmmhmhhmmmmmlmmmmmmmlmmmmmmmlmmmmmml";
+  var THEMES_ALIGNED = EXAMPLE.themesAligned.map(function (n, i) { return [TXT.themesAligned[i], n]; });
+  var THEMES_APART = EXAMPLE.themesApart.map(function (n, i) { return [TXT.themesApart[i], n]; });
+  var RATINGS = EXAMPLE.ratings;
   var PARTS = TXT.parts;
-  // The worked example's two targets and one real target per measurable
+  // The worked example's two targets, and one real target per measurable
   // group; the marked phrases are the ones the analysis recorded as a
   // number or a date.
-  var EX_NBSAP = { doc: 3, label: TXT.nbsap.label, text: TXT.nbsap.text };
-  var EX_NDC = { doc: 1, label: TXT.ndc.label, text: TXT.ndc.text };
-  var MEASURE_EX = [
-    { doc: 3, label: TXT.restore.label, text: TXT.restore.text, num: TXT.restore.num, date: TXT.restore.date },
-    { doc: 5, label: TXT.wheat.label, text: TXT.wheat.text, num: TXT.wheat.num, date: [] },
-    { doc: 3, label: TXT.nbsap.label, text: TXT.nbsap.text, num: [], date: TXT.nbsap.date },
-    { doc: 1, label: TXT.ndc.label, text: TXT.ndc.text, num: [], date: [] },
-  ];
+  function exampleTarget(at, words) {
+    return { doc: at[0], i: at[1], label: words.label, text: words.text, num: words.num || [], date: words.date || [] };
+  }
+  var EX_A = exampleTarget(EXAMPLE.exA, TXT.exA);
+  var EX_B = exampleTarget(EXAMPLE.exB, TXT.exB);
+  var MEASURE_EX = EXAMPLE.measureEx.map(function (m) { return exampleTarget([m[0], -1], TXT[m[1]]); });
 
   var CAPTIONS = TXT.captions;
 
@@ -270,25 +346,38 @@
         globe: +PER_TARGET.globe[di][i],
         fin: PER_TARGET.fin[di][i] === "1",
         imp: PER_TARGET.imp[di][i] === "1",
-        // The worked example: NBSAP Target 1 and NDC "Water resources 2".
-        ex: (di === 3 && i === 0) || (di === 1 && i === 9),
+        // The worked example's two targets.
+        ex: (di === EX_A.doc && i === EX_A.i) || (di === EX_B.doc && i === EX_B.i),
       });
     }
   });
 
   var pairs = [];
   TONES.forEach(function (tone, ti) {
-    for (var n = 0; n < tone[1]; n++) pairs.push({ tone: ti, theme: -1 });
+    for (var n = 0; n < tone[1]; n++) pairs.push({ tone: ti, band: 0, theme: -1 });
   });
+  // The recurring themes' dots (band 1 aligned, 2 potential misalignment):
+  // one per target pair a theme counts. Aligned themes may count the same
+  // pair, so their dots can outnumber the aligned pairs; the extra dots are
+  // taken from the pairs the themes leave out (partial, then no clear
+  // relationship).
   (function () {
-    var k = 0;
-    THEMES_ALIGNED.forEach(function (g, gi) {
-      for (var n = 0; n < g[1]; n++, k++) pairs[k].theme = gi;
-    });
-    k = TONES[0][1] + TONES[1][1];
-    THEMES_APART.forEach(function (g, gi) {
-      for (var n = 0; n < g[1]; n++, k++) pairs[k].theme = gi;
-    });
+    var byTone = [[], [], [], []];
+    pairs.forEach(function (p, pi) { byTone[p.tone].push(pi); });
+    var spare = byTone[1].concat(byTone[3]), s = 0;
+    function fill(groups, own, band) {
+      var k = 0;
+      groups.forEach(function (g, gi) {
+        for (var n = 0; n < g[1]; n++) {
+          var pi = k < own.length ? own[k++] : spare[s++];
+          if (pi === undefined) return;
+          pairs[pi].band = band;
+          pairs[pi].theme = gi;
+        }
+      });
+    }
+    fill(THEMES_ALIGNED, byTone[0], 1);
+    fill(THEMES_APART, byTone[2], 2);
   })();
   // A fixed scatter order for the unsorted field, and the two targets each
   // pair springs from in the compare scene.
@@ -324,8 +413,8 @@
   var cellBlock = new Uint8Array(RATINGS.length);
   var cellR = new Uint8Array(RATINGS.length);
   var cellC = new Uint8Array(RATINGS.length);
-  // The example target's cells (NBSAP 1: its row and its column) and the
-  // example pair's cell (NDC 4 against NBSAP 1).
+  // The first example target's cells (its row and its column) and the
+  // example pair's cell, whichever of its two documents comes first.
   var exCell = new Uint8Array(RATINGS.length);
   var EX_PAIR = -1;
   BLOCKS.forEach(function (blk, bi) {
@@ -334,8 +423,9 @@
       for (var c = 0; c < cols; c++) {
         var ci = blk.start + r * cols + c;
         cellBlock[ci] = bi; cellR[ci] = r; cellC[ci] = c;
-        if ((blk.i === EX_NBSAP.doc && r === 0) || (blk.j === EX_NBSAP.doc && c === 0)) exCell[ci] = 1;
-        if (blk.i === EX_NDC.doc && blk.j === EX_NBSAP.doc && r === 9 && c === 0) EX_PAIR = ci;
+        if ((blk.i === EX_A.doc && r === EX_A.i) || (blk.j === EX_A.doc && c === EX_A.i)) exCell[ci] = 1;
+        if ((blk.i === EX_A.doc && blk.j === EX_B.doc && r === EX_A.i && c === EX_B.i) ||
+            (blk.i === EX_B.doc && blk.j === EX_A.doc && r === EX_B.i && c === EX_A.i)) EX_PAIR = ci;
       }
     }
   });
@@ -393,7 +483,9 @@
   function docColumns(b, compact) {
     var cols = [];
     var colW = b.w / DOCS.length;
-    var perRow = 5;
+    // Five targets a row; more where the largest document would run past
+    // nine rows.
+    var perRow = Math.max(5, Math.ceil(Math.max.apply(null, DOC_COUNTS) / 9));
     var pitch = compact ? Math.min(7, (colW - 12) / 8) : Math.min(15, (colW - 18) / perRow);
     DOCS.forEach(function (d, di) {
       cols.push({ x: b.x + di * colW + 6, y: b.y + (compact ? 22 : 72), w: colW - 12, pitch: pitch, perRow: compact ? 8 : perRow });
@@ -462,13 +554,24 @@
     var out = [], x = b.x, y = b.y + 64, rowH = 0;
     groups.forEach(function (g) {
       var n = g[1];
-      var cols = Math.max(3, Math.ceil(Math.sqrt(n * 1.8)));
+      var cols = Math.min(o.maxCols || Infinity, Math.max(3, Math.ceil(Math.sqrt(n * 1.8))));
       var w = Math.max(cols * pitch, minW), h = Math.ceil(n / cols) * pitch;
       if (x + w > b.x + b.w && x > b.x) { x = b.x; y += rowH + below + 78; rowH = 0; }
       out.push({ x: x, y: y, cols: cols, pitch: pitch, w: w, h: h, name: g[0], n: n });
       x += w + gap; rowH = Math.max(rowH, h);
     });
     return out;
+  }
+
+  /** Step 6's four groups side by side, each wide enough for its card;
+   *  where they do not fit in one row, four equal columns, the largest
+   *  group running taller, so every card stays above the controls. */
+  function measureClusters(b) {
+    var o = { minW: 176, gap: 22, below: 150 };
+    var cl = clusters(MEASURE, b, 13, o);
+    if (cl[cl.length - 1].y === cl[0].y) return cl;
+    var colW = (b.w - (MEASURE.length - 1) * o.gap) / MEASURE.length - 0.5;
+    return clusters(MEASURE, b, 13, { minW: colW, gap: o.gap, below: o.below, maxCols: Math.floor(colW / 13) });
   }
 
   function esc(text) {
@@ -535,16 +638,16 @@
       var tallest = Math.max.apply(null, DOCS.map(function (d) { return Math.ceil(d[1] / cols[0].perRow); }));
       var below = cols[0].y + tallest * cols[0].pitch + 44;
       if (k === 2 && showEx) {
-        labs.push(label(b.x, below, '<div class="quotes">' + '<div class="qcard">' + quote(EX_NBSAP) + "</div>" + '<div class="qcard">' + quote(EX_NDC) + "</div></div>", "sl-cards", Math.min(b.w, 760)));
+        labs.push(label(b.x, below, '<div class="quotes">' + '<div class="qcard">' + quote(EX_A) + "</div>" + '<div class="qcard">' + quote(EX_B) + "</div></div>", "sl-cards", Math.min(b.w, 760)));
       }
       if (k === 3) {
         var src = MEASURE_EX[2];
         labs.push(label(b.x, below, '<div class="qcard qcard-check">' + quote(src, marked(src)) +
           '<p class="q-check"><span aria-hidden="true">✓</span> ' + TXT.found + '</p>' +
-          '<p class="q-note">' + TXT.sourceCbd + '</p></div>', "sl-cards", Math.min(b.w, 420)));
+          (TXT.sourceCbd ? '<p class="q-note">' + TXT.sourceCbd + "</p>" : "") + "</div>", "sl-cards", Math.min(b.w, 420)));
       }
       if (k === 13 || k === 14) {
-        var n = k === 13 ? 28 : 39;
+        var n = k === 13 ? EXAMPLE.budget : EXAMPLE.measures;
         var html = "";
         for (var q = 0; q < n; q++) html += '<i style="background:' + (k === 13 ? BLUE : GREEN) + '"></i>';
         labs.push(label(b.x, b.y + b.h - 34, '<span class="squares">' + html + "</span> " + (k === 13 ? TXT.budgetFoot : TXT.measuresFoot), "sl-foot"));
@@ -552,7 +655,7 @@
     } else if (k === 5 || k === 6) {
       var groups = k === 5 ? MEASURE : GLOBE;
       var key = k === 5 ? "measure" : "globe";
-      var cl = k === 5 ? clusters(groups, b, 13, { minW: 176, gap: 22, below: 150 }) : clusters(groups, b, 12);
+      var cl = k === 5 ? measureClusters(b) : clusters(groups, b, 12);
       var seen = groups.map(function () { return 0; });
       targets.forEach(function (t, ti) {
         var g = t[key], c = cl[g], n = seen[g]++;
@@ -564,8 +667,9 @@
       });
       cl.forEach(function (c, gi) {
         labs.push(label(c.x, c.y - 8, '<span class="nm"><span class="n">' + c.n + "</span> " + c.name + "</span>", "sl-cluster sl-up", c.w));
-        // One real target of the group, its number and date marked.
-        if (k === 5) labs.push(label(c.x, c.y + c.h + 16, '<div class="qcard qcard-small">' + quote(MEASURE_EX[gi], marked(MEASURE_EX[gi])) + "</div>", "sl-cards", c.w));
+        // One real target of the group, its number and date marked, where
+        // its column is wide enough to read it.
+        if (k === 5 && c.w >= 120) labs.push(label(c.x, c.y + c.h + 16, '<div class="qcard qcard-small">' + quote(MEASURE_EX[gi], marked(MEASURE_EX[gi])) + "</div>", "sl-cards", c.w));
       });
     } else if (k <= 9) {
       // The comparison triangle: each target on the diagonal, its pairs to
@@ -614,15 +718,17 @@
       var under = MT.y0 + MT.side + 16;
       if (k === 7) {
         // A document's own square stays empty: the note sits in the largest.
-        var big = 5, sq = DOCS[big][1] * MT.pitch;
+        var big = DOC_COUNTS.indexOf(Math.max.apply(null, DOC_COUNTS)), sq = DOCS[big][1] * MT.pitch;
         labs.push(label(MT.x0 + MT.off[big] + sq * 0.55, MT.y0 + MT.off[big] + sq * 0.74, TXT.sameDoc, "sl-note sl-note-r", 150));
-        // One block of pairs, outlined: the targets of two documents, row by column.
-        var bx = MT.x0 + MT.off[EX_NBSAP.doc], by = MT.y0 + MT.off[EX_NDC.doc];
-        var bw = DOCS[EX_NBSAP.doc][1] * MT.pitch, bh = DOCS[EX_NDC.doc][1] * MT.pitch;
+        // One block of pairs, outlined: the targets of the example's two
+        // documents, the earlier one's as rows, the later one's as columns.
+        var rowDoc = Math.min(EX_A.doc, EX_B.doc), colDoc = Math.max(EX_A.doc, EX_B.doc);
+        var bx = MT.x0 + MT.off[colDoc], by = MT.y0 + MT.off[rowDoc];
+        var bw = DOCS[colDoc][1] * MT.pitch, bh = DOCS[rowDoc][1] * MT.pitch;
         outlines.push({ x: bx - 2, y: by - 2, w: bw + 4, h: bh + 4 });
-        labs.push(label(bx + bw + 8, by + bh * 0.72, TXT.block(DOCS[EX_NDC.doc][1], DOCS[EX_NBSAP.doc][1], DOCS[EX_NDC.doc][1] * DOCS[EX_NBSAP.doc][1]), "sl-callout sl-callout-mid"));
+        labs.push(label(bx + bw + 8, by + bh * 0.72, TXT.block(DOCS[rowDoc][1], DOCS[colDoc][1], DOCS[rowDoc][1] * DOCS[colDoc][1]), "sl-callout sl-callout-mid"));
         var key = '<span class="keyline"><span class="key" style="background:' + LINE_DARK + '"></span>' + TXT.eachDot + '</span>';
-        if (showEx) key += '<span class="keyline"><span class="key" style="background:' + BLUE + '"></span>' + TXT.oneTarget(158, DOCS[EX_NBSAP.doc][0], EX_NBSAP.label) + '</span>';
+        if (showEx) key += '<span class="keyline"><span class="key" style="background:' + BLUE + '"></span>' + TXT.oneTarget(targets.length - DOCS[EX_A.doc][1], DOCS[EX_A.doc][0], EX_A.label) + '</span>';
         labs.push(label(MT.x0 - 150, under, key, "sl-legend sl-legend-small sl-keys"));
       }
       if (k === 8) {
@@ -634,8 +740,8 @@
         }).join("");
         var cx = b.x + b.w / 2, cy = MT.y0 + MT.side / 2;
         labs.push(label(cx, cy, '<div class="parts2">' +
-          '<div class="pcard"><p class="q-src">' + DOCS[EX_NBSAP.doc][0] + " · <b>" + EX_NBSAP.label + "</b></p><dl>" + rows + "</dl></div>" +
-          '<div class="pcard"><p class="q-src">' + DOCS[EX_NDC.doc][0] + " · <b>" + EX_NDC.label + "</b></p><dl>" + rowsB + "</dl></div></div>", "sl-center"));
+          '<div class="pcard"><p class="q-src">' + DOCS[EX_A.doc][0] + " · <b>" + EX_A.label + "</b></p><dl>" + rows + "</dl></div>" +
+          '<div class="pcard"><p class="q-src">' + DOCS[EX_B.doc][0] + " · <b>" + EX_B.label + "</b></p><dl>" + rowsB + "</dl></div></div>", "sl-center"));
       }
       if (k === 9) {
         var row9 = LEVELS.map(function (lv) {
@@ -669,10 +775,10 @@
         var gr = fieldGroups(THEMES_APART.map(function (t) { return t[1]; }), lower);
         var sa = [0, 0, 0, 0], sr = [0, 0, 0, 0];
         pairs.forEach(function (p, pi) {
-          if (p.tone === 0) {
+          if (p.band === 1) {
             var pos = fieldPos(ga[p.theme], sa[p.theme]++, upper);
             place(P1, pi, pos[0], pos[1], ga[p.theme].pitch * 0.34, 1, p.theme === 3 ? GREEN_LIGHT : GREEN);
-          } else if (p.tone === 2) {
+          } else if (p.band === 2) {
             var pos2 = fieldPos(gr[p.theme], sr[p.theme]++, lower);
             place(P1, pi, pos2[0], pos2[1], gr[p.theme].pitch * 0.34, 1, p.theme === 3 ? RED_LIGHT : RED);
           } else {
