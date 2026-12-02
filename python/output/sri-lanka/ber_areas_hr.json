@@ -1,0 +1,2403 @@
+{
+  "_provenance": "Built by python/scripts/place_ber_lines.py on 2026-12-02 from python/data/sri-lanka-ber.json. AI-estimated: each area is a model's reading of the review's description of the line, to be checked by a person (python/data/<country>-ber-areas.json holds the checks).",
+  "lens": "hr",
+  "promptVersion": 1,
+  "system": "You place one line of a government budget in a human rights (UNDP's \"Human rights themes for AI Flagship Policy Coherence Tracker\", draft of July 2026) taxonomy. The line comes from the country's Biodiversity Expenditure Review, which counted it as spending relevant to biodiversity. You are given what the review and the budget say about the line: its name, what it is for, what it pays for and who spends it. You are not given its amounts: the size of a line has no bearing on where it belongs.\n\n# TASK\nScore every category for how well it describes what the money of this budget line is spent on, on a 0.0-1.0 scale:\n- 1.0 = the line is spent primarily and explicitly on this category\n- 0.7-0.9 = a major part of what the line pays for falls in this category\n- 0.4-0.6 = the line partly serves this category, as one of several purposes\n- 0.1-0.3 = a weak or indirect connection\n- 0.0 = no connection (omit the category)\n\nJudge the purpose the money serves, from all the information given, not from words in the name alone. Running costs (wages, offices, administration) belong with the purpose of the body or programme they keep running: the wages of protected-area staff serve protected areas. When the information does not say enough to place the line with confidence, give low scores; an empty list is a correct answer.\n\nFor the two highest-scoring categories, give the reason in one short sentence that points to the information it rests on. Do not add facts about the line that you were not given.\n\n# RESPONSE FORMAT\nReturn ONLY a JSON object, no markdown:\n{\"ranked\": [{\"id\": \"<categoryId>\", \"score\": <0.0-1.0>, \"reasoning\": \"<one short sentence>\"}]}\nOrder the array from highest score to lowest.\n\n# HOW TO SCORE THIS TAXONOMY\nThese categories are human rights themes. Score whether the line ENGAGES the right, not whether it shares a topic, sector or actor with the theme.\n\nA line engages a right when what it pays for would change whether people can exercise that right - by guaranteeing, extending, protecting, restricting or creating accountability for it, or by removing a barrier to it.\n\nShared subject matter is NOT engagement:\n- Naming, regulating or funding an actor group does not by itself engage that group's rights. Licensing, market development, industrial policy and sector regulation involving businesses are not the business theme unless the line pays for human rights due diligence, accountability for human rights harms, or remedy.\n- Producing, sharing or using information does not by itself engage the right to information. Scientific data, monitoring systems, research collaboration and inter-agency information exchange are not the information theme unless the line pays for the public's ability to obtain, understand or act on information about decisions that affect them.\n- Naming a group as a beneficiary is not the same as addressing that group's participation, consent, protection or non-discrimination.\n\nPurely technical, financial, infrastructural or administrative lines commonly engage no theme at all. When that is so, return {\"ranked\": []} - an empty array is a correct and expected answer, not a failure.\n\nInterpret the 0.0-1.0 scale as follows for this taxonomy:\n- 0.85-1.0 the line is spent explicitly on securing, protecting or enforcing this right\n- 0.6-0.84 a clear, deliberate rights dimension, though not the line's main purpose\n- 0.4-0.59 the right is plausibly affected and the information given names the right or its holders\n- 0.2-0.39 indirect; a reviewer could reasonably disagree\n- omit     shared topic, sector or actor only\n\n# CATEGORIES\n- hr_information_education: Information and education -- Descriptive actions:\n- Guarantee the right to access of environmental information\n- Ensure the right of public access to information concerning projects, policies and decision-making processes is satisfied in a timely, accessible and effective manner\n- Prior assessment of the possible social, environmental, and human rights impacts of proposed projects, targets, and policies\n- Ensure education, public awareness, and public access to information that is comprehensible and accessible to all people including Indigenous and local communities, children and youth, women, older persons and persons with disabilities\n- Ensure the right of all people to an education with respect and diverse cultural perspectives\n- hr_participation: Free, meaningful and active public participation -- Descriptive actions:\n- Protect the rights to public participation in decision-making, freedom of expression, association and peaceful assembly\n- Take measures to guarantee the participation and inclusion of all relevant stakeholders, including people in vulnerable situations, peasants, Indigenous Peoples, local communities, trade unions, women, employers’ organizations and environmental and human rights defenders\n- Recognize people as agents of change and empower them to contribute to the planning process\n- Communicate with the public in a transparent and effective manner of the outcomes of participatory processes related to the development, monitoring and implementation of the national policies\n- hr_access_justice: Access to justice -- Descriptive actions:\n- Identify and/or establish effective, accessible and appropriate complaints mechanisms and remedies at the national level, including legal remedies, for those who experience human rights harms and negative impacts of policies\n- Guarantee access to justice and effective remedy for persons, groups and peoples in vulnerable situations\n- Ensure accountability and effective remedy for human rights harms\n- hr_indigenous_local_communities: Indigenous Peoples and local communities -- Descriptive actions:\n- Take measures to ensure the meaningful and effective participation of Indigenous Peoples and local communities throughout the development, implementation and monitoring of national policies\n- Respect, protect and fulfil the rights of Indigenous Peoples and local communities, including free prior and informed consent\n- Recognize the contribution of Indigenous peoples and local communities to scientific and technical knowledge as well as their efforts and leadership\n- Guarantee the rights of Indigenous Peoples and local communities to their lands, resources and territories\n- Prohibit forcibly displace Indigenous Peoples and local communities\n- Respect, protect and fulfil the rights of Indigenous Peoples and local communities including with respect to participation in decision-making, ensuring free, prior and informed consent, in line with international standards\n- hr_gender_equality: Gender equality -- Descriptive actions:\n- Ensure the meaningful and effective participation of women, girls and gender-diverse persons throughout the implementation and reporting phases of actions, including through providing leadership opportunities\n- Identify barriers to the participation and engagement of women, girls and gender-diverse persons including social, political, cultural and legal limitations, as well as strategies to address them\n- Implement the gender plan of action in synergy with gender plans or strategies developed under other relevant multilateral environmental agreements or related multilateral processes\n- Develop and track gender-sensitive indicators in line with the CBD Kunming – Montreal Global Biodiversity Framework and its Gender Plan of Action\n- Undertake gender analysis and share information on gender-differentiated biodiversity practices\n- Promote strategies and actions that support the diversification of all people’s biodiversity-based income generating activities and livelihood strategies\n- Mobilize adequate resources for the implementation of gender-responsive actions during the implementation of national policies\n- hr_children_youth: Children and youth -- Descriptive actions:\n- Ensure the rights of children and youth in relation to biodiversity\n- Promote opportunities for children and youth to communicate, empower and mobilize themselves and take action for societal and environmental transformation, including through training, online platforms and youth-led groups, organizations and networks\n- Guarantee the rights of children and youth to meaningful and effective participation in biodiversity action and education with respect for nature\n- Develop mechanisms to represent the best interests of children in the development, monitoring and implementation of national policies\n- hr_defenders: Environmental Human Rights Defenders -- Descriptive actions:\n- Respect, protect and fulfil the rights of Environmental Human Rights Defenders to participation, access to information, freedom of expression, assembly and association including in the development, monitoring and implementation of NBSAPs\n- Ensure action against threats to the life or wellbeing of Environmental Human Rights Defenders and access to justice and effective remedy when violations occur\n- Provide for effective investigations and prosecute those responsible for violence and intimidation against Environmental Human Rights Defenders, including business actors\n- Establish and/or provide information related to mechanisms in place to guarantee the effective protection of Environmental Human Rights Defenders\n- hr_business: Businesses -- Descriptive actions:\n- Identify and promote accountability for the duties of businesses to prevent business-related human rights harms\n- Call for businesses to undertake comprehensive human rights due diligence, including in relation to the right to a clean, healthy and sustainable environment, in all business activities in order to prevent biodiversity loss and accompanying human rights harms\n- Identify and/or establish mechanisms to monitor environmental and human rights violations by businesses, including along supply chains\n- Identify and/or establish mechanisms for holding businesses accountable for causing or failing to prevent biodiversity and habitat loss and for any associated human rights harms, for example, through regulation and effective mechanisms for accountability and remedy\n- hr_disabilities: Rights of Persons with Disabilities -- Descriptive actions:\n- Recognize the need to promote and protect the human rights of all persons with disabilities\n- Recognize the valued existing and potential contributions made by persons with disabilities and that the promotion of the full enjoyment by persons with disabilities of their human rights and fundamental freedoms and of full participation by persons with disabilities will result in their enhanced sense of belonging and in significant advances in the human, social and economic development, and actions to combat climate change, biodiversity loss, and land degradation\n- Support people with disabilities to be actively involved in decision-making processes about policies and programmes, including those directly concerning them and the environment, climate change, and land degradation",
+  "models": {
+    "first": "gpt-5.4",
+    "second": "claude-opus-5-5 (effort high)"
+  },
+  "rule": "The second model (Claude Opus) decides: a line takes its top area at the threshold, else no specific area. The first model is a second opinion.",
+  "threshold": 0.5,
+  "counts": {
+    "no-clear-area": 101,
+    "second-differs": 2,
+    "second-agrees": 3
+  },
+  "lines": [
+    {
+      "code": "P071",
+      "description": "Name: Ecosystem Conservation & Management Project\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P076",
+      "description": "Name: Expanding Forest Cover\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem restoration",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P082",
+      "description": "Name: Construction of Electric Fences\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Wildlife protection",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P045",
+      "description": "Name: Eco Systems Conservation and Management Project (GOSL / WB)\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P013",
+      "description": "Name: Integrated Watershed and Water Resources Management Project (WB) (2021-2026)\nKind: a project line of Sri Lanka's national budget, counted by the review as Marginal (weight 0.25)\nMinistry: Ministry of Irrigation\nThe review's own tags: Watershed Mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P085",
+      "description": "Name: Mitigate Human­Elephant Conflict in Sri Lanka\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Wildlife protection; Sustainable livelihoods",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_indigenous_local_communities",
+        "score": 0.3,
+        "ranked": [
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.3,
+            "reasoning": "Mitigating human-elephant conflict, tagged 'sustainable livelihoods', plausibly protects the safety and livelihoods of affected local communities, but no rights, participation or tenure measures are n"
+          },
+          {
+            "id": "hr_gender_equality",
+            "score": 0.15,
+            "reasoning": "The 'sustainable livelihoods' tag loosely touches livelihood diversification, but nothing given indicates any gender focus."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P106",
+      "description": "Name: Solid Waste Management Project\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.25)\nMinistry: Ministry of Public Administration, Home Affairs, Provincial Councils and Local Government\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P092",
+      "description": "Name: Development of Safari Park at Hambantota\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Zoo mgmt; Wildlife protection",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P103",
+      "description": "Name: Greater Colombo Waste Water Management Project (GOSL/ADB)\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.05)\nMinistry: Ministry of Public Administration, Home Affairs, Provincial Councils and Local Government\nThe review's own tags: Waste management; Watershed Mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P083",
+      "description": "Name: Habitat Enrichment for Wildlife\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Wildlife protection",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P089",
+      "description": "Name: Dehiwala Zoological Garden\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Zoo mgmt; Wildlife protection",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.15,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.15,
+            "reasoning": "The line funds zoo management and wildlife protection; any public education role of the zoo is not stated, so the link to public awareness is only indirect."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P102",
+      "description": "Name: Participatory Coastal Zone Restoration and Sustainable Management in the Eastern Province\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": "hr_participation",
+        "score": 0.5,
+        "ranked": [
+          {
+            "id": "hr_participation",
+            "score": 0.5,
+            "reasoning": "The project is explicitly described as participatory, indicating some role for public involvement in coastal restoration and management."
+          }
+        ]
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_participation",
+        "score": 0.45,
+        "ranked": [
+          {
+            "id": "hr_participation",
+            "score": 0.45,
+            "reasoning": "The project name describes the coastal restoration and management as 'participatory', which points to public involvement in the work, though no detail on decision-making roles is given."
+          },
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.3,
+            "reasoning": "Participatory coastal zone management in the Eastern Province plausibly involves local coastal communities, but the information given does not name them or their rights."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P074",
+      "description": "Name: Wildlife Protection\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Wildlife protection",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P017",
+      "description": "Name: Metro Colombo Solid Waste Management Project\nKind: a project line of Sri Lanka's national budget, counted by the review as Marginal (weight 0.05)\nMinistry: Ministry of Urban Development\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P008",
+      "description": "Name: Hadabima Authority of Sri Lanka\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.5)\nMinistry: Ministry of Agriculture\nThe review's own tags: Watershed Mgmt; Soil conservation; Organic faming",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P096",
+      "description": "Name: Dry zone Botanical Garden ­ Hambantota\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Botanical Garden mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.15,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.15,
+            "reasoning": "The line pays for managing a botanical garden in Hambantota; such gardens may offer public environmental education, but the information given does not mention awareness or education activities."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P025",
+      "description": "Name: Pilisaru Programme\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.5)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P031",
+      "description": "Name: Construction of Solid Waste Disposal Facilities Anuradhapura,Hikkaduwa, Udunuwara and Panadura (GOSL/Korea)\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P090",
+      "description": "Name: Development of Pinnawala Elephant Orphanage\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Wildlife protection",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P105",
+      "description": "Name: Greater Colombo Water and Waste Water Improvement Investment Programme - Tranche 3 (GOSL/ADB)\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.05)\nMinistry: Ministry of Public Administration, Home Affairs, Provincial Councils and Local Government\nThe review's own tags: Waste management; Watershed Mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P072",
+      "description": "Name: Forest Conservation\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P091",
+      "description": "Name: Development Of Pinnawala Zoo\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Zoo mgmt; Wildlife protection",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P005",
+      "description": "Name: Repairing and Procurement of Equipment for National Plant Quarantine Service (JICA)\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Agriculture\nThe review's own tags: Invasive species",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P016",
+      "description": "Name: Restoration of Water Quality of Beira Lake\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Urban Development\nThe review's own tags: Watershed Mgmt; Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P014",
+      "description": "Name: Strengthening Climate Resilience of Subsistence frame and Agriculture Plantation Communities in vulnerable river basins, watersheds area and downstream of the knuckles mountain Range Catchment of Sri Lanka (GCF) (2023-2029)\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.5)\nMinistry: Ministry of Irrigation\nThe review's own tags: Watershed Mgmt; Climate Resilience",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_indigenous_local_communities",
+        "score": 0.2,
+        "ranked": [
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.2,
+            "reasoning": "The project names subsistence farming and plantation communities in vulnerable river basins as beneficiaries, but the information does not say it addresses their rights, consent or participation."
+          },
+          {
+            "id": "hr_participation",
+            "score": 0.1,
+            "reasoning": "A community-focused resilience project may involve local stakeholders, but the information given does not mention participatory decision-making."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P012",
+      "description": "Name: Upgrading the phytosanitary certification for facilitating the Exports of perishable plant Commodities\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Agriculture\nThe review's own tags: Invasive species",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P100",
+      "description": "Name: Development of Royal Botanical Garden Project\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Botanical Garden mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.2,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.2,
+            "reasoning": "The line pays for developing a Royal Botanical Garden, which may serve public awareness, though the information given names no education or public-information purpose."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P070",
+      "description": "Name: Convention on international Trade in Endangered Species of Wild Fauna and Flora Convention\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Wildlife protection",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P051",
+      "description": "Name: Environment Conservation National Programme\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P084",
+      "description": "Name: Improvement of Road Network in National Parks\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: National parks mgmt; Ecosystem conservation; Eco-tourism",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P095",
+      "description": "Name: Gampaha Botanical garden & Ganewatta Medicinal Plant Garden Development Programme\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Botanical Garden mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.15,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.15,
+            "reasoning": "The line develops botanical and medicinal plant gardens, which may support public environmental education, but nothing given says it pays for public awareness or access to information."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P022",
+      "description": "Name: School Environmental Pioneer programme (Haritha Niyamu)\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Awareness",
+      "first": {
+        "model": "gpt-5.4",
+        "area": "hr_information_education",
+        "score": 0.8,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.8,
+            "reasoning": "The line is a school environmental pioneer programme and the review tags it as awareness, indicating spending on environmental education and awareness."
+          },
+          {
+            "id": "hr_children_youth",
+            "score": 0.6,
+            "reasoning": "Because it is a school-based programme, it likely engages children and youth through environmental learning or action."
+          }
+        ]
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_children_youth",
+        "score": 0.75,
+        "ranked": [
+          {
+            "id": "hr_children_youth",
+            "score": 0.75,
+            "reasoning": "A school-based 'Environmental Pioneer' programme tagged Awareness gives schoolchildren environmental training and a role in taking action for nature."
+          },
+          {
+            "id": "hr_information_education",
+            "score": 0.7,
+            "reasoning": "The review tags the line as Awareness, and it delivers environmental education and awareness through schools."
+          },
+          {
+            "id": "hr_participation",
+            "score": 0.2,
+            "reasoning": "Casting pupils as environmental pioneers may indirectly encourage them to act as agents of change."
+          }
+        ]
+      },
+      "area": "hr_children_youth",
+      "status": "second-differs"
+    },
+    {
+      "code": "P039",
+      "description": "Name: Enhancing Biodiversity and Sustennance of Ecosystem Service in Environmentally Sensitive Areas.(GEF)\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation; Ecosystem conservation; Awareness",
+      "first": {
+        "model": "gpt-5.4",
+        "area": "hr_information_education",
+        "score": 0.3,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.3,
+            "reasoning": "The review tags the project with 'Awareness', suggesting some public education or awareness-raising component."
+          }
+        ]
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.3,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.3,
+            "reasoning": "The review tags this GEF conservation project with 'Awareness', suggesting some public awareness work, though its main purpose is ecosystem conservation."
+          },
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.1,
+            "reasoning": "Conservation in environmentally sensitive areas may affect local communities, but the information given names no community rights, participation or tenure."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P097",
+      "description": "Name: Botanical Garden ­ Avissawella\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Botanical Garden mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P032",
+      "description": "Name: Community Forestry Programme (GOSL/UNDP)\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem restoration; Awareness; Sustainable livelihoods",
+      "first": {
+        "model": "gpt-5.4",
+        "area": "hr_information_education",
+        "score": 0.3,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.3,
+            "reasoning": "The review tags the programme with awareness, suggesting some spending on public education or awareness related to community forestry."
+          },
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.2,
+            "reasoning": "A community forestry programme plausibly involves local communities in managing or benefiting from forest resources, but no rights-specific measures are stated."
+          }
+        ]
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_indigenous_local_communities",
+        "score": 0.45,
+        "ranked": [
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.45,
+            "reasoning": "As a community forestry programme with sustainable livelihoods tagged, it plausibly engages local communities' role in and access to forest resources, though no rights measures are stated."
+          },
+          {
+            "id": "hr_participation",
+            "score": 0.35,
+            "reasoning": "Community forestry implies involving local people in managing forests, but the information given does not describe participatory decision-making."
+          },
+          {
+            "id": "hr_information_education",
+            "score": 0.25,
+            "reasoning": "The review tags the line with awareness, a weak link to public awareness and education."
+          },
+          {
+            "id": "hr_gender_equality",
+            "score": 0.15,
+            "reasoning": "Livelihood diversification support relates only indirectly to gender-responsive action."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P043",
+      "description": "Name: Education,Awareness and Green Award Implemented by Central Environment Authority\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Awareness",
+      "first": {
+        "model": "gpt-5.4",
+        "area": "hr_information_education",
+        "score": 0.9,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.9,
+            "reasoning": "The line is explicitly for education and awareness activities implemented by the Central Environment Authority."
+          }
+        ]
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.75,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.75,
+            "reasoning": "The line pays for environmental education and public awareness by the Central Environment Authority, which the theme lists as a descriptive action."
+          },
+          {
+            "id": "hr_participation",
+            "score": 0.2,
+            "reasoning": "A Green Award may recognise people as agents of change, but nothing given shows it funds participation in decision-making."
+          }
+        ]
+      },
+      "area": "hr_information_education",
+      "status": "second-agrees"
+    },
+    {
+      "code": "P079",
+      "description": "Name: Prevention Programme to Control Forest Fires\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P057",
+      "description": "Name: Project on Managing together Integrating community ­ centered ecosystem ­based approaches into forestry, agriculture and tourism sectors\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Sustainable livelihoods; Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": "hr_indigenous_local_communities",
+        "score": 0.3,
+        "ranked": [
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.3,
+            "reasoning": "The project is described as integrating community-centered ecosystem-based approaches, which suggests some attention to local communities in implementation."
+          },
+          {
+            "id": "hr_participation",
+            "score": 0.2,
+            "reasoning": "The phrase community-centered implies some role for communities in shaping or carrying out approaches across the sectors."
+          }
+        ]
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_indigenous_local_communities",
+        "score": 0.45,
+        "ranked": [
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.45,
+            "reasoning": "The project name centres on 'community-centered' approaches and 'managing together', which points to local communities' role in managing ecosystems across forestry, agriculture and tourism."
+          },
+          {
+            "id": "hr_participation",
+            "score": 0.4,
+            "reasoning": "'Managing together' and community-centred approaches suggest that communities are involved in managing ecosystems, though the information given does not detail any participatory mechanism."
+          },
+          {
+            "id": "hr_gender_equality",
+            "score": 0.15,
+            "reasoning": "The review's 'Sustainable livelihoods' tag loosely links to diversifying biodiversity-based livelihoods, but nothing given addresses gender."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P028",
+      "description": "Name: Mainstreaming Biodiversity & Agrobiodiversity Conservation (GEF)\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Awareness; Sustainable livelihoods",
+      "first": {
+        "model": "gpt-5.4",
+        "area": "hr_information_education",
+        "score": 0.3,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.3,
+            "reasoning": "The review tags the project with 'Awareness', suggesting some spending on public awareness related to biodiversity conservation."
+          }
+        ]
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.4,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.4,
+            "reasoning": "The review tags this project with 'Awareness', which points to public awareness and education on biodiversity, though the information given names no specific audience or means of access."
+          },
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.2,
+            "reasoning": "The 'Sustainable livelihoods' tag suggests agrobiodiversity work with local farming communities, but nothing given addresses their rights, participation or consent."
+          },
+          {
+            "id": "hr_gender_equality",
+            "score": 0.1,
+            "reasoning": "The livelihood component may diversify biodiversity-based income, but no gender dimension is stated."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P036",
+      "description": "Name: Monitoring of the Water Quality of Major Water Bodies (GOSL/Japan)\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Watershed Mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P058",
+      "description": "Name: Surakimu Ganga Programme\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Watershed Mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P041",
+      "description": "Name: Project on Environmentally Sound Management and Disposal of Polychlorinated Biphenyls (PCBs) Wastes and PCB Contaminated Equipment in Sri Lanka.(GEF/UNIDO)\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.75)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P004",
+      "description": "Name: Production and Use of Organic Fertilizer\nKind: a project line of Sri Lanka's national budget, counted by the review as Marginal (weight 0.25)\nMinistry: Ministry of Agriculture\nThe review's own tags: Sustainable livelihoods; Organic Farming",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P087",
+      "description": "Name: Develop Maduru Oya and Gal Oya National Parks to Support Tented Safari's ect\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Sustainable livelihoods; Sustainable livelihoods; National parks mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P052",
+      "description": "Name: Project on Healthy Landscapes managing agricultural landscapes in socio­ecologically sensitive areas to promote food security, welbeing and ecosystem health in Sri Lanka\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.5)\nMinistry: Ministry of Environment\nThe review's own tags: Sustainable livelihoods; Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_indigenous_local_communities",
+        "score": 0.2,
+        "ranked": [
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.2,
+            "reasoning": "The project manages agricultural landscapes in socio-ecologically sensitive areas for food security and wellbeing, which indirectly touches local communities, but no rights, consent or participation m"
+          },
+          {
+            "id": "hr_gender_equality",
+            "score": 0.15,
+            "reasoning": "The 'Sustainable livelihoods' tag loosely matches the theme's livelihood-diversification action, but no gender-specific purpose is stated."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P078",
+      "description": "Name: Convertion of pine plantations to native broad leave specie\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem restoration",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P030",
+      "description": "Name: Strengthening of the laboratory of Central Environmental Authority\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P009",
+      "description": "Name: Establishment of bio-diversity garden of tropical fruits at Fruit Crops Research and Development Centre (FCRDC), Horana\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Agriculture\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P108",
+      "description": "Name: Greater Colombo Water and Waste Water Investment Management Programme -Tranche 2 - (GOSL/ADB)\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.05)\nMinistry: Ministry of Public Administration, Home Affairs, Provincial Councils and Local Government\nThe review's own tags: Waste management; Watershed Mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P075",
+      "description": "Name: Conservation of Hill Tops in the Central Highlands in Sri Lanka\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P010",
+      "description": "Name: Maintenance of Plant Genetic Resources Bank at Gannoruwa\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Agriculture\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P049",
+      "description": "Name: Replanting Mangroves\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem restoration",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P021",
+      "description": "Name: Environmental Protection and Conservation\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P037",
+      "description": "Name: Sustainable Management of Bio Diversity and Natural Resources\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P073",
+      "description": "Name: Community Participation to Increase Forest Coverage\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem restoration; Awareness; Sustainable livelihoods",
+      "first": {
+        "model": "gpt-5.4",
+        "area": "hr_participation",
+        "score": 0.75,
+        "ranked": [
+          {
+            "id": "hr_participation",
+            "score": 0.75,
+            "reasoning": "The line explicitly funds community participation to increase forest coverage, indicating a deliberate role for public involvement in implementation."
+          },
+          {
+            "id": "hr_information_education",
+            "score": 0.45,
+            "reasoning": "The review tags include awareness, suggesting part of the spending supports public awareness related to forest restoration."
+          },
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.25,
+            "reasoning": "Community-based forest coverage work may involve local communities, but the information does not specify rights, participation safeguards, or land/resource protections for them."
+          }
+        ]
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_participation",
+        "score": 0.45,
+        "ranked": [
+          {
+            "id": "hr_participation",
+            "score": 0.45,
+            "reasoning": "The line is named for community participation in increasing forest coverage, which treats people as agents of change, though nothing says they take part in decision-making."
+          },
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.35,
+            "reasoning": "The communities involved are presumably local communities taking part in restoration and livelihoods, but no land rights or consent are mentioned."
+          },
+          {
+            "id": "hr_information_education",
+            "score": 0.3,
+            "reasoning": "The review tags the line 'Awareness', suggesting some public awareness work alongside restoration."
+          },
+          {
+            "id": "hr_gender_equality",
+            "score": 0.1,
+            "reasoning": "Only a weak link through the 'Sustainable livelihoods' tag; women are not mentioned."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P059",
+      "description": "Name: Enhanced Transparency Framework for Agriculture, Forestry and other land use sectors. (GEF/FAO)\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Biodiversity policy",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.15,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.15,
+            "reasoning": "The name points to a transparency framework for agriculture, forestry and land-use reporting, which is technical monitoring rather than public access to information, so any link to the right is weak a"
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P098",
+      "description": "Name: Haritha Piyasa Training Center Meegalawe\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Botanical Garden mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.35,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.35,
+            "reasoning": "The line funds a training centre ('Haritha Piyasa Training Center') under the Ministry of Environment, which plausibly provides environmental education and awareness, though the review tags it only as"
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P015",
+      "description": "Name: Benthara Ganga Right Bank Drainage and Salt Water Extrusion Scheme\nKind: a project line of Sri Lanka's national budget, counted by the review as Marginal (weight 0.25)\nMinistry: Ministry of Irrigation\nThe review's own tags: Watershed Mgmt; Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P024",
+      "description": "Name: Effective Management of Invasive Alien Species (GOSL/UNDP)\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Invasive species",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P007",
+      "description": "Name: Implementation of Tree Felling Act and Soil Conservation Act\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Agriculture\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P029",
+      "description": "Name: Mainstreaming agrobiodiversity Conservation and use in Sri Lankan agro-eco system for livelihoods and adaptation to Climate Change\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation; Awareness; Sustainable livelihoods",
+      "first": {
+        "model": "gpt-5.4",
+        "area": "hr_information_education",
+        "score": 0.3,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.3,
+            "reasoning": "The review tags the project with 'Awareness', suggesting some spending on public awareness related to agrobiodiversity conservation and use."
+          },
+          {
+            "id": "hr_children_youth",
+            "score": 0.1,
+            "reasoning": "Awareness activities could indirectly include education elements, but nothing given says the project specifically targets children or youth."
+          }
+        ]
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.3,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.3,
+            "reasoning": "The review tags the project with 'Awareness', suggesting some public-awareness work, though it is not described as securing access to information or education."
+          },
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.15,
+            "reasoning": "The project targets livelihoods in Sri Lankan agro-ecosystems, likely involving local farming communities, but nothing indicates it addresses their rights, participation or consent."
+          },
+          {
+            "id": "hr_gender_equality",
+            "score": 0.1,
+            "reasoning": "The sustainable-livelihoods tag loosely matches livelihood diversification, but no gender focus is stated."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P011",
+      "description": "Name: Upgrading the Facilities at Airport Quarantine Entry point to confirm International standards to facilitate enhanced phytosanitary security during import and export\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Agriculture\nThe review's own tags: Invasive species",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P088",
+      "description": "Name: Wilpaththu National Park and Influence Zone Management Project\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: National parks mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_indigenous_local_communities",
+        "score": 0.2,
+        "ranked": [
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.2,
+            "reasoning": "The line manages Wilpaththu National Park and its 'influence zone', which may touch surrounding communities' access to land and resources, but no community rights or participation are stated."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P055",
+      "description": "Name: Strengthening national capacity for phasing out mercury added products and Environmentally sound Management of waste consisting of contaminated with and containing mercury in Sri Lanka\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P033",
+      "description": "Name: Mechanism for Reducing Emissions from Deforestation and Degradation (GOSL/UNDP)\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem restoration; Awareness; Sustainable livelihoods",
+      "first": {
+        "model": "gpt-5.4",
+        "area": "hr_information_education",
+        "score": 0.3,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.3,
+            "reasoning": "The review tags the project with awareness, suggesting some spending on public awareness related to forest conservation."
+          }
+        ]
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.3,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.3,
+            "reasoning": "The review tags the line with 'Awareness', suggesting some public awareness work alongside restoration, though its rights dimension is not stated."
+          },
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.25,
+            "reasoning": "The 'Sustainable livelihoods' tag on this deforestation-reduction project implies forest-dependent local communities are involved, but their rights or consent are not mentioned."
+          },
+          {
+            "id": "hr_participation",
+            "score": 0.15,
+            "reasoning": "Awareness and livelihood components may involve stakeholder engagement, but participation is not described."
+          },
+          {
+            "id": "hr_gender_equality",
+            "score": 0.1,
+            "reasoning": "Livelihood support could touch on income diversification, but no gender dimension is given."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P077",
+      "description": "Name: Eco Tourism\nKind: a project line of Sri Lanka's national budget, counted by the review as Marginal (weight 0.25)\nMinistry: Ministry of Environment\nThe review's own tags: Sustainable livelihoods; Sustainable livelihoods",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P006",
+      "description": "Name: Introduce an eco-certification programme\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Agriculture\nThe review's own tags: Sustainable livelihoods",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P018",
+      "description": "Name: Development and Conservation of Lagoons\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Fisheries\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P019",
+      "description": "Name: Fishing community awareness program\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.5)\nMinistry: Ministry of Fisheries\nThe review's own tags: Sustainable livelihoods",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.5,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.5,
+            "reasoning": "The line is an awareness program, which points to public awareness and education for fishing communities, though its content is not described."
+          },
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.2,
+            "reasoning": "Fishing communities are local communities, but the line only names them as the audience and does not address their rights, participation or consent."
+          }
+        ]
+      },
+      "area": "hr_information_education",
+      "status": "second-differs"
+    },
+    {
+      "code": "P026",
+      "description": "Name: Plastic Waste Management Programme\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.5)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P048",
+      "description": "Name: Implementation of the Follow - Up Project to Check the Quality of Internal Water Sources of the Country\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Watershed Mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P020",
+      "description": "Name: Education and Awareness Creation on Environment\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Awareness",
+      "first": {
+        "model": "gpt-5.4",
+        "area": "hr_information_education",
+        "score": 0.9,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.9,
+            "reasoning": "The line is explicitly for education and awareness creation on environment, which directly supports public environmental education and awareness."
+          }
+        ]
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.85,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.85,
+            "reasoning": "The line is named and tagged as environmental education and public awareness creation, which directly matches the theme's action of ensuring education and public awareness."
+          },
+          {
+            "id": "hr_children_youth",
+            "score": 0.2,
+            "reasoning": "Environmental education may reach children and youth, but the information given does not name them as holders or beneficiaries."
+          }
+        ]
+      },
+      "area": "hr_information_education",
+      "status": "second-agrees"
+    },
+    {
+      "code": "P094",
+      "description": "Name: Born Free Chain free at the Pinnawela Elephant Orphanage\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Wildlife protection; Zoo mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P093",
+      "description": "Name: Implementation of “Open Cage” Concept at the Dehiwala Zoo\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Zoo mgmt; Wildlife protection",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P054",
+      "description": "Name: Marine Litter and Microplastics : promoting the Environmentally Sound Management of Plastic Wastes and achieving the prevention and minimization of the generation of plastic waste\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P050",
+      "description": "Name: Consolidated Solid Waste Management Project in Gampaha District\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.5)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P042",
+      "description": "Name: Minamata Consevation Initial Assessment in Sri Lanka (UNIDO)\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation; Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.2,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.2,
+            "reasoning": "The line funds an initial assessment under the Minamata Convention, which is at most an indirect link to prior assessment of the impacts of policies; no public information or awareness component is de"
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P034",
+      "description": "Name: Preparation of the National Biodiversity Strategic Action Plan to Support the Implementation of the Convention on Biological Diversity (GOSL/UNDP)\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Biodiversity policy",
+      "first": {
+        "model": "gpt-5.4",
+        "area": "hr_information_education",
+        "score": 0.3,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.3,
+            "reasoning": "Preparing the national biodiversity strategic action plan may involve assessments and information relevant to policy design, but no public access or education component is stated."
+          },
+          {
+            "id": "hr_participation",
+            "score": 0.2,
+            "reasoning": "An action-plan preparation process can involve stakeholder participation, but the line gives no explicit information that participation rights are funded or guaranteed."
+          }
+        ]
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_participation",
+        "score": 0.3,
+        "ranked": [
+          {
+            "id": "hr_participation",
+            "score": 0.3,
+            "reasoning": "The line pays for preparing the national biodiversity strategy and action plan, a policy-planning process where public participation in decision-making would apply, though consultation is not stated."
+          },
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.2,
+            "reasoning": "Preparing the NBSAP could involve Indigenous Peoples and local communities, but the information given does not mention them or their involvement."
+          },
+          {
+            "id": "hr_information_education",
+            "score": 0.15,
+            "reasoning": "Indirect link through public awareness of a national policy document; not stated."
+          },
+          {
+            "id": "hr_gender_equality",
+            "score": 0.1,
+            "reasoning": "NBSAP preparation could include gender considerations, but none are mentioned."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P056",
+      "description": "Name: Project on Recycling of used Agrochemical containers in North Central Province of Sri Lanka\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.5)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P101",
+      "description": "Name: Haggala Botanical Garden\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Botanical Garden mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P038",
+      "description": "Name: Popularization of Environment lanes/Parisara Mawatha\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.5)\nMinistry: Ministry of Environment\nThe review's own tags: Awareness; Sustainable livelihoods",
+      "first": {
+        "model": "gpt-5.4",
+        "area": "hr_information_education",
+        "score": 0.5,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.5,
+            "reasoning": "The review tags this Ministry of Environment project line as 'Awareness', indicating spending on environmental public awareness or education."
+          }
+        ]
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.45,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.45,
+            "reasoning": "The review tags this Ministry of Environment line as Awareness, and 'popularization' points to public environmental awareness-raising."
+          },
+          {
+            "id": "hr_participation",
+            "score": 0.2,
+            "reasoning": "Popularizing environment lanes may involve community engagement, but the information given does not describe participation in decision-making."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P027",
+      "description": "Name: Waste Management System at Dompe, Gampaha District (GOSL/Korea)\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.25)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P047",
+      "description": "Name: Improving Industrial Waste and Water Management in order to Prevent Ground Water Pollution in Gampaha District\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.75)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management; Watershed Mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_business",
+        "score": 0.2,
+        "ranked": [
+          {
+            "id": "hr_business",
+            "score": 0.2,
+            "reasoning": "The line manages industrial waste to prevent groundwater pollution, which may involve controlling industry harms, but nothing given indicates human rights due diligence, accountability or remedy."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P044",
+      "description": "Name: Asia Pacific Forestry Network for Sustainable Forest Management Collaborative International Training Workshop(China)\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P053",
+      "description": "Name: Capacity Building on Environmentally Sound Management of single ­ use plastic and its waste in Asia Pacific Countries\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.15,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.15,
+            "reasoning": "Capacity building on sound management of single-use plastic waste is technical training, with only an indirect link to education or public awareness."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P086",
+      "description": "Name: Conservation of endemic species\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Wildlife protection; Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P035",
+      "description": "Name: Management of Invasive Alien Species which comes through Ship's Ballast Water\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Invasive species",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P040",
+      "description": "Name: YEOSU Project Building Capacity to Manage Marine Debris in Sri Lanka\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P099",
+      "description": "Name: Botanical Survey\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P104",
+      "description": "Name: Greater Colombo Water and Waste Water Management Improvement Programme - Tranche 3 (GOSL/EIB)\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.05)\nMinistry: Ministry of Public Administration, Home Affairs, Provincial Councils and Local Government\nThe review's own tags: Waste management; Watershed Mgmt",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P069",
+      "description": "Name: North Province Intergrated Conservation Plan\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P023",
+      "description": "Name: E-Waste Management Project\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P003",
+      "description": "Name: 'Clean Sri Lanka' program\nKind: a project line of Sri Lanka's national budget, counted by the review as Marginal (weight 0.33)\nMinistry: President's Secretariat\nThe review's own tags: Awareness; Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": "hr_information_education",
+        "score": 0.3,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.3,
+            "reasoning": "The review tags the programme with awareness, suggesting some public education or awareness-raising component."
+          }
+        ]
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.3,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.3,
+            "reasoning": "The review tags this President's Secretariat programme with 'Awareness', which points to public awareness activity, though nothing says it secures the public's access to environmental information."
+          },
+          {
+            "id": "hr_participation",
+            "score": 0.1,
+            "reasoning": "A national clean-up programme may mobilise the public, but the information given does not mention participation in decision-making."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P046",
+      "description": "Name: Construction of Sanitary Land Fill for Waste Management for Gampaha District\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.5)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P060",
+      "description": "Name: Partnership and Innovative Financing to Mainstream Biodiversity and Sustainable Land Management in the Wet Climate Zone of Sri Lanka\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Biodiversity policy",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_participation",
+        "score": 0.2,
+        "ranked": [
+          {
+            "id": "hr_participation",
+            "score": 0.2,
+            "reasoning": "The project name mentions 'partnership' to mainstream biodiversity, which may involve stakeholders, but nothing given says it funds public participation in decision-making."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P061",
+      "description": "Name: National Strategic Environmental Assessment\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Biodiversity policy",
+      "first": {
+        "model": "gpt-5.4",
+        "area": "hr_information_education",
+        "score": 0.5,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.5,
+            "reasoning": "A strategic environmental assessment plausibly includes prior assessment of environmental and social impacts of proposed policies."
+          },
+          {
+            "id": "hr_participation",
+            "score": 0.2,
+            "reasoning": "Strategic environmental assessment can involve public input into policy decisions, but the line gives no explicit participation detail."
+          }
+        ]
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_information_education",
+        "score": 0.6,
+        "ranked": [
+          {
+            "id": "hr_information_education",
+            "score": 0.6,
+            "reasoning": "A national Strategic Environmental Assessment pays for prior assessment of the environmental impacts of policies and plans, which this theme names as a descriptive action."
+          },
+          {
+            "id": "hr_participation",
+            "score": 0.2,
+            "reasoning": "Strategic environmental assessment can involve consultation on policy decisions, but the information given does not say this line pays for public participation."
+          }
+        ]
+      },
+      "area": "hr_information_education",
+      "status": "second-agrees"
+    },
+    {
+      "code": "P062",
+      "description": "Name: Integrated Management and Environmentally Sound Disposal of POP Pesticides in the Agriculture Sector and Mercury and Waste in the Healthcare Sector in SriLanka (UNDP)\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P063",
+      "description": "Name: USAID Ocean Plastic Reduction Activity\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P064",
+      "description": "Name: Stregthening Capacity to Implemet Rotterdam Convention and Industrial Chemicals Management\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P065",
+      "description": "Name: Promoting a Circular Economy in the Food Sector\nKind: a project line of Sri Lanka's national budget, counted by the review as Marginal (weight 0.25)\nMinistry: Ministry of Environment\nThe review's own tags: Sustainable livelihoods",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P066",
+      "description": "Name: Fostering Sustainable Economic Recovery through Improved Biodiversity and Sustainable Waste Managemnet\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Sustainable livelihoods; Ecosystem conservation; Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": "hr_gender_equality",
+        "score": 0.2,
+        "ranked": [
+          {
+            "id": "hr_gender_equality",
+            "score": 0.2,
+            "reasoning": "The 'Sustainable livelihoods' tag loosely matches the gender theme's action on diversifying biodiversity-based income, but no gender focus is stated."
+          },
+          {
+            "id": "hr_indigenous_local_communities",
+            "score": 0.1,
+            "reasoning": "The livelihoods and ecosystem-conservation aims may touch local communities, but neither communities nor their rights are named."
+          }
+        ]
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P067",
+      "description": "Name: Preliminary mangrove carbon stock assessments for Fiji and Sri Lanka\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Biodiversity policy; Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P068",
+      "description": "Name: A Study on faunal pioneers to restored mangroves and mapping seagrass - mangrove interphases using satellite and drone technology\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Wildlife protection; Ecosystem restoration; Ecosystem conservation",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P080",
+      "description": "Name: Establishment of Elephant Holding Parks at Lunugamvehera and Horowpothana\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Wildlife protection",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P081",
+      "description": "Name: Strengthening of Wildlife Conservation Department\nKind: a project line of Sri Lanka's national budget, counted by the review as Principal (weight 1)\nMinistry: Ministry of Environment\nThe review's own tags: Wildlife protection",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    },
+    {
+      "code": "P107",
+      "description": "Name: Waste to Value Project (GOSL/Germany)\nKind: a project line of Sri Lanka's national budget, counted by the review as Significant (weight 0.5)\nMinistry: Ministry of Public Administration, Home Affairs, Provincial Councils and Local Government\nThe review's own tags: Waste management",
+      "first": {
+        "model": "gpt-5.4",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "second": {
+        "model": "claude-opus-5-5",
+        "area": null,
+        "score": 0.0,
+        "ranked": []
+      },
+      "area": null,
+      "status": "no-clear-area"
+    }
+  ]
+}

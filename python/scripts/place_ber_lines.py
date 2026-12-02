@@ -132,7 +132,14 @@ def record_footprint(run_id: str, country: str | None, claude_usage: dict[str, i
         )
 
 
-async def run_country(country: str, lens: str, args: argparse.Namespace, categories: list[dict[str, Any]], lens_name: str) -> dict[str, int]:
+async def run_country(
+    country: str,
+    lens: str,
+    args: argparse.Namespace,
+    categories: list[dict[str, Any]],
+    lens_name: str,
+    guidance: str | None = None,
+) -> dict[str, int]:
     payload = json.loads((DATA_DIR / f"{country}-ber.json").read_text())
     record = payload["record"]
     lines = area_lines(record)
@@ -144,13 +151,13 @@ async def run_country(country: str, lens: str, args: argparse.Namespace, categor
     descriptions = {l["code"]: describe_line(country, record, l, review_description=args.review_descriptions) for l in lines}
     logger.info(f"{country}: {len(lines)} lines, lens {lens}")
 
-    first = await place_with_pipeline_model(descriptions, categories, lens_name)
+    first = await place_with_pipeline_model(descriptions, categories, lens_name, guidance=guidance)
     second: dict[str, dict[str, Any]] = {}
     usage = {"calls": 0, "cached": 0, "input_tokens": 0, "output_tokens": 0, "cache_read_tokens": 0}
     if not args.no_second:
         if not claude_ready():
             raise SystemExit("ANTHROPIC_API_KEY is not set; pass --no-second to run the pipeline's model only")
-        second, usage = await place_with_claude(descriptions, categories, lens_name)
+        second, usage = await place_with_claude(descriptions, categories, lens_name, guidance=guidance)
 
     out_lines = []
     for line in lines:
@@ -172,7 +179,7 @@ async def run_country(country: str, lens: str, args: argparse.Namespace, categor
         ),
         "lens": lens,
         "promptVersion": PROMPT_VERSION,
-        "system": system_prompt(lens_name, categories),
+        "system": system_prompt(lens_name, categories, guidance),
         "models": {"first": config.LLM_MODEL, "second": None if args.no_second else f"{CLAUDE_MODEL} (effort {CLAUDE_EFFORT})"},
         "rule": "The second model (Claude Opus) decides: a line takes its top area at the threshold, else no specific area. The first model is a second opinion.",
         "threshold": RELEVANCE_THRESHOLD,
@@ -205,7 +212,7 @@ async def main() -> None:
     total: dict[str, int] = {}
     for country in countries:
         categories = lens_categories(args.lens, country)
-        usage = await run_country(country, args.lens, args, categories, spec["name"])
+        usage = await run_country(country, args.lens, args, categories, spec["name"], spec.get("guidance"))
         for k, v in usage.items():
             total[k] = total.get(k, 0) + v
     logger.info(f"Second model: {total}")
