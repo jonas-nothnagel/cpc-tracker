@@ -427,7 +427,7 @@
     <div class="pstep" data-i="6">
       <h2 class="p-title serif">Pair every target across documents</h2>
       <p class="p-say">Coherence is about how <strong>different documents</strong> relate, so each target is paired with every target of the other documents, and not with the targets of its own document. Every pair is rated, with no filter in advance, so links between distant sectors are read too.</p>
-      <div class="p-note p-tech"><p class="nl">Technical details</p><p class="tx">The cross-product of every pairing of different documents, each pair counted once: for Country X’s 6 documents and 250 targets, 23,353 target pairs (NBSAP × NDC alone is 22 × 106 = 2,332). No filter is applied before the rating.</p><div class="specs"><span>different documents only</span><span>no pre-filter</span><span>each pair once</span></div></div>
+      <div class="p-note p-tech"><p class="nl">Technical details</p><p class="tx">The cross-product of every pairing of different documents, each pair counted once: for Country X’s 6 documents and 250 targets, 23,353 target pairs (NDC × NBSAP alone is 106 × 22 = 2,332). No filter is applied before the rating.</p><div class="specs"><span>different documents only</span><span>no pre-filter</span><span>each pair once</span></div></div>
       <div class="p-note p-deep"><p class="nl">The logic</p>
         <div class="prompt">
           <div class="prow"><span class="role code">Code (no LLM)</span><div class="ptext">group targets by document → take the Cartesian product of each <em>different-document</em> pairing → de-duplicate by pair.</div></div>

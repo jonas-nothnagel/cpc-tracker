@@ -134,6 +134,7 @@ class Corpus:
         self.doc_of = {i: t["sourceDocument"] for i, t in self.by_id.items()}
         self.alignment = load(self.out / "alignment.json")
         self.rating = {frozenset((r["targetAId"], r["targetBId"])): r for r in self.alignment}
+        self._flags = {f["targetId"]: f for f in load(self.out / "quantitative_flags.json")}
 
     def place(self, target_id: str) -> list[int]:
         doc = self.doc_of[target_id]
@@ -155,7 +156,7 @@ class Corpus:
         return "".join(out)
 
     def flags(self) -> dict[str, dict]:
-        return {f["targetId"]: f for f in load(self.out / "quantitative_flags.json")}
+        return self._flags
 
     def measure_group(self, target_id: str) -> int:
         f = self.flags()[target_id]
@@ -402,7 +403,10 @@ def build(root: Path = ROOT) -> tuple[str, str]:
     num_date, num_only = MEASURE_EXAMPLES
     if (c.measure_group(num_date), c.measure_group(num_only)) != (0, 1):
         raise SystemExit("Step 6's examples no longer carry a figure and a date, and a figure only")
-    year = re.search(r"\d{4}", flags[a_id]["timeBoundDetails"]).group(0)
+    year_match = re.search(r"\d{4}", flags[a_id]["timeBoundDetails"])
+    if not year_match:
+        raise SystemExit(f"Step 4 quotes a year from {a_id}'s date; its date phrase holds none")
+    year = year_match.group(0)
     if year not in a["sources"][0]["sourceText"]:
         raise SystemExit(f"Step 4 says {year} is found in {a_id}'s source text; it is not")
     mech_name = MECHANISMS[pair["mechanism"]][0].replace("&amp;", "&")
@@ -474,6 +478,8 @@ def build(root: Path = ROOT) -> tuple[str, str]:
         "    </a>\n"
     )
     flagged_share = pct(flagged_total / n_pairs)
+    # The block's size in the scene's order: the earlier document's targets as rows.
+    first, second = [(e["shortLabel"], len(c.held[e["id"]])) for e in sorted((ea, eb), key=lambda e: c.docs.index(e["id"]))]
     rest_share = f"{100 - int(flagged_share.rstrip('%'))}%" if flagged_share[0].isdigit() else "100%"
     table = [
         ('<html lang="en">', '<html lang="en" data-example="countryx">'),
@@ -500,7 +506,7 @@ def build(root: Path = ROOT) -> tuple[str, str]:
          "A country office can set its own lenses, for example its own adaptation sectors in place of the Global Goal on Adaptation, or a loss and damage lens."),
         ("for Mongolia’s 8 documents and 178 targets, 13,404 target pairs (NBSAP × NDC alone is 20 × 36 = 720)",
          f"for Country X’s {n_docs} documents and {num(n_targets)} targets, {num(n_pairs)} target pairs "
-         f"({short_a} × {short_b} alone is {len(c.held[a['sourceDocument']])} × {len(c.held[b['sourceDocument']])} = {num(len(block))})"),
+         f"({first[0]} × {second[0]} alone is {first[1]} × {second[1]} = {num(len(block))})"),
         ('<span class="sub">Competing for resources: land</span>', f'<span class="sub">{MECHANISMS[pair["mechanism"]][0]}{esc(": " + resource[0]) if resource else ""}</span>'),
         ('<p class="ex-who">National biodiversity targets for 2030</p><p class="ex-label">1 Spatial planning</p>',
          f'<p class="ex-who">{esc(doc_name(ea))}</p><p class="ex-label">{esc(a["sourceLabel"])}</p>'),
