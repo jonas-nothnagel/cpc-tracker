@@ -486,6 +486,189 @@ describe("recommendations resting on the spending table and the human rights the
   });
 });
 
+// A reader's own priorities: a title and a text, ranked on the shortlist with
+// the recommendations, kept in this browser and never sent.
+describe("a reader's own priorities", () => {
+  const addButton = () => within(optionsStep()).getByRole("button", { name: "Add a priority" });
+  const ownRows = () => within(optionsStep()).queryAllByTestId("hub-own-row");
+  const write = (title: string, text: string) => {
+    fireEvent.change(within(dialog()).getByRole("textbox", { name: "Title" }), { target: { value: title } });
+    fireEvent.change(within(dialog()).getByRole("textbox", { name: "Description" }), { target: { value: text } });
+  };
+  const shortlist = (title: RegExp) => {
+    openOption(title);
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Add to shortlist" }));
+  };
+
+  it("offers to add a priority before anything is shortlisted", () => {
+    renderBrief();
+    expect(addButton()).toBeInTheDocument();
+    expect(within(optionsStep()).queryByRole("button", { name: "Print the shortlist" })).toBeNull();
+  });
+
+  it("opens a new priority in the panel, last on the shortlist", () => {
+    renderBrief();
+    fireEvent.click(addButton());
+    expect(dialog()).toHaveAccessibleName("Added by the reader: Add a priority");
+    write("Fund the dry-land pilots", "Start in two provinces.");
+    expect(dialog()).toHaveAccessibleName("Added by the reader: Fund the dry-land pilots");
+    expect(within(dialog()).getByText("On your shortlist, priority 1 of 1")).toBeInTheDocument();
+    const [own] = ownRows();
+    expect(own.closest("tbody")?.querySelector(".iv-group")?.textContent).toBe("Added by the reader");
+    // The table's last group, after every kind of recommendation.
+    expect(own.closest("tbody")).toBe([...optionsStep().querySelectorAll("tbody")].at(-1));
+    expect(own).toHaveTextContent("Fund the dry-land pilots");
+    expect(own.querySelector(".iv-priority")).toHaveTextContent("Priority 1");
+    expect(own.querySelector(".iv-dot")).toBeNull();
+    expect(own.querySelector(".iv-count")?.textContent).toBe("");
+    expect(own.querySelector(".iv-n")?.textContent).toBe("");
+    expect(within(optionsStep()).getByText("Your shortlist: 1 priority")).toBeInTheDocument();
+    const stored = JSON.parse(localStorage.getItem(KEY)!);
+    expect(stored.own).toEqual([{ id: expect.stringMatching(/^own:/), title: "Fund the dry-land pilots", text: "Start in two provinces." }]);
+    expect(stored.selected).toEqual([stored.own[0].id]);
+  });
+
+  it("ranks and moves with the recommendations", () => {
+    renderBrief();
+    shortlist(/joint siting/);
+    fireEvent.click(addButton());
+    write("Fund the dry-land pilots", "");
+    expect(within(dialog()).getByText("On your shortlist, priority 2 of 2")).toBeInTheDocument();
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Move up" }));
+    expect(within(dialog()).getByText("On your shortlist, priority 1 of 2")).toBeInTheDocument();
+    expect(ownRows()[0].querySelector(".iv-priority")).toHaveTextContent("Priority 1");
+    expect(row(/joint siting/).querySelector(".iv-priority")).toHaveTextContent("Priority 2");
+    expect(within(optionsStep()).getByText("Your shortlist: 2 priorities")).toBeInTheDocument();
+  });
+
+  it("opens again from its row", () => {
+    renderBrief();
+    fireEvent.click(addButton());
+    write("Fund the dry-land pilots", "Start in two provinces.");
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Close" }));
+    fireEvent.click(within(ownRows()[0]).getByRole("button"));
+    expect(within(dialog()).getByRole("textbox", { name: "Description" })).toHaveValue("Start in two provinces.");
+  });
+
+  it("drops an own priority left empty", () => {
+    renderBrief();
+    fireEvent.click(addButton());
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Close" }));
+    expect(ownRows()).toEqual([]);
+    expect(JSON.parse(localStorage.getItem(KEY)!).selected).toEqual([]);
+  });
+
+  it("deletes one and leaves the others' order", () => {
+    renderBrief();
+    shortlist(/joint siting/);
+    shortlist(/forest line/);
+    fireEvent.click(addButton());
+    write("Fund the dry-land pilots", "");
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Move up" }));
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Delete" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(ownRows()).toEqual([]);
+    expect(row(/joint siting/).querySelector(".iv-priority")).toHaveTextContent("Priority 1");
+    expect(row(/forest line/).querySelector(".iv-priority")).toHaveTextContent("Priority 2");
+  });
+
+  it("sends nothing about it", () => {
+    renderBrief();
+    fireEvent.click(addButton());
+    write("Fund the dry-land pilots", "Start in two provinces.");
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Close" }));
+    shortlist(/joint siting/);
+    vi.mocked(sendDecision).mockClear();
+    fireEvent.click(within(ownRows()[0]).getByRole("button"));
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Move down" }));
+    write("Fund the pilots", "Changed.");
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Delete" }));
+    expect(sendDecision).not.toHaveBeenCalled();
+    const calls = vi.mocked(globalThis.fetch).mock.calls.map(([url]) => String(url));
+    expect(calls.some((url) => url.includes("/api/feedback"))).toBe(false);
+  });
+
+  it("does not change the headline", () => {
+    renderBrief();
+    const before = within(optionsStep()).getByTestId("hub-options-headline").textContent;
+    fireEvent.click(addButton());
+    write("Fund the dry-land pilots", "");
+    expect(within(optionsStep()).getByTestId("hub-options-headline").textContent).toBe(before);
+  });
+
+  it("shows own priorities when no recommendation is shown", () => {
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({
+        v: 1, selected: ["own:1"], setAside: [], notes: {}, seen: {}, orphans: [],
+        own: [{ id: "own:1", title: "Fund the dry-land pilots", text: "" }],
+      }),
+    );
+    // No recommendation rests only on C and a fourth document, D.
+    const withD: BriefSource = {
+      ...SOURCE,
+      commitments: [...SOURCE.commitments, { id: "D1", doc: "D", label: "Label D1", text: "Text of D1" }],
+      documents: [...SOURCE.documents, { ...SOURCE.documents[0], id: "D", code: "D", name: "Document D", full: "Document D", count: 1 }],
+    };
+    window.history.replaceState(null, "", "/testland/brief?docs=C,D");
+    renderBrief(withD);
+    expect(within(optionsStep()).getByText("No recommendation rests only on the documents shown.")).toBeInTheDocument();
+    expect(within(optionsStep()).queryAllByTestId("hub-option-row")).toEqual([]);
+    expect(ownRows()[0]).toHaveTextContent("Fund the dry-land pilots");
+  });
+
+  it("has its strings in every language", async () => {
+    const es = (await import("../../../../messages/es.json")).default;
+    const mn = (await import("../../../../messages/mn.json")).default;
+    const args = (s: string) => [...s.matchAll(/\{(\w+)[,}]/g)].map((m) => m[1]).sort();
+    const own = en.brief.interventions.own as Record<string, string>;
+    for (const messages of [es, mn]) {
+      const theirs = (messages.brief.interventions as unknown as { own: Record<string, string> }).own;
+      expect(Object.keys(theirs).sort()).toEqual(Object.keys(own).sort());
+      for (const [key, value] of Object.entries(own)) {
+        expect(args(theirs[key])).toEqual(args(value));
+        expect(theirs[key]).not.toContain("—");
+      }
+    }
+  });
+});
+
+describe("a reader's own priorities on the printed shortlist", () => {
+  it("prints own priorities in rank order, marked as the reader's", () => {
+    renderBrief();
+    openOption(/joint siting/);
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Add to shortlist" }));
+    fireEvent.click(within(optionsStep()).getByRole("button", { name: "Add a priority" }));
+    fireEvent.change(within(dialog()).getByRole("textbox", { name: "Title" }), { target: { value: "Fund the dry-land pilots" } });
+    fireEvent.change(within(dialog()).getByRole("textbox", { name: "Description" }), {
+      target: { value: "Start in two provinces." },
+    });
+    const sheet = document.querySelector(".iv-sheet") as HTMLElement;
+    const items = [...sheet.querySelectorAll(".iv-sheet-list > li")] as HTMLElement[];
+    expect(items).toHaveLength(2);
+    expect(within(items[0]).getByText("Priority 1 · Joint planning")).toBeInTheDocument();
+    expect(within(items[1]).getByText("Priority 2 · Added by the reader")).toBeInTheDocument();
+    expect(within(items[1]).getByText("Fund the dry-land pilots")).toBeInTheDocument();
+    expect(within(items[1]).getByText("Start in two provinces.")).toBeInTheDocument();
+    expect(items[1].querySelector(".iv-sheet-figures")).toBeNull();
+  });
+
+  it("sends ranks among the recommendations only", () => {
+    renderBrief();
+    fireEvent.click(within(optionsStep()).getByRole("button", { name: "Add a priority" }));
+    fireEvent.change(within(dialog()).getByRole("textbox", { name: "Title" }), { target: { value: "Mine" } });
+    openOption(/forest line/);
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Add to shortlist" }));
+    expect(within(dialog()).getByText("On your shortlist, priority 2 of 2")).toBeInTheDocument();
+    fireEvent.click(within(dialog()).getByRole("button", { name: "Move up" }));
+    // Passing the reader's own priority is no move among the recommendations.
+    expect(within(dialog()).getByText("On your shortlist, priority 1 of 2")).toBeInTheDocument();
+    expect(vi.mocked(sendDecision).mock.calls.map(([a]) => [a.option.id, a.decision, a.rank, a.listSize])).toEqual([
+      ["opt000000002", "selected", 1, 1],
+    ]);
+  });
+});
+
 describe("the order and reading of the block-based recommendations", () => {
   it("come after the others in their group, even when they also cite a target pair", () => {
     const file = parseInterventionsFile({

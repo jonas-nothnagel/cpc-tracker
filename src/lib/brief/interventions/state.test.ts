@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
 import {
+  addOwn,
   discardOrphan,
+  editOwn,
   emptyState,
+  isOwnId,
   moveSelected,
   parseState,
   reconcile,
+  removeOwn,
   selectOption,
   setAsideOption,
   setNote,
@@ -62,12 +66,115 @@ describe("a reader's selection of options", () => {
   });
 
   it("never changes the state it was given", () => {
-    const before = selectOption(emptyState(), A);
+    const before = addOwn(selectOption(emptyState(), A), "Mine", "Text", "own:x");
     const copy = JSON.stringify(before);
     setAsideOption(before, A);
     moveSelected(selectOption(before, B), "b", -1);
     setNote(before, A, "note");
+    addOwn(before, "Another", "", "own:y");
+    editOwn(before, "own:x", "Changed", "Changed");
+    removeOwn(before, "own:x");
     expect(JSON.stringify(before)).toBe(copy);
+  });
+});
+
+describe("a reader's own priorities", () => {
+  const two = [A, B].reduce(selectOption, emptyState());
+
+  it("loads a shortlist saved before own priorities", () => {
+    const raw = JSON.stringify({
+      v: 1,
+      selected: ["a", "b"],
+      setAside: ["c"],
+      notes: { a: "Note on A" },
+      seen: { a: { hash: "h-a", title: "Option A" } },
+      orphans: [],
+    });
+    const state = parseState(raw);
+    expect(state.selected).toEqual(["a", "b"]);
+    expect(state.setAside).toEqual(["c"]);
+    expect(state.notes).toEqual({ a: "Note on A" });
+    expect(state.own).toEqual([]);
+  });
+
+  it("adds one at the end of the shortlist", () => {
+    const state = addOwn(two, "Fund the dry-land pilots", "Text", "own:x");
+    expect(state.selected).toEqual(["a", "b", "own:x"]);
+    expect(state.own).toEqual([{ id: "own:x", title: "Fund the dry-land pilots", text: "Text" }]);
+  });
+
+  it("gives each a fresh id of its own kind", () => {
+    const first = addOwn(emptyState(), "One", "");
+    const second = addOwn(first, "Two", "");
+    const [x, y] = second.own.map((o) => o.id);
+    expect(isOwnId(x)).toBe(true);
+    expect(isOwnId(y)).toBe(true);
+    expect(x).not.toBe(y);
+    expect(isOwnId("opt000000001")).toBe(false);
+  });
+
+  it("ranks and moves with the others", () => {
+    const state = addOwn(two, "Mine", "", "own:x");
+    expect(moveSelected(state, "own:x", -1).selected).toEqual(["a", "own:x", "b"]);
+  });
+
+  it("edits, and holds a title to 120 characters and a text to 4,000", () => {
+    const state = addOwn(two, "Mine", "", "own:x");
+    const edited = editOwn(state, "own:x", "t".repeat(130), "x".repeat(4100));
+    expect(edited.own[0].title).toHaveLength(120);
+    expect(edited.own[0].text).toHaveLength(4000);
+    expect(edited.selected).toEqual(state.selected);
+    expect(editOwn(state, "own:none", "T", "X")).toBe(state);
+    expect(addOwn(two, "t".repeat(130), "", "own:y").own[0].title).toHaveLength(120);
+  });
+
+  it("removing one leaves the others' order", () => {
+    const state = moveSelected(addOwn(two, "Mine", "", "own:x"), "own:x", -1);
+    const removed = removeOwn(state, "own:x");
+    expect(removed.selected).toEqual(["a", "b"]);
+    expect(removed.own).toEqual([]);
+  });
+
+  it("survives reconcile against a list that never held it", () => {
+    const state = moveSelected(addOwn(two, "Mine", "Text", "own:x"), "own:x", -1);
+    expect(reconcile(state, [A, B])).toBe(state);
+    const rebuilt = reconcile(state, [{ ...A, contentHash: "h-a2" }, B]);
+    expect(rebuilt.selected).toEqual(["own:x", "b"]);
+    expect(rebuilt.own).toEqual(state.own);
+  });
+
+  it("survives a round trip", () => {
+    const state = addOwn(setNote(two, A, "Note"), "Mine", "Line one\nLine two", "own:x");
+    expect(parseState(JSON.stringify(state))).toEqual(state);
+  });
+
+  it("keeps own entries and selected in step", () => {
+    const raw = JSON.stringify({
+      v: 1,
+      selected: ["own:gone", "a"],
+      setAside: ["own:y"],
+      notes: {},
+      seen: {},
+      orphans: [],
+      own: [
+        { id: "own:y", title: "Y", text: "" },
+        { id: "bad", title: "Z", text: "" },
+        { id: "own:e", title: " ", text: "  " },
+        { id: "own:n", title: 3, text: "" },
+        { id: "own:y", title: "Y again", text: "" },
+      ],
+    });
+    const state = parseState(raw);
+    expect(state.selected).toEqual(["a", "own:y"]);
+    expect(state.setAside).toEqual([]);
+    expect(state.own).toEqual([{ id: "own:y", title: "Y", text: "" }]);
+  });
+
+  it("reads an unusable list of own priorities as none, keeping the rest", () => {
+    const raw = JSON.stringify({ v: 1, selected: ["a"], setAside: [], notes: {}, seen: {}, orphans: [], own: "x" });
+    const state = parseState(raw);
+    expect(state.selected).toEqual(["a"]);
+    expect(state.own).toEqual([]);
   });
 });
 

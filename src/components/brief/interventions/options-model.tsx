@@ -6,16 +6,21 @@ import { knownRefs, type EvidenceNames } from "@/lib/brief/interventions/evidenc
 import type { Decision } from "@/lib/brief/interventions/feedback";
 import type { OptionsReach } from "@/lib/brief/interventions/reach";
 import {
+  addOwn,
   discardOrphan,
+  editOwn,
   emptyState,
+  isOwnId,
   moveSelected,
   parseState,
   reconcile,
+  removeOwn,
   selectOption,
   setAsideOption,
   setNote,
   storageKey,
   undecide,
+  type OwnPriority,
   type ReaderState,
 } from "@/lib/brief/interventions/state";
 import type { InterventionOption, InterventionsFile } from "@/lib/brief/interventions/types";
@@ -45,6 +50,13 @@ export interface OptionsModel {
   move: (option: InterventionOption, by: -1 | 1) => void;
   note: (option: InterventionOption, text: string) => void;
   discardOrphan: (index: number) => void;
+  /** The reader's own priorities. None of their words is ever sent. */
+  own: OwnPriority[];
+  /** Adds an empty one at the end of the shortlist and opens it. */
+  addOwn: () => void;
+  editOwn: (id: string, title: string, text: string) => void;
+  removeOwn: (id: string) => void;
+  moveOwn: (id: string, by: -1 | 1) => void;
   /** Opens an option in the brief's panel. */
   open: (id: string) => void;
   /** The last decision, for screen readers. */
@@ -52,6 +64,16 @@ export interface OptionsModel {
 }
 
 const Model = createContext<OptionsModel | null>(null);
+
+/**
+ * An option's rank and the shortlist's length as the feedback ledger gets
+ * them: among the recommendations only, so nothing of the reader's own
+ * priorities, not even how many there are, leaves the browser.
+ */
+export function ledgerRank(state: ReaderState, id: string): { rank: number; listSize: number } {
+  const listed = state.selected.filter((x) => !isOwnId(x));
+  return { rank: listed.indexOf(id) + 1, listSize: listed.length };
+}
 
 export function useOptions(): OptionsModel {
   const model = useContext(Model);
@@ -72,6 +94,12 @@ function useStatus() {
   };
 }
 
+/** An own priority's title as the reader reads it, a placeholder while it has none. */
+export function useOwnTitle() {
+  const t = useTranslations("brief.interventions.own");
+  return (own: OwnPriority) => own.title.trim() || t("untitled");
+}
+
 function ModelProvider({
   interventions,
   countryId,
@@ -87,6 +115,9 @@ function ModelProvider({
 }) {
   const locale = useLocale();
   const say = useStatus();
+  const ts = useTranslations("brief.interventions.status");
+  const to = useTranslations("brief.interventions.own");
+  const ownTitle = useOwnTitle();
   const { file } = interventions;
   const options = file.options;
   const [state, setState] = useState<ReaderState>(emptyState);
@@ -137,7 +168,7 @@ function ModelProvider({
       country: countryId,
       option,
       decision,
-      ...(decision === "selected" ? { rank, listSize: next.selected.length } : {}),
+      ...(decision === "selected" ? ledgerRank(next, option.id) : {}),
       locale,
     });
   };
@@ -157,10 +188,36 @@ function ModelProvider({
       const rank = next.selected.indexOf(o.id) + 1;
       setState(next);
       setStatus(say("moved", o, rank));
-      void sendDecision({ country: countryId, option: o, decision: "selected", rank, listSize: next.selected.length, locale });
+      // Passing one of the reader's own priorities is not a move among the
+      // recommendations: the ledger hears nothing of it.
+      const after = ledgerRank(next, o.id);
+      if (after.rank === ledgerRank(state, o.id).rank) return;
+      void sendDecision({ country: countryId, option: o, decision: "selected", ...after, locale });
     },
     note: (o, text) => setState((cur) => setNote(cur, o, text)),
     discardOrphan: (index) => setState((cur) => discardOrphan(cur, index)),
+    // The reader's own priorities stay in this browser: nothing below sends.
+    own: state.own,
+    addOwn: () => {
+      const next = addOwn(state, "", "");
+      setState(next);
+      onOpen(next.own[next.own.length - 1].id);
+    },
+    editOwn: (id, title, text) => setState((cur) => editOwn(cur, id, title, text)),
+    removeOwn: (id) => {
+      const own = state.own.find((o) => o.id === id);
+      if (!own) return;
+      setState(removeOwn(state, id));
+      // One opened and left empty goes without a word.
+      if (own.title.trim() || own.text.trim()) setStatus(to("deleted", { title: ownTitle(own) }));
+    },
+    moveOwn: (id, by) => {
+      const own = state.own.find((o) => o.id === id);
+      const next = moveSelected(state, id, by);
+      if (!own || next === state) return;
+      setState(next);
+      setStatus(ts("moved", { rank: next.selected.indexOf(id) + 1, title: ownTitle(own) }));
+    },
     open: onOpen,
     status,
   };
