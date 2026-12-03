@@ -69,6 +69,8 @@ export function OptionBasis({ basis }: { basis: Basis }) {
                 <div className="sp-row">
                   <span className="sp-area-name">{named(theme.id, theme.name)}</span>
                   <Bar share={theme.targets} max={most} ink="targets" label={n(theme.targets)} />
+                  {/* The bar and its figure are hidden from screen readers; the count is read here. */}
+                  <span className="brief-sr-only">{n(theme.targets)}</span>
                 </div>
               </li>
             ))}

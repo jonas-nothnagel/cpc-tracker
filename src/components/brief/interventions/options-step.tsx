@@ -38,9 +38,11 @@ export function OptionsStep() {
   const { total } = reach;
 
   const misalignmentsOf = (id: string) => reach.byOption[id]?.misalignments ?? 0;
+  // Largest reach first; a recommendation resting on an evidence block shows
+  // no count, so it follows the others in its group.
   const byReach = options
     .filter((o) => reach.byOption[o.id]?.shown)
-    .sort((x, y) => misalignmentsOf(y.id) - misalignmentsOf(x.id));
+    .sort((x, y) => Number(Boolean(x.basis)) - Number(Boolean(y.basis)) || misalignmentsOf(y.id) - misalignmentsOf(x.id));
   const groups = OPTION_KINDS.map((kind) => ({ kind, rows: byReach.filter((o) => o.kind === kind) })).filter(
     (g) => g.rows.length > 0,
   );
