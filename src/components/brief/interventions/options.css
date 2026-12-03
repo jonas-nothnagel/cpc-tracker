@@ -412,8 +412,10 @@
 }
 
 /* The report's own words, under the English of a report written in another
-   language. */
-[data-brief] .iv-quote-original {
+   language; or, on a page in another language, the translation of a report
+   written in English, under its words. */
+[data-brief] .iv-quote-original,
+[data-brief] .iv-quote-translation {
   margin: 0.4rem 0 0;
   font-size: 0.875rem;
   line-height: 1.45;

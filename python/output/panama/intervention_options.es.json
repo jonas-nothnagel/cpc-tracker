@@ -1,0 +1,562 @@
+{
+  "schema": 1,
+  "promptVersion": 5,
+  "provider": "anthropic",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "servedBy": [
+    "claude-opus-5-5"
+  ],
+  "builtAt": "2026-12-01T12:29:59Z",
+  "country": "panama",
+  "countryName": "Panama",
+  "evidenceHash": "cca8ff92cb298c75",
+  "scope": {
+    "docs": [
+      "NP",
+      "PEG",
+      "PENCYT",
+      "PNSH"
+    ],
+    "docLabels": [
+      "NP",
+      "PEG",
+      "PENCYT",
+      "PNSH"
+    ],
+    "docNames": [
+      "Pacto de Panamá con la Naturaleza",
+      "Plan Estratégico de Gobierno 2025-2029",
+      "PENCYT (Science & Innovation Plan)",
+      "Plan Nacional de Seguridad Hídrica"
+    ],
+    "focus": null,
+    "lens": "globe"
+  },
+  "totals": {
+    "targets": 100,
+    "scored": 3613,
+    "flagged": 122,
+    "share": 0.0337669526709106
+  },
+  "asked": {
+    "min": 5,
+    "max": 10
+  },
+  "status": "ok",
+  "options": [
+    {
+      "id": "cb4ec9dcc1fb",
+      "contentHash": "55fbdc024225",
+      "kind": "coordination",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Planificar conjuntamente las rutas de los corredores logísticos con la planificación de las áreas protegidas",
+      "intervention": "Los planificadores ambientales y logísticos podrían evaluar conjuntamente las rutas propuestas de carreteras, puertos y corredores en relación con las áreas protegidas actuales y previstas, así como con las áreas críticas para las especies. El plan maestro de logística mencionado en el plan gubernamental podría ser un ámbito para hacerlo.",
+      "reasoning": "El plan gubernamental tiene por objeto construir corredores logísticos, carreteras, puertos y almacenamiento de petróleo crudo. El pacto por la naturaleza tiene por objeto ampliar las áreas protegidas hasta el 40% de la tierra y proteger las especies nativas prioritarias. Las nuevas rutas pueden atravesar los mismos paisajes, y un plan de uso del suelo de la cuenca del Canal, ya reportado, ya orienta la protección en una zona compartida.",
+      "checkFirst": "Si alguna obra planificada de corredor, puerto o carretera se encuentra dentro de áreas protegidas o áreas críticas para las especies existentes o propuestas, o junto a ellas.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_10",
+            "panama_NP_9",
+            "panama_PEG_1",
+            "panama_PEG_2"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "BTR_5__panama_PEG_1",
+            "panama_NP_10__panama_PEG_1",
+            "panama_NP_9__panama_PEG_1"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "f8e72910f4f1",
+      "contentHash": "0c0027a46a7f",
+      "kind": "coordination",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Elaborar una estimación hídrica compartida para el Canal, los hogares y la agricultura",
+      "intervention": "El programa de inversión del Canal y el plan de seguridad hídrica podrían utilizar una estimación compartida del agua disponible en las cuencas afectadas. Podría abarcar las operaciones del Canal, el suministro a los hogares, la agricultura y la piscicultura, y el probable embalse de Río Indio.",
+      "reasoning": "El plan gubernamental tiene por objeto asegurar el suministro de agua del Canal, incluido el probable embalse de Río Indio. El plan de seguridad hídrica tiene por objeto lograr el acceso universal al agua de calidad y al saneamiento, y el plan de ciencia e innovación tiene por objeto aumentar la productividad agrícola y acuícola. Todos dependen de la misma cantidad finita de agua, y el pacto por la naturaleza también procura planes de cuenca con protección estricta de las zonas de alto valor.",
+      "checkFirst": "De qué cuencas se abastecerían el embalse de Río Indio y las obras conexas, y qué normas de asignación ya se aplican entre el Canal y otros usos del agua.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_9",
+            "panama_PEG_2",
+            "panama_PENCYT_13",
+            "panama_PNSH_1"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "panama_NP_9__panama_PEG_2",
+            "panama_PEG_2__panama_PENCYT_13",
+            "panama_PEG_2__panama_PNSH_1"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "7daca845f845",
+      "contentHash": "13dfbe65ac15",
+      "kind": "implementation_pathway",
+      "area": "implementation",
+      "horizon": "now",
+      "title": "Utilizar estudios de viabilidad de embalses para comprobar la superposición con corredores biológicos",
+      "intervention": "Los estudios a corto plazo para nuevos embalses multipropósito podrían cartografiar la superposición con corredores biológicos, áreas de restauración y áreas críticas para las especies antes de que se definan los diseños. Esto se ajusta a la fase de estudio que el plan de seguridad hídrica ya establece.",
+      "reasoning": "El plan de seguridad hídrica prevé embalses multipropósito en siete ríos identificados, primero mediante estudios y posteriormente mediante construcción. El pacto por la naturaleza tiene por objeto restaurar 100,000 ha, gestionar tres corredores biológicos y proteger especies nativas prioritarias. Los embalses pueden inundar o modificar la tierra y el agua en las mismas cuencas.",
+      "checkFirst": "Si los ríos nombrados para los embalses atraviesan los tres corredores biológicos nombrados, los sitios de restauración o las áreas de especies críticas.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_10",
+            "panama_NP_8",
+            "panama_PNSH_9"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "panama_NP_10__panama_PNSH_9",
+            "panama_NP_8__panama_PNSH_9"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "021d10c58043",
+      "contentHash": "2f3498996a4e",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Añadir controles de especies invasoras a la modernización de aduanas y puertos",
+      "intervention": "Las verificaciones de especies invasoras podrían incorporarse en la labor de digitalización aduanera, incluidos Paperless Customs y el Customs Logistics Integration Program. La modernización de puertos y fronteras podría incluir puntos de inspección para la carga que pueda transportar especies no autóctonas.",
+      "reasoning": "El plan gubernamental tiene por objeto ampliar los puertos, aeropuertos, pasos fronterizos y flujos comerciales. El pacto por la naturaleza tiene por objeto reducir en 10% la tasa a la que llegan y se establecen nuevas especies invasoras. Un mayor volumen de carga y de conexiones de transporte puede abrir más rutas para las especies no autóctonas.",
+      "checkFirst": "Qué organismos realizan ahora controles de bioseguridad en puertos, aeropuertos y pasos fronterizos, y si los sistemas aduaneros previstos pueden contener esa información.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_12",
+            "panama_PEG_1",
+            "panama_PEG_2"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "panama_NP_12__panama_PEG_1",
+            "panama_NP_12__panama_PEG_2"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "d2ecc197d458",
+      "contentHash": "bc6bb3e6b38e",
+      "kind": "funding_pathway",
+      "area": "finance",
+      "horizon": "now",
+      "title": "Revisar las partidas presupuestarias de acuicultura y maricultura en función de las normas sobre especies y ubicación",
+      "intervention": "Las partidas presupuestarias para la acuicultura rural, la maricultura y la infraestructura de piscicultura podrían interpretarse en relación con los objetivos sobre especies invasoras, áreas protegidas y restauración costera. Las condiciones de gasto podrían incluir la evaluación de especies y la ubicación fuera de zonas estrictamente protegidas o de restauración.",
+      "reasoning": "Estas partidas presupuestarias financian equipos, suministros e infraestructura para ampliar la acuicultura y la maricultura. El pacto por la naturaleza tiene por objeto reducir las nuevas especies invasoras, proteger estrictamente las aguas marinas y continentales, y restaurar los manglares en las zonas costeras vulnerables. Las especies cultivadas no autóctonas o los nuevos emplazamientos de explotación pueden ir en contra de estos objetivos.",
+      "checkFirst": "Qué especies cultivan estos programas y dónde se ubican las explotaciones financiadas en relación con las áreas protegidas y las zonas de restauración costera.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_12",
+            "panama_NP_29",
+            "panama_NP_9"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "BER_1-26-1-1-1-34__panama_NP_12",
+            "BER_1-26-1-1-1-34__panama_NP_9",
+            "BER_1-26-1-1-1-35__panama_NP_12",
+            "BER_1-26-1-1-1-3__panama_NP_12",
+            "BER_1-26-1-1-1-3__panama_NP_29"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "6fa367d286e9",
+      "contentHash": "9abb268659d7",
+      "kind": "funding_pathway",
+      "area": "finance",
+      "horizon": "now",
+      "title": "Incluir líneas de apoyo a la ganadería en la revisión de los incentivos",
+      "intervention": "El inventario de incentivos en el marco del pacto por la naturaleza podría incluir líneas de apoyo a la ganadería, como el mejoramiento de ganado bovino y caprino y los servicios de salud animal. Cada línea podría analizarse en función de su efecto sobre la conversión de bosques dentro de los corredores biológicos.",
+      "reasoning": "El pacto por la naturaleza tiene por objeto identificar todos los incentivos perjudiciales para la biodiversidad y poner fin a la expansión no planificada de las explotaciones agrícolas hacia los bosques en corredores biológicos. Varias líneas de apoyo a la ganadería pueden fomentar el crecimiento de los hatos en esos paisajes. El informe nacional señala que dicho inventario requiere un seguimiento presupuestario y una verificación de los efectos directos e indirectos.",
+      "checkFirst": "Si los programas ganaderos financiados por estas líneas operan en los corredores biológicos o cerca de ellos, o en suelos orgánicos identificados.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_20",
+            "panama_NP_22",
+            "panama_NP_8"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "BER_0-10-0-3-3-1__panama_NP_8",
+            "BER_0-10-1-2-2-12__panama_NP_8",
+            "BER_0-10-1-2-2-4__panama_NP_22",
+            "BER_0-10-1-2-2-4__panama_NP_8"
+          ]
+        },
+        {
+          "type": "nationalTarget",
+          "ids": [
+            "NT14"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "quote": {
+        "row": "NT14",
+        "text": "Esto suele requerir trazabilidad presupuestaria, revisión de normas, y evaluación de efectos directos e indirectos sobre biodiversidad (Secretaría del CDB, s. f.).",
+        "textEn": "This usually requires budget traceability, review of regulations, and assessment of direct and indirect effects on biodiversity (CBD Secretariat, n.d.)."
+      }
+    },
+    {
+      "id": "fcd77030904e",
+      "contentHash": "bd2aa4fc9470",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "now",
+      "title": "Utilizar mapas de turberas y humedales para examinar la vivienda y la subdivisión de tierras",
+      "intervention": "Los mapas de humedales y turberas podrían utilizarse para examinar proyectos de vivienda, solicitudes de subdivisión de tierras y de segregación de explotaciones agrícolas. El nuevo marco jurídico de uso del suelo en el plan gubernamental podría incorporar este examen.",
+      "reasoning": "El plan gubernamental tiene por objeto ampliar la vivienda, la subdivisión de tierras y los servicios de tierras en todas las provincias. El pacto por la naturaleza tiene por objeto proteger el 70% de las turberas y humedales identificados. El informe nacional señala que los mapas actualizados de estos suelos constituyen un desafío principal.",
+      "checkFirst": "Hasta qué punto los mapas actuales de turberas y humedales cubren las áreas donde se prevé la construcción de viviendas o la subdivisión de tierras.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_22",
+            "panama_PEG_14"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "panama_NP_22__panama_PEG_14"
+          ]
+        },
+        {
+          "type": "nationalTarget",
+          "ids": [
+            "NT16"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "partly",
+        "unsupportedClaims": [
+          "El plan gubernamental tiene por objeto ampliar ... la subdivisión de tierras ... en todas las provincias (el plan solo digitaliza los servicios de subdivisión de tierras; «todas las provincias» se refiere a las soluciones de vivienda)"
+        ]
+      },
+      "quote": {
+        "row": "NT16",
+        "text": "Sin delimitación técnica clara, medir el “70% protegido” resulta complejo.",
+        "textEn": "Without clear technical delimitation, measuring the “70% protected” is complex."
+      }
+    },
+    {
+      "id": "b7e7eb59f3de",
+      "contentHash": "26dea49b2bfa",
+      "kind": "implementation_pathway",
+      "area": "implementation",
+      "horizon": "now",
+      "title": "Basarse en el inventario de humedales al planificar obras portuarias y costeras",
+      "intervention": "La modernización portuaria y las obras viales costeras podrían planificarse utilizando el inventario nacional de humedales y las zonas prioritarias del plan de adaptación costera. Las obras en esas zonas podrían ubicarse y programarse para evitar los sitios de restauración de manglares y humedales.",
+      "reasoning": "El plan gubernamental tiene por objeto modernizar los puertos, incluidos los puertos provinciales más pequeños, y construir carreteras y almacenamiento de petróleo. El pacto por la naturaleza tiene por objeto restaurar manglares, dunas y humedales costeros en zonas costeras prioritarias. El informe nacional menciona la infraestructura costera entre las presiones sobre los humedales y los manglares.",
+      "checkFirst": "Si el inventario nacional de humedales está lo suficientemente avanzado como para orientar la ubicación de puertos, y cuáles de las obras portuarias previstas se encuentran en zonas costeras prioritarias.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_29",
+            "panama_NP_32",
+            "panama_PEG_1"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "panama_NP_29__panama_PEG_1"
+          ]
+        },
+        {
+          "type": "nationalTarget",
+          "ids": [
+            "NT26"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "quote": {
+        "row": "NT26",
+        "text": "La expansión urbana, infraestructura costera y actividades agropecuarias afectan humedales y manglares.",
+        "textEn": "Urban expansion, coastal infrastructure, and agricultural and livestock activities affect wetlands and mangroves."
+      }
+    },
+    {
+      "id": "c57bbce8000b",
+      "contentHash": "636131448d8f",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "next_revision",
+      "title": "Considerar criterios de ubicación para las obras fluviales en el próximo plan hídrico",
+      "intervention": "La próxima revisión del plan de seguridad hídrica podría abordar cómo se emplazan las obras de dragado, canalización fluvial y drenaje en cuencas hidrográficas protegidas o de alto valor. También podría considerar cómo dichas obras se relacionan con los nuevos corredores de transporte.",
+      "reasoning": "El plan de seguridad hídrica incluye dragado, canalización de ríos y drenaje urbano para reducir el riesgo de inundación. El pacto por la naturaleza tiene por objeto la protección estricta y la conectividad ecológica en cuencas hidrográficas prioritarias, mientras que el plan gubernamental construye carreteras y puertos que pueden compartir zonas propensas a inundaciones. Sin normas comunes de ubicación, las obras fluviales y los corredores pueden desvincularse de la protección de las cuencas hidrográficas.",
+      "checkFirst": "Si los permisos ambientales vigentes ya establecen normas de ubicación para las obras fluviales dentro de las áreas protegidas y las cuencas hidrográficas prioritarias.",
+      "evidence": [
+        {
+          "type": "target",
+          "ids": [
+            "panama_NP_9",
+            "panama_PEG_1",
+            "panama_PNSH_11"
+          ]
+        },
+        {
+          "type": "pair",
+          "ids": [
+            "panama_NP_9__panama_PNSH_11",
+            "panama_PEG_1__panama_PNSH_11"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      }
+    },
+    {
+      "id": "26ba7c0823a0",
+      "contentHash": "f1ef762cf8ba",
+      "kind": "funding_pathway",
+      "area": "finance",
+      "horizon": "now",
+      "title": "Mapear cómo se financian las metas de planificación y financiación de la biodiversidad",
+      "intervention": "Mapear qué presupuestos financian las metas sobre planificación y financiación de la biodiversidad, incluidos los presupuestos fuera del gasto en biodiversidad revisado. Esto podría hacerse en el proceso presupuestario anual, etiquetando las partidas que sirven a estas metas.",
+      "reasoning": "La planificación y financiación de la biodiversidad concentra 38% de las metas ubicadas en un área en los cuatro documentos, pero 14% del gasto en biodiversidad revisado para 2016-2024. Las partidas revisadas en esta área son en su mayoría funciones generales, como administraciones regionales, servicios administrativos, administración de personal, cooperación técnica y asesoría jurídica. Esta brecha muestra dónde se sitúa el dinero revisado, no si las metas están financiadas, ya que otros presupuestos pueden financiarlas.",
+      "checkFirst": "Una persona experta podría confirmar qué ministerios y fondos, fuera de las líneas de biodiversidad revisadas, ya financian el trabajo de planificación y financiación, y si esas líneas pueden rastrearse hasta metas específicas.",
+      "evidence": [
+        {
+          "type": "areaSpending",
+          "ids": [
+            "spend:globe_5"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "partly",
+        "unsupportedClaims": [
+          "Las partidas revisadas en esta área son en su mayoría funciones generales (la evidencia nombra solo cinco de 35 partidas; las otras 30 no se muestran)"
+        ]
+      },
+      "basis": {
+        "type": "spending",
+        "lens": "globe",
+        "area": "globe_5",
+        "areaName": "Biodiversity planning and finance",
+        "targets": 38,
+        "placed": 99,
+        "targetShare": 0.3838383838383838,
+        "spendShare": 0.14287135913569116,
+        "years": [
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "byDocument": {
+          "Pacto de Panamá con la Naturaleza": 17,
+          "Plan Estratégico de Gobierno 2025-2029": 10,
+          "PENCYT (Science & Innovation Plan)": 8,
+          "Plan Nacional de Seguridad Hídrica": 3
+        },
+        "lines": [
+          "Regional Administrations",
+          "Administrative Services",
+          "Personnel Administration",
+          "Technical Cooperation",
+          "Legal Advisory",
+          "Senior Management and Coordination",
+          "General Secretariat",
+          "Planning",
+          "Development of the Panama Country Action Plan with Euroclima",
+          "Strengthening Prepar. of the Implem. of the National REDD Strategy",
+          "Strengthening Preparation for the Implementation of the National REDD Strategy",
+          "Geomatics",
+          "Environmental Planning and Policy",
+          "Indigenous Peoples",
+          "United Nations Environment Programme - PNUMA",
+          "Environmental Assessment and Planning",
+          "Development of the National Platform for Climate Transfer in Panama",
+          "Strengthening and Modernization of the Institutional Structure",
+          "Environmental Affairs",
+          "Strengthening Logistic Support",
+          "Strengthening Third Communication on Climate Change",
+          "Climate Change and Desertification",
+          "Strengthening and Modernization of Environmental Management of Panama",
+          "Development of the Agroecological Zoning Program",
+          "Strengthening International Event OUR OCEANS 2021",
+          "National Enablement of Data, Voice and Video",
+          "Environmental Economics",
+          "Enforcement Court",
+          "Contribution for the Protection and Obtaining of Plants",
+          "Development of the Fourth National Communication on Climate Change",
+          "Environmental Policy and Strategy",
+          "Strengthening Climate Change in Panama",
+          "Development and Updating of the National Atlas",
+          "Environmental Economics and Statistics",
+          "Institutional Development"
+        ],
+        "areas": [
+          {
+            "id": "globe_5",
+            "name": "Biodiversity planning and finance",
+            "targetShare": 0.3838383838383838,
+            "spendShare": 0.14287135913569116
+          },
+          {
+            "id": "globe_9",
+            "name": "Sustainable use",
+            "targetShare": 0.1919191919191919,
+            "spendShare": 0.25509804021510335
+          },
+          {
+            "id": "globe_4",
+            "name": "Green economy",
+            "targetShare": 0.16161616161616163,
+            "spendShare": 0.03717490655614994
+          },
+          {
+            "id": "globe_6",
+            "name": "Pollution management",
+            "targetShare": 0.08080808080808081,
+            "spendShare": 0.043436538282902684
+          },
+          {
+            "id": "globe_2",
+            "name": "Biodiversity awareness and knowledge",
+            "targetShare": 0.06060606060606061,
+            "spendShare": 0.04844183091926746
+          },
+          {
+            "id": "globe_8",
+            "name": "Restoration",
+            "targetShare": 0.050505050505050504,
+            "spendShare": 0.08603189737910973
+          },
+          {
+            "id": "globe_7",
+            "name": "Protected areas and other conservation measures",
+            "targetShare": 0.04040404040404041,
+            "spendShare": 0.11769168164161181
+          },
+          {
+            "id": "globe_3",
+            "name": "Biosafety",
+            "targetShare": 0.020202020202020204,
+            "spendShare": 0.15100951694305828
+          },
+          {
+            "id": "globe_1",
+            "name": "Access and benefit sharing",
+            "targetShare": 0.010101010101010102,
+            "spendShare": 0.0
+          }
+        ]
+      }
+    }
+  ],
+  "rejected": [],
+  "corrections": [
+    "option 7 \"Use peatland and wetland maps to screen housing and land subdivision\": intervention: has a sentence of 31 words, at most 30"
+  ],
+  "calls": {
+    "draft": 1,
+    "retry": 1,
+    "check": 9,
+    "topUp": 0
+  },
+  "additions": [
+    {
+      "promptVersion": 6,
+      "builtAt": "2026-12-02T15:45:53Z",
+      "blocks": [
+        "spend:globe_5"
+      ],
+      "model": "claude-opus-5-5",
+      "servedBy": [
+        "claude-opus-5-5"
+      ],
+      "calls": {
+        "add": 1,
+        "retry": 0,
+        "check": 1
+      },
+      "rejected": []
+    }
+  ]
+}

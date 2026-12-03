@@ -77,7 +77,7 @@ describe("the names behind the ids a list of options cites", () => {
 
   it("leaves out what the country's data does not hold", () => {
     const empty = evidenceNames(file, { targets: [], alignment: [] }, { ...source, lenses: [], documents: [] }, []);
-    expect(empty).toEqual({ pairs: {}, items: {}, rows: {}, docPairs: {}, areas: {}, contracts: {} });
+    expect(empty).toEqual({ pairs: {}, items: {}, rows: {}, docPairs: {}, areas: {}, categories: {}, contracts: {} });
   });
 
   it("gives the page every id it may mark in the AI's text", () => {
