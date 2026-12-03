@@ -515,6 +515,8 @@ describe("a reader's own priorities", () => {
     expect(within(dialog()).getByText("On your shortlist, priority 1 of 1")).toBeInTheDocument();
     const [own] = ownRows();
     expect(own.closest("tbody")?.querySelector(".iv-group")?.textContent).toBe("Added by the reader");
+    // The table's last group, after every kind of recommendation.
+    expect(own.closest("tbody")).toBe([...optionsStep().querySelectorAll("tbody")].at(-1));
     expect(own).toHaveTextContent("Fund the dry-land pilots");
     expect(own.querySelector(".iv-priority")).toHaveTextContent("Priority 1");
     expect(own.querySelector(".iv-dot")).toBeNull();
