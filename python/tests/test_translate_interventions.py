@@ -226,6 +226,13 @@ def test_quote_translation_kept_only_word_for_word():
     assert "translation" not in out["options"][1]["quote"]
     assert report["quotes"] == {"c23adc80231e": "not word for word"}
 
+    def fragment(call):
+        return "байна." if "PASSAGE" in call["user"] else mongolian(call)
+
+    out, report = run(FILE, "mn", fake(fragment), overlay)
+    assert "translation" not in out["options"][1]["quote"]
+    assert report["quotes"] == {"c23adc80231e": "too short for the quote"}
+
     ask = fake(spanish)
     out, _report = run(FILE, "es", ask, None)
     assert out["options"][1]["quote"] == QUOTED["quote"]

@@ -74,6 +74,9 @@ GLOSSARY_RULE = "- Where the text names one of these, use the name given, capita
 DOCUMENT_RULE = "- Where the text names one of these documents, use the name given: {pairs}."
 CLAIM_CONTEXT = "- The text is a note on this recommendation, given for context only; return the translation of the note alone: {option}"
 RETRY_NOTE = "\n\nAn earlier translation of it broke these rules: {issues}. Follow every rule."
+# The translation of a quote is at least half its length (Mongolian runs
+# 0.9 to 1.2 times the English on today's quotes).
+QUOTE_MIN_SHARE = 0.5
 QUOTE_SYSTEM = (
     "You are given a passage of a country's 7th National Report to the Convention on Biological Diversity "
     "in English, and the {language} translation of the whole text it comes from. Return the part of the "
@@ -282,11 +285,14 @@ async def translate_list(
         ]
         for option, answer in zip(quoted, await ask(calls, QUOTE_NAMESPACE.format(locale=locale))):
             found = _norm(answer)
-            if found and found in _norm(overlay[option["quote"]["row"]]):
+            if not found or found not in _norm(overlay[option["quote"]["row"]]):
+                quotes[option["id"]] = "not word for word"
+            elif len(found) < QUOTE_MIN_SHARE * len(option["quote"]["text"]):
+                # A fragment of the translation stands in it word for word too.
+                quotes[option["id"]] = "too short for the quote"
+            else:
                 option["quote"]["translation"] = found
                 quotes[option["id"]] = "kept"
-            else:
-                quotes[option["id"]] = "not word for word"
 
     assert skeleton(out) == skeleton(english), "a field outside the prose changed"
     return out, {"texts": len(sources), "retried": len(bad), "quotes": quotes}
