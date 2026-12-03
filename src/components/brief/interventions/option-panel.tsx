@@ -7,6 +7,7 @@ import { useEvidenceLines } from "./evidence-lines";
 import { useOptions } from "./options-model";
 import { RefText, usePlainText, useRefName, useRefs } from "./ref-text";
 import { useFigures } from "./figures";
+import { OptionBasis } from "./option-basis";
 import { OptionClash } from "./option-clash";
 
 /** The longest analysis the field takes. */
@@ -59,10 +60,15 @@ export function OptionPanel({ id, onBack, onClose }: { id: string; onBack?: () =
         <h2 className="brief-panel-title">
           <RefText text={option.title} plain />
         </h2>
-        {reach && <p className="brief-panel-sub">{figures(reach, true)}</p>}
+        {/* An option resting on a block acts on no target pair: its figures are the block's. */}
+        {reach && !option.basis && <p className="brief-panel-sub">{figures(reach, true)}</p>}
       </DrawerHeader>
       <div className="brief-panel-body">
-        <OptionClash option={option} contracts={reach?.contracts ?? 0} />
+        {option.basis ? (
+          <OptionBasis basis={option.basis} />
+        ) : (
+          <OptionClash option={option} contracts={reach?.contracts ?? 0} />
+        )}
 
         <section className="brief-cmp-ai brief-panel-ai">
           <div className="brief-panel-note">

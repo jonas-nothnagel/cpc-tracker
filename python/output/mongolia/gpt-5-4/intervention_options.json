@@ -369,6 +369,204 @@
       "synthesisedTargets": [
         "SECTORAL_10"
       ]
+    },
+    {
+      "id": "a5ae2436c565",
+      "contentHash": "623977190d5f",
+      "kind": "funding_pathway",
+      "area": "finance",
+      "horizon": "now",
+      "title": "Map which budgets pay for sustainable use targets",
+      "intervention": "Map which budgets pay for the sustainable use targets, including agriculture, water and food budgets outside the biodiversity spending review. This could be done during annual budget preparation and the next biodiversity finance review.",
+      "reasoning": "Sustainable use holds 44% of the targets placed in a thematic area, but 10% of the reviewed biodiversity spending for 2020-2021. The Food Supply and Security Measures alone hold 24 of these 75 targets. The review covers biodiversity-relevant budget lines only, so other budgets may already pay for many of these targets.",
+      "checkFirst": "Which agriculture, water and food-security budget lines outside the biodiversity spending review fund the sustainable use targets, and how those lines are recorded.",
+      "evidence": [
+        {
+          "type": "area",
+          "ids": [
+            "globe:globe_9"
+          ]
+        },
+        {
+          "type": "areaSpending",
+          "ids": [
+            "spend:globe_9"
+          ]
+        }
+      ],
+      "confidence": "medium",
+      "check": {
+        "verdict": "supported",
+        "unsupportedClaims": []
+      },
+      "basis": {
+        "type": "spending",
+        "lens": "globe",
+        "area": "globe_9",
+        "areaName": "Sustainable use",
+        "targets": 75,
+        "placed": 172,
+        "targetShare": 0.436046511627907,
+        "spendShare": 0.09691779366528132,
+        "years": [
+          2020,
+          2021
+        ],
+        "byDocument": {
+          "Vision 2050": 10,
+          "Nationally Determined Contribution": 16,
+          "National targets for implementation of the Paris Agreement": 2,
+          "National biodiversity targets for 2030": 1,
+          "National Adaptation Plan to Climate Change": 7,
+          "Food Supply and Security Measures": 24,
+          "LDN Targets": 13,
+          "Investing in Land Degradation Neutrality": 2
+        },
+        "lines": [
+          "Environment protection, recovery",
+          "Afforestation",
+          "Water resource, lake and river management"
+        ],
+        "areas": [
+          {
+            "id": "globe_9",
+            "name": "Sustainable use",
+            "targetShare": 0.436046511627907,
+            "spendShare": 0.09691779366528132
+          },
+          {
+            "id": "globe_5",
+            "name": "Biodiversity planning and finance",
+            "targetShare": 0.22093023255813954,
+            "spendShare": 0.10182117830689551
+          },
+          {
+            "id": "globe_6",
+            "name": "Pollution management",
+            "targetShare": 0.0872093023255814,
+            "spendShare": 0.6130244219778345
+          },
+          {
+            "id": "globe_4",
+            "name": "Green economy",
+            "targetShare": 0.0872093023255814,
+            "spendShare": 0.0
+          },
+          {
+            "id": "globe_2",
+            "name": "Biodiversity awareness and knowledge",
+            "targetShare": 0.05813953488372093,
+            "spendShare": 0.13812417408100525
+          },
+          {
+            "id": "globe_7",
+            "name": "Protected areas and other conservation measures",
+            "targetShare": 0.046511627906976744,
+            "spendShare": 0.04708032452642378
+          },
+          {
+            "id": "globe_8",
+            "name": "Restoration",
+            "targetShare": 0.046511627906976744,
+            "spendShare": 0.00303210744255943
+          },
+          {
+            "id": "globe_3",
+            "name": "Biosafety",
+            "targetShare": 0.011627906976744186,
+            "spendShare": 0.0
+          },
+          {
+            "id": "globe_1",
+            "name": "Access and benefit sharing",
+            "targetShare": 0.005813953488372093,
+            "spendShare": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "b7f1ed00182c",
+      "contentHash": "1244d20b80ae",
+      "kind": "policy_adjustment",
+      "area": "alignment",
+      "horizon": "next_revision",
+      "title": "Review how future plans address access to justice and defenders",
+      "intervention": "Consider, in the next revision of the national biodiversity targets and the climate plans, how access to justice and the safety of people defending the environment are addressed. This could draw on existing laws and complaint processes.",
+      "reasoning": "Of 178 targets in the documents in scope, 27 engage at least one human rights theme. None engages access to justice or environmental human rights defenders. Laws and documents outside this analysis may already cover both themes, and the themes are a draft under expert review.",
+      "checkFirst": "Whether national laws on environmental protection, public complaints or courts already cover access to justice and protection of environmental defenders, and whether the draft themes hold after expert review.",
+      "evidence": [
+        {
+          "type": "lensCoverage",
+          "ids": [
+            "coverage:hr"
+          ]
+        }
+      ],
+      "confidence": "low",
+      "check": {
+        "verdict": "partly",
+        "unsupportedClaims": [
+          "This could draw on existing laws and complaint processes"
+        ]
+      },
+      "basis": {
+        "type": "coverage",
+        "lens": "hr",
+        "themes": [
+          {
+            "id": "hr_information_education",
+            "name": "Information and education",
+            "targets": 11
+          },
+          {
+            "id": "hr_participation",
+            "name": "Free, meaningful and active public participation",
+            "targets": 8
+          },
+          {
+            "id": "hr_access_justice",
+            "name": "Access to justice",
+            "targets": 0
+          },
+          {
+            "id": "hr_indigenous_local_communities",
+            "name": "Indigenous Peoples and local communities",
+            "targets": 5
+          },
+          {
+            "id": "hr_gender_equality",
+            "name": "Gender equality",
+            "targets": 5
+          },
+          {
+            "id": "hr_children_youth",
+            "name": "Children and youth",
+            "targets": 7
+          },
+          {
+            "id": "hr_defenders",
+            "name": "Environmental Human Rights Defenders",
+            "targets": 0
+          },
+          {
+            "id": "hr_business",
+            "name": "Businesses",
+            "targets": 3
+          },
+          {
+            "id": "hr_disabilities",
+            "name": "Rights of Persons with Disabilities",
+            "targets": 2
+          }
+        ],
+        "engaged": 27,
+        "total": 178,
+        "budgetLines": {
+          "engaging": 0,
+          "read": 14
+        }
+      }
     }
   ],
   "rejected": [],
@@ -378,5 +576,61 @@
     "retry": 0,
     "check": 9,
     "topUp": 0
-  }
+  },
+  "additions": [
+    {
+      "promptVersion": 6,
+      "builtAt": "2026-12-02T15:45:36Z",
+      "blocks": [
+        "spend:globe_9",
+        "coverage:hr"
+      ],
+      "model": "claude-opus-5-5",
+      "servedBy": [
+        "claude-opus-5-5"
+      ],
+      "calls": {
+        "add": 1,
+        "retry": 1,
+        "check": 2
+      },
+      "rejected": []
+    },
+    {
+      "promptVersion": 6,
+      "builtAt": "2026-12-02T16:17:22Z",
+      "blocks": [
+        "spend:globe_9",
+        "coverage:hr"
+      ],
+      "model": "claude-opus-5-5",
+      "servedBy": [
+        "claude-opus-5-5"
+      ],
+      "calls": {
+        "add": 1,
+        "retry": 0,
+        "check": 2
+      },
+      "rejected": []
+    },
+    {
+      "promptVersion": 6,
+      "builtAt": "2026-12-03T10:43:31Z",
+      "blocks": [
+        "spend:globe_9",
+        "coverage:hr"
+      ],
+      "model": "claude-opus-5-5",
+      "servedBy": [
+        "claude-opus-5-5"
+      ],
+      "calls": {
+        "add": 1,
+        "retry": 1,
+        "check": 2
+      },
+      "rejected": []
+    }
+  ]
 }

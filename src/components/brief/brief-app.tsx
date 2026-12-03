@@ -194,8 +194,16 @@ export function BriefApp({
   const lensName = selection.lens ? lensNameOf(source.lenses, selection.lens, tl) : null;
   // The options' reach follows the documents the brief shows, like every figure in it.
   const reach = useMemo(
-    () => (interventions ? optionsReach(interventions.file.options, interventions.names, scope) : null),
-    [interventions, scope],
+    () =>
+      interventions
+        ? optionsReach(
+            interventions.file.options,
+            interventions.names,
+            scope,
+            source.documents.filter((d) => d.defaultOn).map((d) => d.id),
+          )
+        : null,
+    [interventions, scope, source.documents],
   );
   // The explorer, and a comparison a shared link opens beside its centre (the
   // ring opens anew with it).

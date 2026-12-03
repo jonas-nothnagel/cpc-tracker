@@ -949,7 +949,8 @@ function LineList({ lines, money, lacking, label }: { lines: SpendingLine[]; mon
   );
 }
 
-function Bar({ share, max, ink, label }: { share: number; max: number; ink: "targets" | "spend" | "apart"; label: string }) {
+/** A bar and its figure, as the spending section draws them (also in a recommendation's panel). */
+export function Bar({ share, max, ink, label }: { share: number; max: number; ink: "targets" | "spend" | "apart"; label: string }) {
   return (
     <span className="sp-cell" aria-hidden="true">
       <span className="sp-bar-line" data-ink={ink}>

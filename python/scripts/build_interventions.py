@@ -18,6 +18,12 @@ and books the run in the footprint ledger.
     python scripts/build_interventions.py --evidence-only
     python scripts/build_interventions.py --evidence-only --targets-file mongolia-targets.json
 
+    # piece 2 of the plan of 2 December 2026: one more option per evidence block
+    # (the spending table, the human rights themes), appended to the list on disk
+    python scripts/build_interventions.py --add --print-prompt --targets-file countryx-targets.json
+    python scripts/build_interventions.py --add --estimate --targets-file countryx-targets.json
+    python scripts/build_interventions.py --add --targets-file countryx-targets.json
+
     # print the prompts, their provenance and one country's evidence pack
     python scripts/build_interventions.py --print-prompt --targets-file mongolia-targets.json
     python scripts/build_interventions.py --print-prompt --targets-file panama-targets.json \
@@ -37,6 +43,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.config import all_targets_files, resolve_out_dir, stem_for  # noqa: E402
+from src.intervention_blocks import evidence_blocks, with_blocks  # noqa: E402
 from src.intervention_evidence import (  # noqa: E402
     build_evidence_index,
     render_pack,
@@ -47,6 +54,7 @@ from src.intervention_prompts import (  # noqa: E402
     CHECK_SYSTEM,
     DRAFT_SYSTEM,
     PROMPT_VERSION,
+    add_user,
     draft_user,
     provenance,
 )
@@ -54,11 +62,14 @@ from src.synthesize_interventions import (  # noqa: E402
     CHARS_PER_TOKEN,
     INPUT_USD_PER_MTOK,
     OUTPUT_USD_PER_MTOK,
+    OPTIONS_FILE,
     ClaudeCaller,
     book_run,
     claude_ready,
     estimate,
+    estimate_additions,
     generate,
+    generate_additions,
     write_options,
 )
 
@@ -181,6 +192,85 @@ async def run_generate(stem: str, docs: list[str] | None, focus: dict[str, str] 
     print(f"  wrote {path}")
 
 
+def _existing(stem: str) -> tuple[Path, dict]:
+    out = resolve_out_dir(stem)
+    path = out / OPTIONS_FILE if out else None
+    if path is None or not path.exists():
+        raise SystemExit(f"{stem}: no {OPTIONS_FILE} to add to")
+    return path, json.loads(path.read_text(encoding="utf-8"))
+
+
+def _add_inputs(stem: str) -> tuple[dict, dict, list[dict], list[dict]]:
+    """The index, the pack with its blocks (default documents), the blocks and the options kept."""
+    index = build_evidence_index(stem)
+    blocks = evidence_blocks(index)
+    pack = with_blocks(select_pack(index), blocks)
+    _, existing = _existing(stem)
+    kept = [
+        {"title": o["title"], "kind": o["kind"], "ids": [i for g in o["evidence"] for i in g["ids"]]}
+        for o in existing["options"] if "basis" not in o
+    ]
+    return index, pack, blocks, kept
+
+
+def add_review_text(stem: str) -> str:
+    """What the add call sends, word for word, before anything is sent."""
+    index, pack, blocks, kept = _add_inputs(stem)
+    if not blocks:
+        return f"{stem}: no evidence block (no review and every human rights theme has a target); nothing to add.\n"
+    user = add_user([b["id"] for b in blocks], kept, render_pack(pack))
+    est = estimate_additions(pack, kept)
+    parts = [
+        f"# Policy intervention options: the add call ({index['countryName']})",
+        f"Prompt version {PROMPT_VERSION}. Evidence hash {index['evidenceHash']}. No model has been called.",
+        f"Blocks: {', '.join(b['id'] for b in blocks)}. Draft call input about {est['draftInputTokens']:,} tokens; "
+        f"the run costs at most US${est['upperUsd']:.2f} at Opus 5.5 list prices.",
+        "## Where each block of prompt text comes from",
+        "\n".join(f"- {row['block']}: {row['source']}" for row in provenance()),
+        "## Draft prompt (system), verbatim",
+        "```text\n" + DRAFT_SYSTEM + "\n```",
+        "## Check prompt (system), verbatim",
+        "```text\n" + CHECK_SYSTEM + "\n```",
+        "## The evidence blocks, as the pack prints them",
+        "\n\n".join("```text\n" + b["text"] + "\n```" for b in blocks),
+        "## Add call (user message), verbatim",
+        "```text\n" + user + "\n```",
+    ]
+    return "\n\n".join(parts) + "\n"
+
+
+async def run_add(stem: str) -> None:
+    index, pack, blocks, kept = _add_inputs(stem)
+    if not blocks:
+        print(f"{stem}: no evidence block; nothing to add")
+        return
+    est = estimate_additions(pack, kept)
+    print(f"{stem}: the add call reads about {est['draftInputTokens']:,} tokens; at most US${est['upperUsd']:.2f}")
+    if est["upperUsd"] > ASK_ABOVE_USD:
+        raise SystemExit(f"above US${ASK_ABOVE_USD:.0f}: ask the project lead before running this")
+    if not claude_ready():
+        raise SystemExit("ANTHROPIC_API_KEY is not set: this step runs on Claude Opus 5.5 and has no other model yet")
+    path, existing = _existing(stem)
+    run_id = f"interventions:{stem}:add"
+    caller = ClaudeCaller()
+    try:
+        result = await generate_additions(index, pack, existing, call=caller)
+    finally:
+        book_run(run_id, stem, caller.usage)
+        await caller.close()
+    path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    last = result["additions"][-1]
+    added = [o for o in result["options"] if "basis" in o]
+    usage = caller.usage
+    print(f"{stem}: {len(added)} added for {', '.join(last['blocks'])}, {len(last['rejected'])} rejected")
+    print(f"  calls {last['calls']}, answered by {', '.join(last['servedBy']) or 'no model'}")
+    print(
+        f"  model calls {usage['calls']} ({usage['cached']} from the cache), about US${spent_usd(usage):.2f}; "
+        + (f"booked as {run_id}" if usage["calls"] else "nothing to book")
+    )
+    print(f"  wrote {path}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--targets-file", action="append", help="a country's targets file; repeatable (default: every country)")
@@ -188,16 +278,37 @@ def main() -> None:
     parser.add_argument("--print-prompt", action="store_true", help="print prompts, provenance and the evidence pack")
     parser.add_argument("--estimate", action="store_true", help="print what a run can cost at most; no model call")
     parser.add_argument("--generate", action="store_true", help="draft, check and write one country's list (paid)")
+    parser.add_argument(
+        "--add", action="store_true",
+        help="one more option per evidence block, appended to the list (paid); with --print-prompt or --estimate, no call",
+    )
     parser.add_argument("--docs", help="comma-separated document ids (default: the brief's default selection)")
     parser.add_argument("--focus", help="docPair:A:B, area:ID or target:ID")
     parser.add_argument("--out", type=Path, help="write to this file (required for --generate with --docs or --focus)")
     args = parser.parse_args()
-    if not (args.evidence_only or args.print_prompt or args.estimate or args.generate):
-        parser.error("pass one of --evidence-only, --print-prompt, --estimate or --generate")
+    if not (args.evidence_only or args.print_prompt or args.estimate or args.generate or args.add):
+        parser.error("pass one of --evidence-only, --print-prompt, --estimate, --generate or --add")
 
     stems = [stem_for(f) for f in (args.targets_file or all_targets_files())]
     docs = [d.strip() for d in args.docs.split(",")] if args.docs else None
     focus = parse_focus(args.focus)
+    if args.add:
+        if len(stems) != 1 or docs or focus or args.generate or args.evidence_only:
+            parser.error("--add takes exactly one --targets-file, the default documents, no focus")
+        if args.print_prompt:
+            text = add_review_text(stems[0])
+            if args.out:
+                args.out.parent.mkdir(parents=True, exist_ok=True)
+                args.out.write_text(text, encoding="utf-8")
+                print(f"wrote {args.out}")
+            else:
+                print(text)
+        elif args.estimate:
+            _, pack, _, kept = _add_inputs(stems[0])
+            print(f"{stems[0]}: the add call costs at most US${estimate_additions(pack, kept)['upperUsd']:.2f}")
+        else:
+            asyncio.run(run_add(stems[0]))
+        return
     if args.estimate:
         for stem in stems:
             if resolve_out_dir(stem) is None:

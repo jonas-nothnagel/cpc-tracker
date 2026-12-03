@@ -618,3 +618,15 @@
     text-decoration: none;
   }
 }
+
+/* ── The evidence block a recommendation rests on, in its panel ─────── */
+
+/* The spending section's own rows (sp-* in spending.css); the themes have a
+   name and one bar. */
+[data-brief] .iv-basis {
+  margin-bottom: 1.75rem;
+}
+
+[data-brief] .iv-basis-themes {
+  --sp-cols: minmax(0, 1.3fr) minmax(0, 1fr);
+}

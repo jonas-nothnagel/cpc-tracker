@@ -95,7 +95,10 @@ MANAGEABILITY_LABELS = {"manageable": "Coordination-level", "fundamental": "Desi
 SYNTHESIS = "synthesis"  # textCleanup value in a country's targets file
 WORDING_NOTE = "wording note: an AI synthesis of the document, not its own text"
 
-ID_TYPES = ("target", "pair", "docPair", "area", "nationalTarget")
+# The last two are the blocks of intervention_blocks.py (spending table, human
+# rights themes), added to a pack by its with_blocks.
+ID_TYPES = ("target", "pair", "docPair", "area", "nationalTarget", "areaSpending", "lensCoverage")
+BLOCK_TYPES = ("areaSpending", "lensCoverage")
 LAYER_TITLES = {"action": "Reported actions", "budget": "Budget lines"}
 LAYER_ITEM = {"action": "Reported action", "budget": "Budget line"}
 THEME_TONES = {"friction": "potential misalignment", "reinforcement": "alignment"}
@@ -801,6 +804,9 @@ def render_cited(index: dict[str, Any], pack: dict[str, Any], evidence: dict[str
         parts.append("THEMATIC AREAS\n" + "\n".join(area_lines))
     if report_lines:
         parts.append("NATIONAL REPORT ROWS\n" + "\n".join(report_lines))
+    # A cited evidence block (intervention_blocks), in full, as the pack prints it.
+    wanted = {i for t in BLOCK_TYPES for i in cited[t]}
+    parts += [b["text"] for b in pack["blocks"] if b["kind"] in BLOCK_TYPES and b["id"] in wanted]
     return "\n\n".join(parts)
 
 

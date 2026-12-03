@@ -16,6 +16,8 @@ const [first] = SCOPE.comparisons.filter((c) => c.level === "flagged");
 const A = first.a.id;
 const B = first.b.id;
 const PAIR = [A, B].sort().join("__");
+// The documents the brief shows by default.
+const DEFAULT = ["A", "B", "C"];
 
 function options(...raw: Record<string, unknown>[]): InterventionOption[] {
   return parseInterventionsFile({ schema: 1, status: "ok", builtAt: "", options: raw })!.options;
@@ -36,7 +38,7 @@ describe("how far each option reaches into the brief's potential misalignments",
     optionFixture({ id: "opt1", evidence: [{ type: "pair", ids: [PAIR, `BER_1__${A}`] }, { type: "nationalTarget", ids: ["NT01", "NT09"] }] }),
     optionFixture({ id: "opt2", evidence: [{ type: "target", ids: [A] }, { type: "pair", ids: [PAIR] }] }),
   );
-  const reach = optionsReach(list, NAMES, SCOPE);
+  const reach = optionsReach(list, NAMES, SCOPE, DEFAULT);
 
   it("counts the potential misalignments its targets take part in, each pair once", () => {
     const acted = new Set([A, B, "C1"]);
@@ -58,6 +60,7 @@ describe("how far each option reaches into the brief's potential misalignments",
       targets: 3,
       misalignments: SCOPE.comparisons.filter((c) => c.level === "flagged" && (acted.has(c.a.id) || acted.has(c.b.id))).length,
       scopeMisalignments: SCOPE.comparisons.filter((c) => c.level === "flagged").length,
+      others: 0,
     });
   });
 
@@ -68,7 +71,7 @@ describe("how far each option reaches into the brief's potential misalignments",
     const docs = [first.a.doc, first.b.doc].filter((d, i, all) => all.indexOf(d) === i);
     const narrow = scopeOf(SOURCE, docs);
     expect(docs).not.toContain("C");
-    const out = optionsReach(list, NAMES, narrow);
+    const out = optionsReach(list, NAMES, narrow, DEFAULT);
     expect(out.byOption.opt1.shown).toBe(false);
     expect(out.byOption.opt2.shown).toBe(true);
     expect(out.total.options).toBe(1);
@@ -77,9 +80,49 @@ describe("how far each option reaches into the brief's potential misalignments",
   });
 
   it("hides an option when a document of its target pairs is hidden", () => {
-    const out = optionsReach(list, NAMES, scopeOf(SOURCE, [first.a.doc]));
+    const out = optionsReach(list, NAMES, scopeOf(SOURCE, [first.a.doc]), DEFAULT);
     expect(first.a.doc).not.toBe(first.b.doc);
     expect(out.byOption.opt2.shown).toBe(false);
     expect(out.total).toMatchObject({ options: 0, targets: 0, misalignments: 0 });
+  });
+});
+
+describe("an option resting on the spending table or the human rights themes", () => {
+  const spending = {
+    type: "spending", lens: "globe", area: "g1", areaName: "Protected areas", targets: 3, placed: 9,
+    targetShare: 0.333, spendShare: 0.02, years: [2020, 2021],
+  };
+  const coverage = {
+    type: "coverage", lens: "hr", engaged: 4, total: 18,
+    themes: [{ id: "hr_a", name: "Access to justice", targets: 0 }, { id: "hr_b", name: "Gender equality", targets: 4 }],
+  };
+  const list = options(
+    optionFixture({ id: "opt2", evidence: [{ type: "target", ids: [A] }, { type: "pair", ids: [PAIR] }] }),
+    optionFixture({ id: "spend", kind: "funding_pathway", area: "finance", evidence: [{ type: "areaSpending", ids: ["spend:g1"] }], basis: spending }),
+    optionFixture({ id: "cover", evidence: [{ type: "lensCoverage", ids: ["coverage:hr"] }], basis: coverage }),
+  );
+
+  it("is listed on the brief's default documents and counted apart from the others", () => {
+    const reach = optionsReach(list, NAMES, SCOPE, DEFAULT);
+    expect(reach.byOption.spend.shown).toBe(true);
+    expect(reach.byOption.cover.shown).toBe(true);
+    expect(reach.total.options).toBe(1);
+    expect(reach.total.others).toBe(2);
+    expect(reach.total.targets).toBe(2);
+  });
+
+  it("leaves when a document is switched off and comes back when it is on again", () => {
+    const off = optionsReach(list, NAMES, scopeOf(SOURCE, ["A", "B"]), DEFAULT);
+    expect(off.byOption.spend.shown).toBe(false);
+    expect(off.byOption.cover.shown).toBe(false);
+    expect(off.total.others).toBe(0);
+    const on = optionsReach(list, NAMES, scopeOf(SOURCE, ["C", "B", "A"]), DEFAULT);
+    expect(on.byOption.spend.shown).toBe(true);
+    expect(on.total.others).toBe(2);
+  });
+
+  it("is not listed beside a document the brief hides by default", () => {
+    const more = optionsReach(list, NAMES, SCOPE, ["A", "B"]);
+    expect(more.byOption.spend.shown).toBe(false);
   });
 });

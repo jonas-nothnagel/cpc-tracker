@@ -46,6 +46,7 @@ from . import intervention_prompts as ip
 from .config import CACHE_DIR
 from .footprint import append_event
 from .intervention_evidence import (
+    BLOCK_TYPES,
     ID_TYPES,
     SYNTHESIS,
     allowed_ids,
@@ -74,7 +75,8 @@ CHARS_PER_TOKEN = 4
 
 TITLE_MAX_WORDS = 12  # the draft prompt: "in at most 12 words"
 PROSE_FIELDS = ("title", "intervention", "reasoning", "check_first")
-EVIDENCE_REQUIRED = ("pair", "nationalTarget")  # rule 1 of the draft prompt
+# Rule 1 of the draft prompt; the two evidence blocks since version 6.
+EVIDENCE_REQUIRED = ("pair", "nationalTarget", "areaSpending", "lensCoverage")
 
 Call = Callable[..., Awaitable[dict[str, Any]]]
 
@@ -116,9 +118,10 @@ def option_id(kind: str, evidence: dict[str, list[str]]) -> str:
 def money_evidence(index: dict[str, Any], evidence: dict[str, list[str]]) -> bool:
     """Rule 3 of the draft prompt, as far as it can be checked without a model:
     a budget line read against a target, a pair with public contracts serving
-    both targets, or a national report row. Whether the row states a funding
-    constraint is the check call's question (money_claim)."""
-    if evidence.get("nationalTarget"):
+    both targets, a national report row, or the spending block (version 6).
+    Whether the row states a funding constraint is the check call's question
+    (money_claim)."""
+    if evidence.get("nationalTarget") or evidence.get("areaSpending"):
         return True
     budget = {pair_id(r["target"], r["item"]) for r in index["layers"]["budget"]["readings"]}
     return any(p in budget or index["contractsBoth"].get(p) for p in evidence.get("pair") or [])
@@ -288,6 +291,8 @@ def _check_reasons(data: Any) -> list[str] | None:
         reasons.append("the check found an amount, or a claim that funding is missing")
     if data.get("rewords_target"):
         reasons.append("the check found new wording, scope or timing for a target already adopted")
+    if data.get("absence_claim"):
+        reasons.append("the check found a claim that the country neglects a human rights theme")
     return reasons
 
 
@@ -463,6 +468,128 @@ async def generate(
         result["note"] = "no drafted option passed the rule checks and the check call"
     return result
 
+
+async def generate_additions(
+    index: dict[str, Any],
+    pack: dict[str, Any],
+    existing: dict[str, Any],
+    *,
+    call: Call,
+    now: str | None = None,
+) -> dict[str, Any]:
+    """One more call for a list already written: one option per evidence block
+    of the pack (intervention_blocks), drafted with the whole pack and the
+    kept options in view, then the same rule checks, one corrective retry and
+    the check call. The kept options are appended, each with the figures of
+    its block as `basis`; every earlier option and field stays as it was. A
+    second run replaces the options a first run added and logs both runs."""
+    if index["country"] not in ip.ADD_CLEARED_FOR:
+        raise RuntimeError(
+            f"{index['country']} is not cleared for the add call (intervention_prompts.ADD_CLEARED_FOR)"
+        )
+    blocks = [b for b in pack["blocks"] if b["kind"] in BLOCK_TYPES]
+    if not blocks:
+        raise ValueError("no evidence block in the pack (intervention_blocks.with_blocks)")
+    asked = [b["id"] for b in blocks]
+    basis_of = {b["id"]: b["basis"] for b in blocks}
+
+    result = json.loads(json.dumps(existing, ensure_ascii=False))
+    base = [o for o in result["options"] if "basis" not in o]
+    served: list[str] = []
+    calls = {"add": 0, "retry": 0, "check": 0}
+    rejected: list[dict[str, Any]] = []
+
+    async def ask(system: str, user: str, schema: dict[str, Any], label: str, max_tokens: int) -> dict[str, Any]:
+        answer = await call(system, user, schema, label=label, max_tokens=max_tokens)
+        if answer.get("model") and answer["model"] not in served:
+            served.append(answer["model"])
+        return answer
+
+    kept = [{"title": o["title"], "kind": o["kind"], "ids": [i for g in o["evidence"] for i in g["ids"]]} for o in base]
+    taken = {o["id"]: f'"{o["title"]}"' for o in base}
+    user = ip.add_user(asked, kept, render_pack(pack))
+
+    def split(raw: Any) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+        valid, problems = validate_draft(raw, pack, index, taken=taken)
+        ok, used = [], set()
+        for option in valid:
+            mine = [i for t in BLOCK_TYPES for i in option["evidence"].get(t) or [] if i in basis_of]
+            if not mine:
+                problems.append({**option, "reasons": [f"rests on none of the blocks asked for: {', '.join(asked)}"]})
+            elif len(mine) > 1:
+                problems.append({**option, "reasons": ["rests on both blocks; an added option rests on one"]})
+            elif mine[0] in used:
+                problems.append({**option, "reasons": [f"a second option on {mine[0]}; write one per block"]})
+            else:
+                used.add(mine[0])
+                ok.append({**option, "block": mine[0]})
+        problems.sort(key=lambda p: p["position"])
+        return ok, problems
+
+    draft = await ask(ip.DRAFT_SYSTEM, user, ip.DRAFT_SCHEMA, "add", DRAFT_MAX_TOKENS)
+    calls["add"] = 1
+    valid, problems = split((draft["data"] or {}).get("options")) if draft["data"] is not None else ([], [])
+    if problems:
+        corrections = [f'option {p["position"]} "{p["title"]}": {reason}' for p in problems for reason in p["reasons"]]
+        retry = await ask(ip.DRAFT_SYSTEM, user + corrections_block(corrections), ip.DRAFT_SCHEMA, "retry", DRAFT_MAX_TOKENS)
+        calls["retry"] = 1
+        if retry["data"] is not None:
+            valid, problems = split(retry["data"].get("options"))
+    rejected += [_rejected("validation", p, p["reasons"]) for p in problems]
+
+    gate = asyncio.Semaphore(CHECK_CONCURRENCY)
+
+    async def check(option: dict[str, Any]) -> Any:
+        shown = {
+            "kind": option["kind"],
+            "horizon": option["horizon"],
+            **{field: option[field] for field in PROSE_FIELDS},
+            **({"report_quote": option["quote"]} if option.get("quote") else {}),
+            "evidence": evidence_list(option["evidence"]),
+            "confidence": option["confidence"],
+        }
+        async with gate:
+            answer = await ask(
+                ip.CHECK_SYSTEM, ip.check_user(shown, render_cited(index, pack, option["evidence"])),
+                ip.CHECK_SCHEMA, "check", CHECK_MAX_TOKENS,
+            )
+        return answer["data"]
+
+    readings = await asyncio.gather(*(check(o) for o in valid))
+    calls["check"] = len(valid)
+    added = []
+    for option, reading in zip(valid, readings):
+        reasons = _check_reasons(reading)
+        if reasons is None:
+            rejected.append(_rejected("check", option, ["the check call returned no reading"]))
+        elif reasons:
+            rejected.append(_rejected("check", option, reasons))
+        else:
+            added.append({**_kept(option, reading, index), "basis": basis_of[option["block"]]})
+
+    result["options"] = base + added
+    result.setdefault("additions", []).append({
+        "promptVersion": ip.PROMPT_VERSION,
+        "builtAt": now or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "blocks": asked,
+        "model": getattr(call, "model", None),
+        "servedBy": served,
+        "calls": calls,
+        "rejected": rejected,
+    })
+    return result
+
+
+def estimate_additions(pack: dict[str, Any], kept: list[dict[str, Any]]) -> dict[str, Any]:
+    """What the add call can cost at most: the draft and one retry each read
+    the whole pack, and one check per block."""
+    blocks = [b["id"] for b in pack["blocks"] if b["kind"] in BLOCK_TYPES]
+    chars = len(ip.DRAFT_SYSTEM) + len(ip.add_user(blocks or ["-"], kept, render_pack(pack)))
+    tokens = round(chars / CHARS_PER_TOKEN)
+    read = tokens * INPUT_USD_PER_MTOK / 1e6
+    draft = read + DRAFT_MAX_TOKENS * OUTPUT_USD_PER_MTOK / 1e6
+    check = read + CHECK_MAX_TOKENS * OUTPUT_USD_PER_MTOK / 1e6
+    return {"draftInputTokens": tokens, "draftInputUsd": read, "upperUsd": 2 * draft + len(blocks) * check}
 
 def estimate(pack: dict[str, Any], n_min: int, n_max: int) -> dict[str, Any]:
     """What a run can cost at most, at Opus 5.5 list prices, before it starts.

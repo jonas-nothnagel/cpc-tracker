@@ -11,6 +11,11 @@
  * An option is listed while every document it rests on is shown: it argues
  * from those documents, so hiding one takes the option out with it, and
  * showing it again brings the option back.
+ *
+ * An option resting on an evidence block (the spending table, the human
+ * rights themes) carries figures computed for the brief's default documents,
+ * so it is listed only while the brief shows exactly those, and is counted
+ * apart (`others`): it acts on no target pair.
  */
 
 import type { Scope } from "@/lib/brief/compute";
@@ -39,17 +44,27 @@ export interface OptionsReach {
     targets: number;
     misalignments: number;
     scopeMisalignments: number;
+    /** Options resting on an evidence block, listed. */
+    others: number;
   };
 }
 
-export function optionsReach(options: InterventionOption[], names: EvidenceNames, scope: Scope): OptionsReach {
+export function optionsReach(
+  options: InterventionOption[],
+  names: EvidenceNames,
+  scope: Scope,
+  defaultDocs: readonly string[],
+): OptionsReach {
   const inScope = new Set(scope.commitments.map((c) => c.id));
+  const shownDocs = new Set(scope.docs.map((d) => d.id));
+  const onDefault = shownDocs.size === new Set(defaultDocs).size && defaultDocs.every((d) => shownDocs.has(d));
   const flagged = scope.comparisons.filter((c) => c.level === "flagged");
   const touching = (targets: Set<string>) => flagged.filter((c) => targets.has(c.a.id) || targets.has(c.b.id)).length;
 
   const byOption: Record<string, OptionReach> = {};
   const all = new Set<string>();
   let listed = 0;
+  let others = 0;
   for (const option of options) {
     const pairs = evidenceIds(option, "pair").flatMap((id) => (names.pairs[id] ? [{ id, ...names.pairs[id] }] : []));
     const rows = evidenceIds(option, "nationalTarget").flatMap((id) => (names.rows[id] ? [names.rows[id]] : []));
@@ -67,8 +82,10 @@ export function optionsReach(options: InterventionOption[], names: EvidenceNames
     for (const row of rows) add(row.target);
 
     const acted = rests.filter((id) => inScope.has(id));
-    const shown = acted.length === rests.length;
-    if (shown) {
+    const shown = option.basis ? onDefault && acted.length === rests.length : acted.length === rests.length;
+    if (shown && option.basis) {
+      others += 1;
+    } else if (shown) {
       listed += 1;
       acted.forEach((id) => all.add(id));
     }
@@ -89,6 +106,7 @@ export function optionsReach(options: InterventionOption[], names: EvidenceNames
       targets: all.size,
       misalignments: touching(all),
       scopeMisalignments: flagged.length,
+      others,
     },
   };
 }

@@ -47,7 +47,7 @@ function SheetOption({ option, rank }: { option: InterventionOption; rank: numbe
       <h2 className="iv-sheet-title">
         <RefText text={option.title} plain />
       </h2>
-      {r && <p className="iv-sheet-figures">{figures(r, true)}</p>}
+      {r && figures(r, !option.basis) && <p className="iv-sheet-figures">{figures(r, !option.basis)}</p>}
       <p className="iv-sheet-step">
         <RefText text={option.intervention} plain />
       </p>
