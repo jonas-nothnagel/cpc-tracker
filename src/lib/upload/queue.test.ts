@@ -13,7 +13,7 @@ vi.mock("child_process", async (importOriginal) => {
 const A = "3f9a1c2e-7b4d-4e8a-9c1f-2a6b5d8e0f13";
 const B = "ad72aee6-4840-4586-9e6d-4da458aa5ed4";
 let root = "";
-let children: EventEmitter[] = [];
+let children: (EventEmitter & { pid: number })[] = [];
 
 beforeEach(() => {
   vi.resetModules();
@@ -24,6 +24,15 @@ beforeEach(() => {
     const child = Object.assign(new EventEmitter(), { unref: () => undefined, pid: 50000 + children.length });
     children.push(child);
     return child;
+  });
+  // The fake runs are no processes of this machine, so asked about one, the
+  // system answers "no such process". Left to the system, a real process that
+  // happens to hold the same number keeps a quiet run alive, and its signals
+  // would reach that process.
+  const kill = process.kill.bind(process);
+  vi.spyOn(process, "kill").mockImplementation((pid, signal) => {
+    if (children.some((c) => c.pid === pid)) throw Object.assign(new Error("kill ESRCH"), { code: "ESRCH" });
+    return kill(pid, signal);
   });
 });
 afterEach(() => {
