@@ -79,6 +79,16 @@ def _area_lines(record: dict[str, Any]) -> list[dict[str, Any]]:
     return [line for line in lines if str(line.get("kind")) in wanted]
 
 
+def readings_of(readings_file: Any) -> dict[str, dict[str, Any]] | None:
+    """A readings file's lines by code, as parseBerAreas reads them; None for
+    a file that holds no list of lines (the brief then falls back to the
+    classification, as for a missing file)."""
+    lines = readings_file.get("lines") if isinstance(readings_file, dict) else None
+    if not isinstance(lines, list):
+        return None
+    return {r["code"]: r for r in lines if isinstance(r, dict) and isinstance(r.get("code"), str)}
+
+
 def line_area(
     code: str,
     readings: dict[str, dict[str, Any]] | None,
@@ -87,9 +97,13 @@ def line_area(
 ) -> str | None:
     """A line's area as the brief reads it (parseBerAreas, fromRecord): a
     person's call first, then the reading of step 2; where the country has no
-    readings file, the pipeline's primary classification of BER_{code}."""
+    readings file, the pipeline's primary classification of BER_{code}. A
+    call on a line the file never read is not applied (parseBerAreas walks
+    the file's lines only)."""
     if readings is None:
         return classified.get(f"BER_{code}")
+    if code not in readings:
+        return None
     call = calls.get(code) or {}
     if call.get("call") in ("accept", "change", "none"):
         area = call.get("area")
@@ -129,11 +143,7 @@ def spending_table(
     record = ber.get("record")
     if isinstance(record, dict):
         complete = [str(y["year"]) for y in record.get("years") or [] if y.get("complete") is True]
-        readings_file = _load(ber_out / f"ber_areas_{SPENDING_LENS}.json")
-        readings = (
-            {str(r["code"]): r for r in readings_file.get("lines") or [] if isinstance(r.get("code"), str)}
-            if isinstance(readings_file, dict) else None
-        )
+        readings = readings_of(_load(ber_out / f"ber_areas_{SPENDING_LENS}.json"))
         calls = ((_load(data / f"{stem}-ber-areas.json") or {}).get(SPENDING_LENS)) or {}
         for raw in _area_lines(record):
             code = str(raw["code"])
@@ -192,7 +202,9 @@ def spending_table(
             "lines": [{"code": ln["code"], "name": ln["name"], "total": ln["total"]} for ln in mine],
         })
     areas.sort(key=lambda a: (-len(a["targets"]), -a["spend"], a["name"]))
-    return {"years": years, "placed": placed, "reviewed": reviewed, "areas": areas}
+    # Every line the table counts, placed or not: the brief's reviewed lines.
+    codes = [line["code"] for line in lines]
+    return {"years": years, "placed": placed, "reviewed": reviewed, "areas": areas, "codes": codes}
 
 
 def widest_gap(rows: list[dict[str, Any]]) -> dict[str, Any] | None:
@@ -252,20 +264,26 @@ def spending_basis(
 
 
 def budget_lines_engaging(
-    stem: str, *, data_dir: Path | None = None, ber_out_dir: Path | None = None
+    stem: str,
+    codes: list[str],
+    *,
+    data_dir: Path | None = None,
+    ber_out_dir: Path | None = None,
 ) -> dict[str, int] | None:
-    """How many of the review's lines a theme takes, from the reading of
-    piece 3 (a person's call first, as for every lens); None where the
-    review was not read under the themes."""
+    """How many of the reviewed lines a theme takes, from the reading of
+    piece 3 (a person's call first, as for every lens), over `codes`: the
+    lines the brief's spending table counts (spending_table), so the count
+    is the page's own. None where the review was not read under the themes."""
     ber_out = Path(ber_out_dir) if ber_out_dir else OUTPUT_DIR / stem
-    readings_file = _load(ber_out / f"ber_areas_{COVERAGE_LENS}.json")
-    if not isinstance(readings_file, dict) or not readings_file.get("lines"):
+    readings = readings_of(_load(ber_out / f"ber_areas_{COVERAGE_LENS}.json"))
+    if not readings:
         return None
-    lines = [r for r in readings_file["lines"] if isinstance(r.get("code"), str)]
-    readings = {r["code"]: r for r in lines}
     calls = ((_load(Path(data_dir or DATA_DIR) / f"{stem}-ber-areas.json") or {}).get(COVERAGE_LENS)) or {}
-    engaging = sum(1 for r in lines if line_area(r["code"], readings, calls, {}) is not None)
-    return {"engaging": engaging, "read": len(lines)}
+    read = [code for code in codes if code in readings]
+    if not read:
+        return None
+    engaging = sum(1 for code in read if line_area(code, readings, calls, {}) is not None)
+    return {"engaging": engaging, "read": len(read)}
 
 
 def coverage_basis(
@@ -384,7 +402,11 @@ def evidence_blocks(
     out = Path(out_dir) if out_dir else resolve_out_dir(index["country"])
     classifications = (_load(out / "classifications.json") if out else None) or []
     categories = _load(Path(data_dir or DATA_DIR) / "categories.json") or {}
-    lines = budget_lines_engaging(index["country"], data_dir=data_dir, ber_out_dir=ber_out_dir)
+    table = spending_table(index, data_dir=data_dir, ber_out_dir=ber_out_dir, out_dir=out_dir)
+    lines = (
+        budget_lines_engaging(index["country"], table["codes"], data_dir=data_dir, ber_out_dir=ber_out_dir)
+        if table else None
+    )
     coverage = coverage_basis(index, classifications, categories, budget_lines=lines)
     if coverage:
         blocks.append(block_from_basis(coverage, index))
