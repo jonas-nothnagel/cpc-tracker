@@ -9,11 +9,11 @@ export type SectionId =
   | "commitments"
   | "documents"
   | "areas"
-  /** Policy intervention options (experimental), a step of the overview. */
-  | "options"
   | "spending"
   | "contracts"
-  | "nr7";
+  | "nr7"
+  /** The brief's closing section on screen: recommendations (experimental). */
+  | "options";
 
 export const SECTION_IDS: SectionId[] = [
   "overall",
@@ -22,28 +22,29 @@ export const SECTION_IDS: SectionId[] = [
   "apart",
   "commitments",
   "documents",
-  "options",
   "areas",
   "spending",
   "contracts",
   "nr7",
+  "options",
 ];
 
 /** The standard brief: three A4 pages, the policy areas last; then, on screen
  *  where the country has them, its reviewed spending, its public
- *  contracts and its national biodiversity targets as it reports them. Alignment by document is offered in the menu, not shown
- *  by default. */
+ *  contracts and its national biodiversity targets as it reports them, and
+ *  last its recommendations (on screen only). Alignment by document is
+ *  offered in the menu, not shown by default. */
 export const DEFAULT_SECTIONS: SectionId[] = [
   "overall",
   "together",
   "aligned",
   "apart",
   "commitments",
-  "options",
   "areas",
   "spending",
   "contracts",
   "nr7",
+  "options",
 ];
 
 export interface BriefSelection {

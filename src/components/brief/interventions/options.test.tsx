@@ -115,17 +115,19 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  // A test that opens the brief from a link leaves its query behind.
+  window.history.replaceState(null, "", "/");
   globalThis.fetch = saved.fetch;
   window.print = saved.print;
   delete document.documentElement.dataset.printOptions;
 });
 
-function renderBrief() {
+function renderBrief(source: BriefSource = SOURCE) {
   return render(
     <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
       <BriefApp
-        source={SOURCE}
-        initialSelection={defaultSelection(SOURCE)}
+        source={source}
+        initialSelection={defaultSelection(source)}
         preparedOn="2026-11-20T10:00:00.000Z"
         interventions={{ file: FILE, names: NAMES }}
       />
@@ -142,12 +144,27 @@ const openOption = (title: RegExp) => fireEvent.click(within(row(title)).getByRo
 const dialog = () => screen.getByRole("dialog");
 
 describe("policy intervention options in the brief", () => {
-  it("closes the overview at full width, after the dot field and its steps", () => {
+  it("closes the brief: after its last section, outside the overview", () => {
     renderBrief();
     const hub = screen.getByTestId("brief-hub");
     expect(hub.contains(optionsStep())).toBe(false);
-    expect(hub.compareDocumentPosition(optionsStep()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const sections = [...screen.getByTestId("brief-flow").querySelectorAll(".brief-flow-section")];
+    expect(sections.at(-1)?.id).toBe("brief-flow-options");
+    expect(sections.at(-1)?.contains(optionsStep())).toBe(true);
     expect(within(optionsStep()).getByRole("heading", { level: 2, name: "Recommendations" })).toBeInTheDocument();
+  });
+
+  it("follows the reader's order of sections", () => {
+    // A link made before the recommendations closed the brief, with them in the middle.
+    window.history.replaceState(null, "", "/testland/brief?sections=overall,options,areas");
+    renderBrief({
+      ...SOURCE,
+      lenses: [{ id: "globe", taxonomyType: "globe", categories: [{ id: "g1", name: "Protected areas" }], primary: { A1: "g1" } }],
+    });
+    const options = document.getElementById("brief-flow-options")!;
+    const areas = document.getElementById("brief-flow-areas")!;
+    expect(options.contains(optionsStep())).toBe(true);
+    expect(options.compareDocumentPosition(areas) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("opens on how much of the brief's potential misalignment the options' targets carry", () => {
@@ -350,6 +367,7 @@ describe("policy intervention options in the brief", () => {
       </NextIntlClientProvider>,
     );
     expect(optionsStep()).toBeNull();
+    expect(document.getElementById("brief-flow-options")).toBeNull();
     expect(document.querySelector(".iv-sheet")).toBeNull();
   });
 });

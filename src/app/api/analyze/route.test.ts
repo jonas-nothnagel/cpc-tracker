@@ -4,6 +4,7 @@ import { tmpdir } from "os";
 import { join } from "path";
 import type { NextRequest } from "next/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { uploadRunId } from "@/lib/footprint/run-id";
 
 // Only the Python run is faked: the route's checks and file writes stay real.
 const { spawnMock } = vi.hoisted(() => ({ spawnMock: vi.fn() }));
@@ -74,7 +75,7 @@ describe("POST /api/analyze", () => {
 
     const [command, args, options] = spawnMock.mock.calls[0];
     expect([command, ...args]).toEqual(["uv", "run", "python", "-m", "src.run_analysis", "--targets-file", "targets.json"]);
-    expect(options.env).toMatchObject({ CPC_DATA_DIR: input, CPC_RUN_SOURCE: "user_pipeline", CPC_RUN_ID: analysisId });
+    expect(options.env).toMatchObject({ CPC_DATA_DIR: input, CPC_RUN_SOURCE: "user_pipeline", CPC_RUN_ID: uploadRunId(analysisId) });
   });
 
   it("lets five analyses start a minute", async () => {

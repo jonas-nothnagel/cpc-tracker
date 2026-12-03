@@ -1,3 +1,5 @@
+import { getCountry } from "@/config/countries";
+
 import type { FootprintMetrics, LedgerEvent } from "./types";
 
 /**
@@ -28,7 +30,10 @@ export interface UseGroup extends FootprintGroup {
 export function purposeOf(e: LedgerEvent): { kind: UseKind; country: string | null } {
   if (e.component === "chat") return { kind: "chat", country: null };
   if (e.component === "extract") return { kind: "extract", country: null };
-  return { kind: "analysis", country: e.country };
+  // A run booked under the country's name ("Panama") belongs with the runs
+  // booked under its registry id ("panama"); an unregistered name stays as it is.
+  const country = e.country === null ? null : (getCountry(e.country)?.id ?? e.country);
+  return { kind: "analysis", country };
 }
 
 const byCarbon = (a: FootprintGroup, b: FootprintGroup) =>

@@ -1,14 +1,13 @@
-/* Policy intervention options inside the brief (experimental): the overview's
-   step, the option's panel and the printed selection. Scoped to [data-brief]
+/* Policy intervention options inside the brief (experimental): the brief's
+   closing section, the option's panel and the printed selection. Scoped to [data-brief]
    like the brief; the step's rows are the brief's theme rows, the panel the
    brief's panel, so little here is new. */
 
-/* ── The step: the overview's close, at full width ─────────────────── */
+/* ── The step: the brief's closing section, at full width ───────────── */
 
+/* Its section wrapper (.brief-flow-section) gives the spacing and the hairline. */
 [data-brief] .iv-step {
   container: iv-step / inline-size;
-  padding: 3rem 0 3.5rem;
-  border-bottom: 1px solid var(--brief-hairline);
   scroll-margin-top: 1.25rem;
 }
 

@@ -52,6 +52,22 @@ describe("groupByUse", () => {
     ]);
   });
 
+  it("puts a run booked under the country's name with the runs booked under its id", () => {
+    // Two national report translations of 30 October 2026 were booked as
+    // "Panama" and "Mongolia"; every other run names the registry id.
+    const groups = groupByUse([
+      ev({ country: "mongolia", co2_geq: 100 }),
+      ev({ country: "Mongolia", co2_geq: 5 }),
+      ev({ country: "Panama", co2_geq: 3 }),
+      ev({ country: "unregistered-place", co2_geq: 1 }),
+    ]);
+    expect(groups.map((g) => [g.kind, g.country, g.co2_geq])).toEqual([
+      ["analysis", "mongolia", 105],
+      ["analysis", "panama", 3],
+      ["analysis", "unregistered-place", 1],
+    ]);
+  });
+
   it("gives an analysis that names no country a group of its own", () => {
     const groups = groupByUse([
       ev({ country: "panama", co2_geq: 5 }),
