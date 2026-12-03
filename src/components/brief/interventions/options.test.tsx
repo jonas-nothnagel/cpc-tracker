@@ -467,8 +467,10 @@ describe("recommendations resting on the spending table and the human rights the
     renderBlocks();
     openOption(/access to justice/);
     const block = within(dialog()).getByTestId("option-basis");
-    const themes = [...block.querySelectorAll(".sp-area")].map((li) => li.textContent);
-    expect(themes).toEqual(["Access to justice0", "Gender equality10", "Environmental Human Rights Defenders0"]);
+    const themes = [...block.querySelectorAll(".sp-area")].map(
+      (li) => `${li.querySelector(".sp-area-name")?.textContent} ${li.querySelector(".sp-pct")?.textContent}`,
+    );
+    expect(themes).toEqual(["Access to justice 0", "Gender equality 10", "Environmental Human Rights Defenders 0"]);
     expect(dialog().querySelector(".brief-panel-sub")).toBeNull();
   });
 
@@ -662,5 +664,39 @@ describe("a reader's own priorities on the printed shortlist", () => {
     expect(vi.mocked(sendDecision).mock.calls.map(([a]) => [a.option.id, a.decision, a.rank, a.listSize])).toEqual([
       ["opt000000002", "selected", 1, 1],
     ]);
+  });
+});
+
+describe("the order and reading of the block-based recommendations", () => {
+  it("come after the others in their group, even when they also cite a target pair", () => {
+    const file = parseInterventionsFile({
+      schema: 1,
+      status: "ok",
+      builtAt: "2026-11-20T12:00:00Z",
+      options: [
+        ...FILE.options,
+        optionFixture({
+          id: "spend0000002", contentHash: "c0ffee000021", kind: "funding_pathway", area: "finance",
+          title: "Map the budgets behind sustainable use",
+          // Its targets take part in all 4 potential misalignments, more than the other funding row's 2.
+          evidence: [{ type: "target", ids: ["A3", "B2", "C2"] }, { type: "areaSpending", ids: ["spend:g9"] }], basis: SPEND_BASIS,
+        }),
+      ],
+    })!;
+    render(
+      <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
+        <BriefApp source={SOURCE} initialSelection={defaultSelection(SOURCE)} preparedOn="2026-11-20T10:00:00.000Z" interventions={{ file, names: NAMES }} />
+      </NextIntlClientProvider>,
+    );
+    const funding = row(/budgets behind sustainable use/).closest("tbody")!;
+    const titles = [...funding.querySelectorAll('[data-testid="hub-option-row"]')].map((r) => r.querySelector(".iv-title-button")?.textContent);
+    expect(titles.at(-1)).toBe("Map the budgets behind sustainable use");
+  });
+
+  it("give a screen reader each theme's count", () => {
+    renderBlocks();
+    openOption(/access to justice/);
+    const first = within(dialog()).getByTestId("option-basis").querySelector(".sp-area") as HTMLElement;
+    expect(within(first).getByText("0", { selector: ".brief-sr-only" })).toBeInTheDocument();
   });
 });

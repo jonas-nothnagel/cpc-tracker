@@ -16,6 +16,7 @@ from src.intervention_blocks import (
     coverage_basis,
     evidence_blocks,
     line_area,
+    readings_of,
     spending_basis,
     widest_gap,
     with_blocks,
@@ -80,6 +81,14 @@ def test_a_line_takes_a_persons_call_then_the_reading_then_the_classification():
     assert line_area("71408", readings, calls, {"BER_71408": "globe_1"}) is None
     # No readings file at all: the pipeline's primary classification of the line.
     assert line_area("71408", None, {}, {"BER_71408": "globe_1"}) == "globe_1"
+    # A call on a line the file never read is not applied (parseBerAreas reads the file's lines only).
+    assert line_area("99999", readings, {"99999": {"call": "change", "area": "globe_5"}}, {}) is None
+
+
+def test_a_readings_file_without_lines_counts_as_none():
+    assert readings_of({"lens": "globe"}) is None
+    assert readings_of(None) is None
+    assert readings_of({"lines": [{"code": "1", "area": "g"}, {"code": 2}]}) == {"1": {"code": "1", "area": "g"}}
 
 
 def test_country_x_coverage_names_the_themes_no_target_engages():
@@ -143,8 +152,11 @@ def test_a_block_keeps_the_basis_it_was_written_from(countryx_pack):
 # Piece 3 ended with no human rights lens on the spending table (Jonas, 2 December
 # 2026); the block states the budget lines read under the themes as a fact.
 @pytest.mark.parametrize(("stem", "line"), [
-    ("mongolia", "0 of the 28 reviewed budget lines engage a theme."),
-    ("sri-lanka", "5 of the 106 reviewed budget lines engage a theme."),
+    # Counted over the lines the brief's spending table holds (spending in the
+    # review's complete years), not every line read: 14 of Mongolia's 28, 92 of
+    # Sri Lanka's 106.
+    ("mongolia", "0 of the 14 reviewed budget lines engage a theme."),
+    ("sri-lanka", "4 of the 92 reviewed budget lines engage a theme."),
 ])
 def test_the_human_rights_block_states_how_many_budget_lines_engage_a_theme(stem, line):
     blocks = {b["id"]: b for b in evidence_blocks(build_evidence_index(stem))}
