@@ -371,22 +371,16 @@
       ]
     },
     {
-      "id": "410e2afb49c1",
-      "contentHash": "a9f3054a0759",
+      "id": "a5ae2436c565",
+      "contentHash": "623977190d5f",
       "kind": "funding_pathway",
       "area": "finance",
       "horizon": "now",
       "title": "Map which budgets pay for sustainable use targets",
-      "intervention": "Map the budgets that pay for the sustainable use targets, including agriculture and food budgets outside the biodiversity spending review. Read them beside the environment, afforestation and water management lines during the annual budget process.",
-      "reasoning": "Sustainable use holds 44% of the targets placed in a thematic area but 10% of the reviewed biodiversity spending for 2020-2021. Nearly a third of these targets come from the Food Supply and Security Measures, whose farm support may sit in budgets the review does not cover. The figures show where reviewed spending sits, not whether these targets are funded.",
-      "checkFirst": "Which agriculture, food and water budgets outside the biodiversity review pay for these targets, and whether the 2020-2021 split still reflects current budgets.",
+      "intervention": "Map which budgets pay for the sustainable use targets, including agriculture, water and food budgets outside the biodiversity spending review. This could be done during annual budget preparation and the next biodiversity finance review.",
+      "reasoning": "Sustainable use holds 44% of the targets placed in a thematic area, but 10% of the reviewed biodiversity spending for 2020-2021. The Food Supply and Security Measures alone hold 24 of these 75 targets. The review covers biodiversity-relevant budget lines only, so other budgets may already pay for many of these targets.",
+      "checkFirst": "Which agriculture, water and food-security budget lines outside the biodiversity spending review fund the sustainable use targets, and how those lines are recorded.",
       "evidence": [
-        {
-          "type": "pair",
-          "ids": [
-            "FSS_15__NAP_7"
-          ]
-        },
         {
           "type": "area",
           "ids": [
@@ -493,14 +487,14 @@
     },
     {
       "id": "b7f1ed00182c",
-      "contentHash": "b77c0a5e5b2f",
+      "contentHash": "1244d20b80ae",
       "kind": "policy_adjustment",
       "area": "alignment",
       "horizon": "next_revision",
-      "title": "Review how future documents treat access to justice and defenders",
-      "intervention": "The next revisions of these documents could consider whether to address access to justice and the protection of people who defend the environment. This could be taken up when each document's successor is drafted.",
-      "reasoning": "Of 178 targets in the documents reviewed, 27 engage any human rights theme. None engages access to justice or environmental human rights defenders, and none of the 28 reviewed budget lines engages a theme. Other laws outside these documents may already cover both themes.",
-      "checkFirst": "Whether national laws on environmental protection, courts, complaints or public participation already cover access to justice and defenders, and whether experts confirm the draft themes.",
+      "title": "Review how future plans address access to justice and defenders",
+      "intervention": "Consider, in the next revision of the national biodiversity targets and the climate plans, how access to justice and the safety of people defending the environment are addressed. This could draw on existing laws and complaint processes.",
+      "reasoning": "Of 178 targets in the documents in scope, 27 engage at least one human rights theme. None engages access to justice or environmental human rights defenders. Laws and documents outside this analysis may already cover both themes, and the themes are a draft under expert review.",
+      "checkFirst": "Whether national laws on environmental protection, public complaints or courts already cover access to justice and protection of environmental defenders, and whether the draft themes hold after expert review.",
       "evidence": [
         {
           "type": "lensCoverage",
@@ -511,8 +505,10 @@
       ],
       "confidence": "low",
       "check": {
-        "verdict": "supported",
-        "unsupportedClaims": []
+        "verdict": "partly",
+        "unsupportedClaims": [
+          "This could draw on existing laws and complaint processes"
+        ]
       },
       "basis": {
         "type": "coverage",
@@ -568,7 +564,7 @@
         "total": 178,
         "budgetLines": {
           "engaging": 0,
-          "read": 28
+          "read": 14
         }
       }
     }
@@ -614,6 +610,24 @@
       "calls": {
         "add": 1,
         "retry": 0,
+        "check": 2
+      },
+      "rejected": []
+    },
+    {
+      "promptVersion": 6,
+      "builtAt": "2026-12-03T10:43:31Z",
+      "blocks": [
+        "spend:globe_9",
+        "coverage:hr"
+      ],
+      "model": "claude-opus-5-5",
+      "servedBy": [
+        "claude-opus-5-5"
+      ],
+      "calls": {
+        "add": 1,
+        "retry": 1,
         "check": 2
       },
       "rejected": []
