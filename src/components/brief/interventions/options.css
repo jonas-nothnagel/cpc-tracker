@@ -496,7 +496,8 @@
   display: block;
 }
 
-[data-brief] .iv-note textarea {
+[data-brief] .iv-note textarea,
+[data-brief] .iv-note input {
   display: block;
   width: 100%;
   min-height: 6rem;
@@ -512,9 +513,20 @@
   caret-color: var(--brief-blue);
 }
 
-[data-brief] .iv-note textarea:focus-visible {
+[data-brief] .iv-note textarea:focus-visible,
+[data-brief] .iv-note input:focus-visible {
   outline: 2px solid var(--brief-blue);
   outline-offset: 2px;
+}
+
+/* A reader's own priority: a one-line title over its text. */
+[data-brief] .iv-own input {
+  min-height: 0;
+  margin-bottom: 1.25rem;
+}
+
+[data-brief] .iv-own {
+  margin-bottom: 1.5rem;
 }
 
 /* A report's own passage, with its paragraphs as written. */

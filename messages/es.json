@@ -3306,6 +3306,17 @@
         "spendingTitle": "Metas y gasto revisado, {years}",
         "themesTitle": "Metas que abordan cada tema de derechos humanos",
         "themesCol": "Metas, de {total}"
+      },
+      "own": {
+        "add": "Añadir una prioridad",
+        "added": "Añadida por el lector",
+        "title": "Título",
+        "text": "Descripción",
+        "untitled": "Prioridad sin título",
+        "delete": "Eliminar",
+        "dialog": "Añadida por el lector: {title}",
+        "deleted": "Eliminada de su preselección: {title}",
+        "selection": "{count, plural, one {Su preselección: # prioridad} other {Su preselección: # prioridades}}"
       }
     },
     "contracts": {
